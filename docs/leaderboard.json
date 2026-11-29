@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-11-28T03:20:24Z",
+ "updated": "2026-11-29T03:59:32Z",
  "banned": [],
  "games": {
   "red": {
@@ -1611,6 +1611,34 @@
      "date": "2026-11-17T04:31:11Z",
      "first": "2026-11-17T04:31:11Z",
      "src": "online:712506b0760eb9a275d4a957a30a064d"
+    },
+    {
+     "name": "JOTT",
+     "points": 2,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 1,
+       "total": 17,
+       "points": 2
+      },
+      "facets": {
+       "earned": 0,
+       "total": 10,
+       "points": 0
+      },
+      "name_tags": {
+       "earned": 0,
+       "total": 17,
+       "points": 0
+      }
+     },
+     "saveId": "9WGA59",
+     "owner": "online:59bef50742810b62c6f732c6b7fa3c16",
+     "via": "online",
+     "date": "2026-11-29T03:59:32Z",
+     "first": "2026-11-29T03:59:32Z",
+     "src": "online:59bef50742810b62c6f732c6b7fa3c16"
     }
    ]
   },
