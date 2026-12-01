@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-01T05:11:32Z",
+ "updated": "2026-12-01T05:11:35Z",
  "banned": [],
  "games": {
   "red": {
@@ -1884,8 +1884,8 @@
    "entries": [
     {
      "name": "POOT",
-     "points": 140,
-     "earned": 21,
+     "points": 195,
+     "earned": 26,
      "sources": {
       "bonus": {
        "earned": 0,
@@ -1908,15 +1908,15 @@
        "points": 0
       },
       "play_nav": {
-       "earned": 12,
+       "earned": 17,
        "total": 63,
-       "points": 75
+       "points": 130
       }
      },
      "saveId": "BQY9M1",
      "owner": "online:77a690f2d16cfeeb3a4ed57cf8242292",
      "via": "online",
-     "date": "2026-11-22T07:36:20Z",
+     "date": "2026-12-01T05:11:35Z",
      "first": "2026-11-22T07:36:20Z",
      "src": "online:77a690f2d16cfeeb3a4ed57cf8242292"
     },
