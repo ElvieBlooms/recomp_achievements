@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-01T05:54:26Z",
+ "updated": "2026-12-01T23:20:51Z",
  "banned": [],
  "games": {
   "red": {
@@ -804,12 +804,17 @@
        "earned": 6,
        "total": 16,
        "points": 26
+      },
+      "facets": {
+       "earned": 0,
+       "total": 11,
+       "points": 0
       }
      },
      "saveId": "W6Y6FC",
      "owner": "discord:58cfd7e6ccce179174e6cdf71a0ad54c",
      "via": "online",
-     "date": "2026-11-25T13:41:17Z",
+     "date": "2026-12-01T23:20:51Z",
      "first": "2026-11-12T13:51:41Z",
      "src": "online:192d979615f2b23e6b032c61ca2b435c"
     },
