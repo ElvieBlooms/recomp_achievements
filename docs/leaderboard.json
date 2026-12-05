@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-05T00:05:47Z",
+ "updated": "2026-12-05T08:35:35Z",
  "banned": [],
  "games": {
   "red": {
@@ -362,6 +362,18 @@
      "date": "2026-11-20T05:09:30Z",
      "first": "2026-11-20T05:09:30Z",
      "src": "online:8e372eb9c2571905ad47424fa05560d2"
+    },
+    {
+     "name": "Crystal",
+     "points": 1,
+     "earned": 1,
+     "saveId": "A11KVS",
+     "time": 10,
+     "owner": "online:77b31a70bbe031147d4506761f435177",
+     "via": "online",
+     "date": "2026-12-05T08:35:35Z",
+     "first": "2026-12-05T08:35:35Z",
+     "src": "online:77b31a70bbe031147d4506761f435177"
     },
     {
      "name": "Chibi",
