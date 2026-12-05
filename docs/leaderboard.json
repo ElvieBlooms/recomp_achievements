@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-05T08:35:35Z",
+ "updated": "2026-12-05T08:35:42Z",
  "banned": [],
  "games": {
   "red": {
@@ -1617,6 +1617,34 @@
      "date": "2026-11-12T22:27:18Z",
      "first": "2026-11-12T22:27:18Z",
      "src": "online:215b64749b574d9a3822aa7643f36686"
+    },
+    {
+     "name": "Crystal",
+     "points": 4,
+     "earned": 2,
+     "sources": {
+      "bonus": {
+       "earned": 2,
+       "total": 17,
+       "points": 4
+      },
+      "facets": {
+       "earned": 0,
+       "total": 10,
+       "points": 0
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 33,
+       "points": 0
+      }
+     },
+     "saveId": "A11KVS",
+     "owner": "online:77b31a70bbe031147d4506761f435177",
+     "via": "online",
+     "date": "2026-12-05T08:35:42Z",
+     "first": "2026-12-05T08:35:42Z",
+     "src": "online:77b31a70bbe031147d4506761f435177"
     },
     {
      "name": "JON",
