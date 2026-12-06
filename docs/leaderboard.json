@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-05T08:35:42Z",
+ "updated": "2026-12-06T14:45:05Z",
  "banned": [],
  "games": {
   "red": {
@@ -2223,6 +2223,44 @@
      "date": "2026-11-22T01:17:39Z",
      "first": "2026-11-22T01:17:39Z",
      "src": "online:0c2c36383f2dc501b665fa15c054b3ac"
+    },
+    {
+     "name": "GaryOak",
+     "points": 7,
+     "earned": 2,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 1,
+       "total": 11,
+       "points": 2
+      },
+      "facets": {
+       "earned": 1,
+       "total": 9,
+       "points": 5
+      },
+      "name_tags": {
+       "earned": 0,
+       "total": 13,
+       "points": 0
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 33,
+       "points": 0
+      }
+     },
+     "saveId": "KBZS2M",
+     "owner": "online:ffd7bd6732eb0832eb72273b0473b069",
+     "via": "online",
+     "date": "2026-12-06T14:45:05Z",
+     "first": "2026-12-06T14:45:05Z",
+     "src": "online:ffd7bd6732eb0832eb72273b0473b069"
     },
     {
      "name": "JOtts",
