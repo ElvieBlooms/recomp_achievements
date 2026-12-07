@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-06T14:45:05Z",
+ "updated": "2026-12-07T05:04:08Z",
  "banned": [],
  "games": {
   "red": {
@@ -901,6 +901,24 @@
      "date": "2026-11-20T17:53:14Z",
      "first": "2026-11-20T16:38:14Z",
      "src": "online:c004423ee8b48ca0dac4545ba46cbf2d"
+    },
+    {
+     "name": "RED",
+     "points": 2,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 1,
+       "total": 16,
+       "points": 2
+      }
+     },
+     "saveId": "GB41GX",
+     "owner": "online:ab6adce52da744f332e3c7dc78c8033c",
+     "via": "online",
+     "date": "2026-12-07T05:04:08Z",
+     "first": "2026-12-07T05:04:08Z",
+     "src": "online:ab6adce52da744f332e3c7dc78c8033c"
     }
    ]
   },
