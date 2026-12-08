@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### New
+- **RA MODE** in the options. On, achievements count only the way
+  RetroAchievements' wording allows: no rematches from other mods for the
+  Gen 1 leader challenges and Blue's one-visit gym sweeps, or for the Gen 3
+  gym trainer sweeps after the leader. Off is unchanged, except that an
+  unlock earned through a rematch is now marked as one in the save.
+
 ## 2.9.1
 
 Field Notes and the achievements menu share the second screen properly.

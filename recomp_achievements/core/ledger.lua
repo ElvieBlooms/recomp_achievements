@@ -153,6 +153,9 @@ function Ledger:unlock(game, key, fields)
     title = self.util.text(fields.title, Ledger.TITLE_MAX),
     -- in-game play time in seconds when earned, if the game tracks one
     pt = tonumber(fields.pt) and math.floor(tonumber(fields.pt)) or nil,
+    -- earned through an allowance beyond RA's wording (a rematch), so
+    -- anything that reports to RetroAchievements can leave it out
+    loose = fields.loose == true or nil,
   }
   data.progress[key] = nil -- the record supersedes partial progress
   -- an earned one stops being tracked, freeing its pin

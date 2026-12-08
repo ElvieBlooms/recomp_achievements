@@ -124,9 +124,14 @@ return function(L)
         if not (b and b.trainerId == gym.opp) then return end
         local won = state.won
         state.won = nil
+        -- the leader's flag is set after battle.ended, so it's already set
+        -- only for a rematch from another mod: beyond RA's wording
+        local rematch = f.flag(gym.flag)
+        if rematch and ctx.strict then return end
         for _, key in ipairs(f.mapContents(gym.map).trainerKeys) do
           if not won[key] then return end
         end
+        if rematch then ctx.loose = true end
         return true
       end,
     }, function(state, f, ctx)

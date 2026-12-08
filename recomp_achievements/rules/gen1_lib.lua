@@ -129,7 +129,8 @@ end
 -- flag.changed. The engine sets that flag in the battle's onFinish, after
 -- battle.ended, so ctx.lastBattle is the leader fight.
 -- The flag only changes once, so a rematch from another mod is caught on
--- battle.ended instead, when the flag is already set.
+-- battle.ended instead, when the flag is already set. That's beyond RA's
+-- wording: refused in RA MODE (ctx.strict), marked loose otherwise.
 function L.leaderChallenge(id, ra, title, leaderFlag, trainerId, cond, extra)
   return L.tracker(id, ra, title, {
     ["flag.changed"] = function(_, ev, f, ctx)
@@ -139,10 +140,12 @@ function L.leaderChallenge(id, ra, title, leaderFlag, trainerId, cond, extra)
       return cond(b, f) == true
     end,
     ["battle.ended"] = function(_, ev, f, ctx)
-      if not (ev and ev.result == "win" and f.flag(leaderFlag)) then return end
+      if ctx.strict or not (ev and ev.result == "win" and f.flag(leaderFlag)) then return end
       local b = ctx.battle
       if not (b and b.trainerId == trainerId) then return end
-      return cond(b, f) == true
+      if cond(b, f) ~= true then return end
+      ctx.loose = true
+      return true
     end,
   }, nil, with({ category = "GYMS" }, extra))
 end

@@ -122,6 +122,11 @@ Options are in the Mods manager:
   the top right of the game
 - **SECOND SCREEN**: Off (default) or On, the menu on a second display
   (with Kanto Gear it's the TROPHIES app there instead)
+- **RA MODE**: Off (default) or On. On counts only what RetroAchievements'
+  own wording allows. Off also lets a few achievements count through a
+  rematch from another mod (a Gen 1 leader challenge or one-visit gym sweep
+  won in a rematch, or a Gen 3 gym's trainers all beaten again after the
+  leader); those unlocks are marked in the save as rematch ones.
 - **MENU FONT**: Auto (default), Smooth or Pixel. Pixel draws the modern
   menu and popups in the engine's Plain Pixel font, for screens that shrink
   the picture to fit and wash out thin letters. Auto uses it when the window

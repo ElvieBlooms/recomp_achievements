@@ -164,7 +164,8 @@ end
 -- the leader falls, so wins are counted as they happen. A save with every one
 -- beaten and the leader still standing also counts.
 -- Once the leader is beaten, wins against the gym's trainers go in s.again,
--- so a mod that resets the gym for rematches can still get it.
+-- so a mod that resets the gym for rematches can still get it. That's beyond
+-- RA's wording: refused in RA MODE (ctx.strict), marked loose otherwise.
 function L.gymTrainers(id, ra, title, gym, leaderFlag, extra)
   local rule = L.tracker(id, ra, title, {
     ["battle.ended"] = function(s, ev, f, ctx)
@@ -172,13 +173,18 @@ function L.gymTrainers(id, ra, title, gym, leaderFlag, extra)
       if not (b and ev and ev.result == "win" and b.trainerId) then return end
       local list = f.data().gymTrainers and f.data().gymTrainers[gym] or {}
       if f.flag(leaderFlag) then
+        if ctx.strict then return nil end
         s.again = s.again or {}
         local n = 0
         for _, name in ipairs(list) do
           if name == b.trainerId then s.again[name] = true end
           if s.again[name] then n = n + 1 end
         end
-        return #list > 0 and n >= #list or nil
+        if #list > 0 and n >= #list then
+          ctx.loose = true
+          return true
+        end
+        return nil
       end
       s.beaten = s.beaten or {}
       for _, name in ipairs(list) do

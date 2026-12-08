@@ -200,7 +200,7 @@ function Engine:award(key, opts)
   local shown = self:display(def)
   local wrote = self.ledger:unlock(self.game, key, {
     how = opts.how, source = def.source, title = shown.title,
-    pt = self:playTime(),
+    pt = self:playTime(), loose = opts.loose,
   })
   if not wrote then return false, "already_unlocked" end
   self:log("unlocked %s (%s)", key, opts.how or "event")
@@ -209,7 +209,7 @@ function Engine:award(key, opts)
   self:broadcast("unlocked", {
     key = key, id = def.id, source = def.source, provider = def.provider,
     title = shown.title, points = shown.points, how = opts.how or "event",
-    official = shown.official, raId = shown.raId,
+    official = shown.official, raId = shown.raId, loose = opts.loose == true or nil,
   })
   return true
 end
@@ -306,18 +306,21 @@ function Engine:evaluateState(how, silent)
   return unlocked
 end
 
+-- strict: RA MODE is on. A rule with an allowance beyond RetroAchievements'
+-- wording (a rematch from another mod) refuses it then, and otherwise sets
+-- ctx.loose when it awards through one, so the record says so.
 function Engine:context()
   return { battle = self.battle, lastBattle = self.lastBattle, game = self.game,
-           map = self.map, engine = self }
+           map = self.map, engine = self, strict = self.strict and self.strict() == true or false }
 end
 
 -- Act on a rule's result: true awards, a number is progress.
 -- Event rules add to it; trackers set it outright.
-function Engine:apply(def, result, additive)
+function Engine:apply(def, result, additive, ctx)
   local key = self:targetKey(def)
   if not key then return end
   if result == true then
-    self:award(key, { how = "event" })
+    self:award(key, { how = "event", loose = ctx and ctx.loose })
   elseif type(result) == "number" and def.goal then
     if additive then
       if result > 0 then self:addProgress(key, result, { how = "event" }) end
@@ -352,8 +355,9 @@ function Engine:dispatch(name, payload)
       if key and self.registry.appliesTo(def, self.game) and not self.ledger:isUnlocked(key) then
         facts = facts or self.adapter:facts()
         ctx = ctx or self:context()
+        ctx.loose = nil
         local result = self:try(entry, entry.rule.on[name], entry.state, payload, facts, ctx)
-        self:apply(def, result, false)
+        self:apply(def, result, false, ctx)
       end
     end
   end
@@ -365,8 +369,9 @@ function Engine:dispatch(name, payload)
     local def = entry.def
     local key = self:targetKey(def)
     if key and self.registry.appliesTo(def, self.game) and not self.ledger:isUnlocked(key) then
+      ctx.loose = nil
       local result = self:try(entry, entry.rule.test, payload, facts, ctx)
-      self:apply(def, result, true)
+      self:apply(def, result, true, ctx)
     end
   end
 end

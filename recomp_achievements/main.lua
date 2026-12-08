@@ -73,6 +73,10 @@ return function(mod)
     -- app there instead
     { key = "secondScreen", type = "choice", label = "SECOND SCREEN", default = "off",
       choices = { { "OFF", "off" }, { "ON", "on" } } },
+    -- RetroAchievements' wording only: no allowances for rematch mods (see
+    -- ctx.strict in core/engine.lua)
+    { key = "raMode", type = "choice", label = "RA MODE", default = "off",
+      choices = { { "OFF", "off" }, { "ON", "on" } } },
     { key = "unlockSound", type = "toggle", label = "UNLOCK SOUND", default = true },
     { key = "extras", type = "toggle", label = "BONUS ACHIEVEMENTS", default = true },
     { key = "showHidden", type = "toggle", label = "REVEAL HIDDEN", default = false },
@@ -96,6 +100,8 @@ return function(mod)
   local engine = Engine.new({
     mod = mod, util = util, ledger = ledger, registry = registry, toast = toast,
   })
+  -- RA MODE: rules refuse their allowances beyond RA's wording
+  engine.strict = function() return mod.options:get("raMode") == "on" end
   toast.gameOf = function() return engine.game end -- popup accent colour
   -- the pinned tracker, when a save is loaded
   toast.pinnedRows = function() return engine.active and engine:pinnedRows() or {} end

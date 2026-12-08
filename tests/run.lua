@@ -1221,6 +1221,56 @@ test("Gen 3 RA rules: every FireRed/LeafGreen entry linked once, every name real
   end
 end)
 
+test("RA MODE: Gen 1 leader rematches and the loose mark", function()
+  local P = H.PROJECT .. "/recomp_achievements/"
+  local L = dofile(P .. "rules/gen1_lib.lua")
+  local beaten = false
+  local f = { flag = function(name) return name == "EVENT_BEAT_BROCK" and beaten end }
+  local rule = L.leaderChallenge("t", { red = 1 }, "T", "EVENT_BEAT_BROCK", "OPP_BROCK",
+    function() return true end)
+  local win = { result = "win" }
+  -- the first win, by the story flag: RA's own moment, counts either way
+  local first = { lastBattle = { trainerId = "OPP_BROCK", result = "win" }, strict = true }
+  eq(rule.on["flag.changed"](nil, { name = "EVENT_BEAT_BROCK", value = true }, f, first), true, "first win, RA MODE")
+  check(not first.loose, "first win isn't loose")
+  -- a rematch from another mod, flag already set
+  beaten = true
+  local ctx = { battle = { trainerId = "OPP_BROCK" } }
+  eq(rule.on["battle.ended"](nil, win, f, ctx), true, "rematch counts with RA MODE off")
+  eq(ctx.loose, true, "marked loose")
+  ctx = { battle = { trainerId = "OPP_BROCK" }, strict = true }
+  eq(rule.on["battle.ended"](nil, win, f, ctx), nil, "RA MODE: rematch refused")
+
+  -- the engine carries the mark into the award, and resets it per rule
+  local Engine = dofile(P .. "core/engine.lua")
+  local got = {}
+  local fake = { targetKey = function(_, def) return def.key end,
+                 award = function(_, key, opts) got[key] = opts end }
+  Engine.apply(fake, { key = "a" }, true, false, { loose = true })
+  Engine.apply(fake, { key = "b" }, true, false, { loose = nil })
+  eq(got.a.loose, true, "award gets loose")
+  check(got.b.loose == nil, "a plain award doesn't")
+  -- the ledger keeps the mark in the save
+  local Ledger = assert(loadfile(P .. "core/ledger.lua"))()
+  local saved = {}
+  local fakeMod = { save = { get = function(_, k) return saved[k] end, set = function(_, k, v) saved[k] = v end } }
+  local led = Ledger.new(fakeMod, { plain = function(v) return v end, text = function(x) return x end })
+  led:unlock("red", "core:a", { title = "A", loose = true })
+  led:unlock("red", "core:b", { title = "B" })
+  eq(led:get("red").unlocked["core:a"].loose, true, "saved as loose")
+  check(led:get("red").unlocked["core:b"].loose == nil, "a plain one has no mark")
+  -- the option, off by default
+  local env = H.boot({ "recomp_achievements" })
+  local def = "missing"
+  for _, o in ipairs(env.loader.optionSchemas.recomp_achievements or {}) do
+    if o.key == "raMode" then def = o.default end
+  end
+  eq(def, "off", "RA MODE defaults to OFF")
+  local ctxStrict = Engine.context({ strict = function() return true end })
+  eq(ctxStrict.strict, true, "ctx.strict from RA MODE")
+  eq(Engine.context({}).strict, false, "off without it")
+end)
+
 test("Gen 3 rules: areas, gym trainers, challenges and solo league runs", function()
   local P = H.PROJECT .. "/recomp_achievements/"
   local L = dofile(P .. "rules/gen3_lib.lua")
@@ -1255,7 +1305,13 @@ test("Gen 3 rules: areas, gym trainers, challenges and solo league runs", functi
   local again = {}
   eq(pewter.on["battle.ended"](again, { result = "win" }, facts(),
     { battle = { trainerId = "TRAINER_LEADER_BROCK" } }), nil, "Brock is not a gym trainer")
-  eq(pewter.on["battle.ended"](again, { result = "win" }, facts(), ctx), true, "rematch win counts")
+  local looseCtx = { battle = { trainerId = "TRAINER_CAMPER_LIAM" } }
+  eq(pewter.on["battle.ended"](again, { result = "win" }, facts(), looseCtx), true, "rematch win counts")
+  eq(looseCtx.loose, true, "and is marked as a rematch allowance")
+  -- RA MODE: the rematch allowance is refused
+  local strictCtx = { battle = { trainerId = "TRAINER_CAMPER_LIAM" }, strict = true }
+  eq(pewter.on["battle.ended"]({}, { result = "win" }, facts(), strictCtx), nil, "RA MODE: rematches don't count")
+  check(not strictCtx.loose, "nothing marked")
   save.flags[d.flags.FLAG_DEFEATED_BROCK] = nil
   -- FireRed challenge: SET style, two Pokémon at most, level 14 cap.
   local brock = rules.g3o_challenge1
