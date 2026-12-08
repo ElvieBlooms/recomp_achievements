@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-08T01:39:11Z",
+ "updated": "2026-12-08T01:39:19Z",
  "banned": [],
  "games": {
   "red": {
@@ -43,6 +43,18 @@
      "date": "2026-11-16T00:11:59Z",
      "first": "2026-11-15T23:34:16Z",
      "src": "online:9ffd7f43fb84a071d76145d6e3a5fb19"
+    },
+    {
+     "name": "ASH",
+     "points": 13,
+     "earned": 4,
+     "saveId": "2YXE5E",
+     "time": 30,
+     "owner": "online:196d9ab740ad02d1b1f9e7315ba8a5f6",
+     "via": "online",
+     "date": "2026-12-08T01:39:19Z",
+     "first": "2026-12-08T01:39:19Z",
+     "src": "online:196d9ab740ad02d1b1f9e7315ba8a5f6"
     },
     {
      "name": "Fero",
