@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-08T13:59:45Z",
+ "updated": "2026-12-09T04:45:11Z",
  "banned": [],
  "games": {
   "red": {
@@ -1754,6 +1754,39 @@
      "date": "2026-11-29T03:59:32Z",
      "first": "2026-11-29T03:59:32Z",
      "src": "online:59bef50742810b62c6f732c6b7fa3c16"
+    },
+    {
+     "name": "Elvie",
+     "points": 2,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 17,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 1,
+       "total": 9,
+       "points": 2
+      },
+      "facets": {
+       "earned": 0,
+       "total": 10,
+       "points": 0
+      },
+      "name_tags": {
+       "earned": 0,
+       "total": 17,
+       "points": 0
+      }
+     },
+     "saveId": "FY8TV5",
+     "owner": "online:4bc9d75dcacd75394ca435fbc1362801",
+     "via": "online",
+     "date": "2026-12-09T04:45:11Z",
+     "first": "2026-12-09T04:45:11Z",
+     "src": "online:4bc9d75dcacd75394ca435fbc1362801"
     }
    ]
   },
