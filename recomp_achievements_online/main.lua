@@ -16,6 +16,10 @@
 -- It waits on the engine for two things, gen1recomp#3188: a POST with a
 -- reply, and somewhere safe to type the sign-in. Until then the card says
 -- so and nothing goes to RetroAchievements.
+--
+-- RA BADGES (on by default) downloads RetroAchievements' badge pictures
+-- from their public media server for the menu and popups (badges.lua),
+-- kept in this save's storage. Only the picture's number is asked for.
 -- ------------------
 
 -- The Cloudflare Worker that runs the Discord bot.
@@ -26,6 +30,7 @@ return function(mod)
   local Client = assert(load(source, "@" .. mod.id .. "/client.lua"))()
   local RA = assert(load(assert(mod:read("ra.lua")), "@" .. mod.id .. "/ra.lua"))()
   local Sender = assert(load(assert(mod:read("ra_sender.lua")), "@" .. mod.id .. "/ra_sender.lua"))()
+  local Badges = assert(load(assert(mod:read("badges.lua")), "@" .. mod.id .. "/badges.lua"))()
 
   local found = mod.find("recomp_achievements")
   local ach = found and found.exports
@@ -44,6 +49,8 @@ return function(mod)
     -- casual unlocks to RetroAchievements, with your own account; needs
     -- gen1recomp#3188 before it can send anything
     { key = "raSend", type = "toggle", label = "SEND TO RA", default = false },
+    -- RetroAchievements' badge pictures in the menu and popups
+    { key = "raBadges", type = "toggle", label = "RA BADGES", default = true },
   })
 
   -- Status for the card note. Only what this session saw; the save keeps
@@ -122,6 +129,47 @@ return function(mod)
       local row = ach.get(ev.key)
       if type(row) == "table" then pcall(sender.unlocked, sender, row, ev.raMode == true) end
     end)
+  end
+
+  -- ------------------ badges
+  local lastGame -- the engine's game, for this save's storage
+  local badges = Badges.new({
+    now = now,
+    fetch = {
+      get = function(url)
+        if not mod.fetch:available() then return nil end
+        return mod.fetch:get(url, { accept = "image/png", maxSeconds = 20 })
+      end,
+      poll = function(h) return mod.fetch:poll(h) end,
+      release = function(h) return mod.fetch:release(h) end,
+    },
+    decode = function(bytes)
+      local data = love.data.newByteData(bytes)
+      local img = love.graphics.newImage(love.image.newImageData(data))
+      img:setFilter("linear", "linear")
+      return img
+    end,
+    cache = {
+      read = function(key)
+        if not (lastGame and mod.storage) then return nil end
+        return mod.storage:readBytes(lastGame, key)
+      end,
+      write = function(key, bytes)
+        if lastGame and mod.storage then mod.storage:writeBytes(lastGame, key, bytes) end
+      end,
+    },
+  })
+  local function badgesOn() return mod.options:get("raBadges") ~= false end
+  if ach.supports("badges") then
+    ach.setBadges(mod, function(id)
+      if not badgesOn() then return nil end
+      return badges:image(id)
+    end)
+  end
+  local function prefetch()
+    if badgesOn() and ach.supports("badges") and ach.currentGame() then
+      pcall(badges.prefetch, badges, ach.list({ source = "core" }))
+    end
   end
 
   ach.addCardNote(mod, function()
@@ -238,8 +286,8 @@ return function(mod)
     startNext()
   end
 
-  mod.events:on("save.loaded", reset)
-  mod.events:on("save.created", reset)
+  mod.events:on("save.loaded", function() reset(); prefetch() end)
+  mod.events:on("save.created", function() reset(); prefetch() end)
   -- Just before the file is written, so a new key goes into this save. The
   -- reply comes later, so the codes it confirms ride on the next save.
   mod.events:on("save.writing", function()
@@ -249,7 +297,9 @@ return function(mod)
 
   mod.hooks:wrap("core.update", function(nextFn, game, dt, ...)
     local result = nextFn(game, dt, ...)
+    lastGame = game
     if ach.supports("ra_mode") then pcall(sender.update, sender, raOn()) end
+    if badgesOn() and ach.supports("badges") then pcall(badges.update, badges) end
     if current then
       local r = mod.fetch:poll(current.handle) or { status = "error", err = "lost the request" }
       if r.status ~= "pending" then

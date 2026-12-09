@@ -183,7 +183,7 @@ return function(mod)
   -- ------------------ public API
   -- Whatever is in mod.exports when this returns is what other mods get
   -- from mod.find("recomp_achievements").exports.
-  Api.install(mod, engine, util, Share)
+  Api.install(mod, engine, util, Share, Modern)
 
   -- ------------------ engine events
   -- Save, battle and frame hooks; core/engine.lua explains each one.

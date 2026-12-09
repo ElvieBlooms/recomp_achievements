@@ -674,7 +674,7 @@ function Engine:status(key)
     row.id, row.title, row.description = def.id, shown.title, shown.description
     row.points, row.goal, row.unit = shown.points, def.goal, def.unit
     row.official, row.raId, row.raGameId = shown.official, shown.raId, shown.raGameId
-    row.author, row.raType = shown.author, shown.raType
+    row.author, row.raType, row.badge = shown.author, shown.raType, shown.badge
     row.extra, row.fidelity, row.note = def.extra, def.fidelity, def.note
     row.hidden, row.category = def.hidden, def.category
     row.source, row.provider = def.source, def.provider

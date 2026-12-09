@@ -53,6 +53,7 @@ function Toast:push(def, shown)
   local points = shown.points or def.points or 0
   self.queue[#self.queue + 1] = {
     kind = "unlock", title = shown.title or def.title, points = points,
+    badge = shown.badge,
     heading = "ACHIEVEMENT!",
     line = shown.title or def.title,
     right = points > 0 and (tostring(points) .. "P") or "",

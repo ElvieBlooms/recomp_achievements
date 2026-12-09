@@ -31,6 +31,8 @@ Api.CAPABILITIES = {
   -- since 2.10.0: rows and unlocked events carry loose (a rematch
   -- allowance) and raGameId, and unlocked events raMode
   ra_mode = true,
+  -- since 2.10.0: rows carry badge (RA's badge number), and setBadges
+  badges = true,
   cart_lists = true,
 }
 
@@ -52,7 +54,7 @@ local function method(owner, fn)
   end
 end
 
-function Api.install(mod, engine, util, Share)
+function Api.install(mod, engine, util, Share, Modern)
   local registry, ledger = engine.registry, engine.ledger
   local exports = mod.exports
   local handles = {}
@@ -285,6 +287,21 @@ function Api.install(mod, engine, util, Share)
     if not list then return nil end
     return { cart = list.cart, board = list.board, title = list.title,
              label = list.label, provider = list.provider }
+  end)
+
+  -- Badge art for the modern menu and popups (since 2.10.0). fn(badge)
+  -- gets RA's badge number as a string and returns a LÖVE image, or nil
+  -- while it hasn't got one. The online add-on uses it; this mod never
+  -- downloads anything itself. setBadges(providerId, nil) turns it off.
+  exports.setBadges = method(exports, function(providerId, fn)
+    if type(providerId) == "table" and providerId.id then providerId = providerId.id end
+    if not util.validId(providerId) then
+      return fail("invalid_provider", "provider id must look like a mod id")
+    end
+    if fn ~= nil and type(fn) ~= "function" then return fail("invalid_badges", "fn must be a function") end
+    if not Modern then return fail("unavailable") end
+    Modern.badgeSource = fn
+    return true
   end)
 
   -- The active save's game, or nil before a save is loaded.

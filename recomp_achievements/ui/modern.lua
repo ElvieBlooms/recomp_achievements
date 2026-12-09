@@ -304,10 +304,49 @@ local function bar(x, y, w, h, frac, c)
   if frac > 0 then rrect("fill", x, y, math.max(h, w * frac), h, h / 2, c) end
 end
 
+-- RetroAchievements' badge art, when an add-on hands us a source (the
+-- online add-on downloads them; this mod never goes online). Returns a
+-- drawable or nil, and nil means the plain icons below.
+Modern.badgeSource = nil
+
+function Modern.badgeImage(badge)
+  if not (badge and Modern.badgeSource) then return nil end
+  local ok, img = pcall(Modern.badgeSource, tostring(badge))
+  if not ok then return nil end
+  if type(img) == "userdata" or (type(img) == "table" and type(img.getWidth) == "function") then
+    return img
+  end
+  return nil
+end
+
+-- A badge in the icon's place: full colour when earned, dimmed when not,
+-- with progress as a bar along its foot and a slash when archived.
+local function badgeIcon(img, cx, cy, r, row)
+  local s = r * 2
+  local x, y = cx - r, cy - r
+  local iw, ih = img:getWidth(), img:getHeight()
+  local earned = row.unlocked and not row.archived
+  G.setColor(1, 1, 1, earned and 1 or 0.35)
+  G.draw(img, x, y, 0, s / iw, s / ih)
+  G.setLineWidth(math.max(1, r * 0.1))
+  rrect("line", x, y, s, s, r * 0.18, earned and C.earned or C.faint)
+  if row.archived then
+    color(C.faint)
+    G.setLineWidth(math.max(1, r * 0.22))
+    G.line(x + s * 0.15, y + s * 0.85, x + s * 0.85, y + s * 0.15)
+  elseif not earned and row.goal and (row.progress or 0) > 0 then
+    local frac = math.min(1, row.progress / row.goal)
+    rrect("fill", x, y + s - r * 0.3, s, r * 0.3, 0, C.track)
+    rrect("fill", x, y + s - r * 0.3, s * frac, r * 0.3, 0, C.progress)
+  end
+end
+
 -- Status icon: a gold disc with a tick when earned, a ring when locked, a
 -- part-filled ring for progress, a slashed ring when archived.
 local function icon(cx, cy, r, row)
   G.setLineWidth(math.max(1, r * 0.22))
+  local img = not row.reference and Modern.badgeImage(row.badge)
+  if img then return badgeIcon(img, cx, cy, r, row) end
   if row.reference then
     color(C.faint); G.circle("fill", cx, cy, r * 0.35)
     return
@@ -483,7 +522,7 @@ function Modern.drawToast(c, shown, vp, opts)
     rrect("fill", x, y, w, h, 2.5 * u, C.panel, 0.96)
     G.setLineWidth(math.max(1, 0.3 * u))
     rrect("line", x, y, w, h, 2.5 * u, C.border)
-    icon(x + pad + r, y + h / 2, r, { unlocked = true })
+    icon(x + pad + r, y + h / 2, r, { unlocked = true, badge = c.badge })
     local tx = x + pad * 2 + r * 2
     local ptsW = pts ~= "" and fTiny:getWidth(pts) + 1.5 * u or 0
     text(fTiny, heading, tx, y + pad, C.faint)
@@ -501,7 +540,7 @@ function Modern.drawToast(c, shown, vp, opts)
     G.setLineWidth(math.max(1, 0.3 * u))
     rrect("line", x, y, w, h, 3 * u, C.border)
     rrect("fill", x, y + 2.5 * u, 1.2 * u, h - 5 * u, 0.6 * u, accent)
-    icon(x + pad + r, y + h / 2, r, { unlocked = true })
+    icon(x + pad + r, y + h / 2, r, { unlocked = true, badge = c.badge })
     local tx = x + pad * 2 + r * 2
     local right = x + w - pad
     if pts ~= "" then

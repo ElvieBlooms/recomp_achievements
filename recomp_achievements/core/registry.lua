@@ -282,6 +282,8 @@ function Registry:addCatalog(game, catalog)
         author = self.util.text(e.author or "", 32),
         order = tonumber(e.order) or e.id,
         type = self.util.text(e.type or "", 16),
+        -- RA's badge picture number; digits only, since it ends up in a URL
+        badge = type(e.badge) == "string" and e.badge:match("^%d+$") and #e.badge <= 12 and e.badge or nil,
       }
     end
   end
@@ -331,7 +333,7 @@ function Registry:display(def, game)
     return {
       title = ref.title, description = ref.description, points = ref.points,
       official = true, raId = ref.id, raGameId = raGameId, author = ref.author,
-      raType = ref.type,
+      raType = ref.type, badge = ref.badge,
     }
   end
   return { title = def.title, description = def.description, points = def.points,

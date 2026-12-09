@@ -1827,7 +1827,11 @@ test("online add-on sends the card on save and shows the link code", function()
   local requests, replies = {}, {}
   local fake = {
     available = function() return true end,
-    get = function(url) requests[#requests + 1] = url; return #requests end,
+    -- badge pictures (RA BADGES) are left waiting and out of the list here
+    get = function(url)
+      if url:find("media.retroachievements.org", 1, true) then return -1 end
+      requests[#requests + 1] = url; return #requests
+    end,
     isPending = function(id) return replies[id] == nil end,
     poll = function(id)
       local body = replies[id]
@@ -2184,14 +2188,87 @@ test("SEND TO RA on today's engine: waits on #3188, sends nothing", function()
     check(H.screenHas("RA: AWAITS ENGINE"), "the card says it's waiting on the engine")
     env:press("b"); env:press("b")
     for _, r in ipairs(requests) do
-      check(not r:find("retroachievements", 1, true), "nothing to RetroAchievements: " .. r)
+      check(not r:find("dorequest", 1, true), "nothing to RetroAchievements' account side: " .. r)
     end
+    local core = env:exports("recomp_achievements")
+    check(core.supports("badges"), "badges capability")
+    local withBadge = 0
+    for _, row in ipairs(core.list({ source = "core" })) do
+      if row.official and type(row.badge) == "string" then withBadge = withBadge + 1 end
+    end
+    check(withBadge > 50, "Red's RA rows carry their badge numbers: " .. withBadge)
     -- an unlock with RA MODE on waits in the save for the day it can go
     local ra = env.game.save.modData.recomp_achievements_online.ra
     check(ra and #ra.pending >= 1, "Brock's badge waits to be sent")
     env.loader.modOptions.recomp_achievements.raMode = nil
   end)
   package.loaded["src.net.Fetch"] = saved
+  if not ok then error(err, 0) end
+end)
+
+test("RA badges: downloaded one at a time, cached, drawn in the icon's place", function()
+  local Badges = assert(loadfile(H.PROJECT .. "/recomp_achievements_online/badges.lua"))()
+  local png = "\137PNG\r\n\26\n" .. ("x"):rep(100)
+  check(Badges.valid("120732") and not Badges.valid("../x") and not Badges.valid(120732), "badge numbers only")
+  check(Badges.isPng(png) and not Badges.isPng("<html>") and not Badges.isPng(png .. ("x"):rep(300 * 1024)), "a real, small PNG")
+  local t = 0
+  local gets, replies, stored = {}, {}, {}
+  local cacheData = { ["badges/300"] = png }
+  local b = Badges.new({
+    now = function() return t end,
+    fetch = { get = function(url) gets[#gets + 1] = url; return #gets end,
+              poll = function(h) return replies[h] or { status = "pending" } end, release = function() end },
+    decode = function(bytes) return bytes == png and { png = true } or nil end,
+    cache = { read = function(k) return cacheData[k] end, write = function(k, v) stored[k] = v end },
+  })
+  b:prefetch({ { badge = "100" }, { badge = "200", unlocked = true }, { badge = "300" }, { title = "no badge" } })
+  eq(table.concat(b.queue, ","), "200,100,300", "earned ones first")
+  eq(b:image("400"), nil, "not yet")
+  eq(b.queue[1], "400", "one on screen jumps the queue")
+  b:update()
+  eq(gets[1], "https://media.retroachievements.org/Badge/400.png", "from RA's media server")
+  b:update()
+  eq(#gets, 1, "one at a time")
+  replies[1] = { status = "ok", body = png }
+  b:update()
+  check(b:image("400") and b:image("400").png, "decoded and kept")
+  eq(stored["badges/400"], png, "stored for next time")
+  b:update()
+  eq(#gets, 1, "a short gap before the next")
+  t = t + 1
+  b:update()
+  eq(gets[2], "https://media.retroachievements.org/Badge/200.png", "then the next")
+  replies[2] = { status = "ok", body = "<html>not found</html>" }
+  b:update()
+  eq(b:image("200"), nil, "not a PNG: not drawn")
+  t = t + 1
+  b:update(); t = t + 1; b:update()
+  check(gets[#gets] ~= "https://media.retroachievements.org/Badge/200.png", "and not asked for again")
+  -- 300 is in the cache: no download for it
+  for _ = 1, 10 do t = t + 1; b:update(); for i = 1, #gets do replies[i] = replies[i] or { status = "error" } end end
+  check(b:image("300") and b:image("300").png, "from the cache")
+  for _, url in ipairs(gets) do check(not url:find("/300.png", 1, true), "300 never downloaded") end
+
+  -- the core mod draws a badge where the icon goes, and only when given one
+  local Modern = assert(loadfile(H.PROJECT .. "/recomp_achievements/ui/modern.lua"))()
+  local drawnImages = {}
+  local img = { getWidth = function() return 64 end, getHeight = function() return 64 end }
+  rawset(love.graphics, "draw", function(i) drawnImages[#drawnImages + 1] = i end)
+  local ok, err = pcall(function()
+    local vp = { gameX = 0, gameY = 0, gameWidth = 800, gameHeight = 720 }
+    Modern.drawToast({ kind = "unlock", title = "Free Points", points = 1, badge = "120732" }, 1, vp, {})
+    eq(#drawnImages, 0, "no source: the plain icon")
+    Modern.badgeSource = function(id) return id == "120732" and img or nil end
+    Modern.drawToast({ kind = "unlock", title = "Free Points", points = 1, badge = "120732" }, 1, vp, {})
+    eq(drawnImages[1], img, "the badge on the unlock popup")
+    Modern.drawToast({ kind = "unlock", title = "Other", points = 1, badge = "999" }, 1, vp, {})
+    eq(#drawnImages, 1, "no picture yet: the plain icon")
+    Modern.badgeSource = function() error("boom") end
+    Modern.drawToast({ kind = "unlock", title = "Free Points", points = 1, badge = "120732" }, 1, vp, {})
+    eq(#drawnImages, 1, "a failing source doesn't break the popup")
+  end)
+  rawset(love.graphics, "draw", nil)
+  Modern.badgeSource = nil
   if not ok then error(err, 0) end
 end)
 
