@@ -119,7 +119,11 @@ copies, so changing them changes nothing.
 Anyone can read any achievement:
 `ach.isUnlocked("core:champion")`, `ach.get(key)`,
 `ach.list({ source = "core", unlocked = true })`, `ach.totals()` and
-`ach.currentGame()`.
+`ach.currentGame()`. Since 2.10.0 an RA-list row also has `badge`, RA's
+badge picture number, and `ach.setBadges(mod, fn)` lets an add-on supply
+the pictures: `fn(badge)` returns a LÖVE image or nil (capability
+`badges`). Recomp Achievements Online does this; the main mod never
+downloads anything.
 
 **Extra Credit.** Your achievements don't count on the main leaderboard,
 but they do on Extra Credit: the card's Extra Credit page has a line for

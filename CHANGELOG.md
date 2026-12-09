@@ -14,8 +14,15 @@
   ENGINE and nothing is sent. Earlier official unlocks in a save go once,
   then new ones earned with RA MODE on. Never hardcore, never rematch
   unlocks, never bonus or custom cart ones.
+- **RA BADGES** in Recomp Achievements Online, on by default:
+  RetroAchievements' badge pictures in the modern menu, unlock popup,
+  pinned tracker and second screen, downloaded once per save from their
+  public media server. Locked ones are dimmed. Without the add-on, or with
+  the classic menus, nothing changes.
 - For other mods: list() rows and unlocked events carry `loose` and
-  `raGameId`, and unlocked events `raMode` (capability `ra_mode`).
+  `raGameId`, and unlocked events `raMode` (capability `ra_mode`). Rows
+  carry `badge`, and `setBadges` supplies the pictures (capability
+  `badges`).
 
 ## 2.9.1
 

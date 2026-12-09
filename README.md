@@ -203,7 +203,9 @@ edited after every change. Setup is in
 An optional add-on, `recomp_achievements_online`, that sends the card and
 the Extra Credit page when you save, if they changed. It's a separate mod
 with the `network` permission, so the main mod stays offline and players
-choose. Mods that add achievements don't need to do anything for it: they
+choose. It also shows RetroAchievements' badge pictures in the modern menu,
+popups, tracker and second screen (RA BADGES in its options), downloaded
+once per save from RetroAchievements' public media server. Mods that add achievements don't need to do anything for it: they
 still talk to `recomp_achievements`, and their achievements count on Extra
 Credit the same way.
 

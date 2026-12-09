@@ -43,6 +43,17 @@ Extra Credit lines if SEND EXTRA CREDIT is on, and a random key kept in
 your save. Cloudflare sees your IP address like any website does. Nothing
 is sent to RetroAchievements.
 
+## Badge pictures
+
+**RA BADGES** (on by default) shows RetroAchievements' badge picture for
+each achievement in the modern menu, the unlock popup, the pinned tracker
+and the second screen, in place of the plain disc and ring. They come from
+RetroAchievements' public media server (`media.retroachievements.org`),
+the same place emulators get them, one at a time, and are kept with the
+save so each one downloads once. Only the picture's number is asked for;
+nothing about you or your save is sent. Locked achievements show their
+badge dimmed. The classic Game Boy menus keep their own look.
+
 ## RetroAchievements (casual)
 
 RetroAchievements now lets recomps send casual-mode unlocks. **SEND TO RA**
@@ -81,6 +92,8 @@ In the MODS menu:
   default; off, A closes the card as usual.
 - **SEND TO RA**: off by default. Casual unlocks to RetroAchievements, as
   above.
+- **RA BADGES**: on by default. RetroAchievements' badge pictures in the
+  menu and popups.
 
 ONLINE: SENT means the bot took it. The board checks it again and updates
 within a few minutes. ONLINE: NOT SENT shows why underneath, like SAVE ID
