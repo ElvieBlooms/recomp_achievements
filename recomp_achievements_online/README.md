@@ -43,10 +43,33 @@ Extra Credit lines if SEND EXTRA CREDIT is on, and a random key kept in
 your save. Cloudflare sees your IP address like any website does. Nothing
 is sent to RetroAchievements.
 
-RetroAchievements now lets recomps send casual-mode unlocks. Doing that
-properly needs two engine changes first (a POST request with a reply, and a
-User-Agent with the mod's version), asked for in
+## RetroAchievements (casual)
+
+RetroAchievements now lets recomps send casual-mode unlocks. **SEND TO RA**
+does that with your own RetroAchievements account, and it's built and
+waiting: it needs engine changes first, asked for in
 [gen1recomp#3188](https://github.com/bryanthaboi/gen1recomp/issues/3188).
+Until then the card says RA: AWAITS ENGINE and nothing goes to
+RetroAchievements.
+
+Once the engine has them:
+
+- You sign in from the launcher's mod settings, with your username and
+  password, or your username and connect token (the one RetroArch and
+  other emulators ask for). A password is sent once, for a token, and
+  never kept. Nothing about your account goes in the save.
+- The first time, the official achievements already in that save are sent,
+  each with how long ago it was earned. After that, new ones are sent as
+  you earn them while **RA MODE** (in Recomp Achievements' options) is on.
+- Only achievements from RetroAchievements' list for the game go, and
+  never ones earned through a rematch from another mod. Bonus, Extra Credit
+  and custom cart achievements stay here.
+- Casual mode only, never hardcore. If RetroAchievements turns your sign-in
+  down, it stops and asks you to sign in again rather than trying the same
+  details over and over.
+
+The card shows how it's going on its last line: RA: SENDING, RA: 2 SENT,
+RA: SIGN IN AGAIN and so on.
 
 ## Options
 
@@ -56,6 +79,8 @@ In the MODS menu:
 - **SEND EXTRA CREDIT**: off sends only the main card.
 - **LINK CODE ON A**: A on the card gets and shows a `/link` code. On by
   default; off, A closes the card as usual.
+- **SEND TO RA**: off by default. Casual unlocks to RetroAchievements, as
+  above.
 
 ONLINE: SENT means the bot took it. The board checks it again and updates
 within a few minutes. ONLINE: NOT SENT shows why underneath, like SAVE ID

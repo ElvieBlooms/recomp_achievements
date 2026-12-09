@@ -209,7 +209,11 @@ function Engine:award(key, opts)
   self:broadcast("unlocked", {
     key = key, id = def.id, source = def.source, provider = def.provider,
     title = shown.title, points = shown.points, how = opts.how or "event",
-    official = shown.official, raId = shown.raId, loose = opts.loose == true or nil,
+    official = shown.official, raId = shown.raId, raGameId = shown.raGameId,
+    loose = opts.loose == true or nil,
+    -- RA MODE was on when it was earned (Recomp Achievements Online sends
+    -- only those to RetroAchievements)
+    raMode = self.strict and self.strict() == true or nil,
   })
   return true
 end
@@ -661,6 +665,7 @@ function Engine:status(key)
     unlocked = record ~= nil,
     at = record and record.at,
     how = record and record.how,
+    loose = record and record.loose or nil,
     progress = record == nil and self.ledger:progress(key) or nil,
     pinned = record == nil and self.ledger:isPinned(key) or nil,
   }

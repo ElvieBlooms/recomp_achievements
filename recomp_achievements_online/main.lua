@@ -9,7 +9,13 @@
 -- trainer name, points, achievements earned, play time, save ID and check
 -- code, the Extra Credit lines if that's on, and a random key kept in this
 -- save. The key is how the worker knows the save, and what /link ties to
--- a Discord account. Nothing is sent to RetroAchievements.
+-- a Discord account.
+--
+-- SEND TO RA (off by default) also sends casual unlocks to
+-- RetroAchievements with the player's own account (ra.lua, ra_sender.lua).
+-- It waits on the engine for two things, gen1recomp#3188: a POST with a
+-- reply, and somewhere safe to type the sign-in. Until then the card says
+-- so and nothing goes to RetroAchievements.
 -- ------------------
 
 -- The Cloudflare Worker that runs the Discord bot.
@@ -18,6 +24,8 @@ local SERVER = "https://recomp-achievements-bot.recomp-achievements-bot.workers.
 return function(mod)
   local source = assert(mod:read("client.lua"), "recomp_achievements_online: missing client.lua")
   local Client = assert(load(source, "@" .. mod.id .. "/client.lua"))()
+  local RA = assert(load(assert(mod:read("ra.lua")), "@" .. mod.id .. "/ra.lua"))()
+  local Sender = assert(load(assert(mod:read("ra_sender.lua")), "@" .. mod.id .. "/ra_sender.lua"))()
 
   local found = mod.find("recomp_achievements")
   local ach = found and found.exports
@@ -33,6 +41,9 @@ return function(mod)
     -- stays hidden until asked for, since it hands the save to whoever uses
     -- it and people share screenshots of the card.
     { key = "linkButton", type = "toggle", label = "LINK CODE ON A", default = true },
+    -- casual unlocks to RetroAchievements, with your own account; needs
+    -- gen1recomp#3188 before it can send anything
+    { key = "raSend", type = "toggle", label = "SEND TO RA", default = false },
   })
 
   -- Status for the card note. Only what this session saw; the save keeps
@@ -46,10 +57,12 @@ return function(mod)
     return timer and timer.getTime and timer.getTime() or os.clock()
   end
 
+  local sender
   local function reset()
     if current then pcall(mod.fetch.cancel, mod.fetch, current.handle) end
     queue, current = {}, nil
     state = { linked = mod.save:get("linked", false) == true }
+    if sender then sender.sentNow, sender.sessions = 0, {} end
   end
 
   local CODE_LIFE = 50 * 60
@@ -59,10 +72,65 @@ return function(mod)
     return state.code and state.codeAt and now() - state.codeAt < CODE_LIFE
   end
 
+  -- ------------------ RetroAchievements
+  -- The engine's side of it, looked for by name: these are what #3188 asks
+  -- for, so this is the one place to match whatever it ships as. Nothing
+  -- here falls back to GET: a password must never go in a URL.
+  local function raTransport()
+    local f = mod.fetch
+    if type(f) ~= "table" or type(f.post) ~= "function" then return nil end
+    return {
+      post = function(req)
+        return f:post(req.url, req.body, { contentType = req.contentType,
+          accept = "application/json", maxSeconds = 20 })
+      end,
+      poll = function(handle) return f:poll(handle) end,
+      release = function(handle) return f:release(handle) end,
+    }
+  end
+  -- Sign-in from the launcher's mod settings, kept by the engine on this
+  -- device: a username with a password (sent once, for a token) or a
+  -- connect token (as emulators take it). Never in the save or the options.
+  local function raVault()
+    local c = mod.credentials
+    local usable = type(c) == "table" and type(c.get) == "function"
+    return {
+      credentials = function()
+        if not usable then return nil, "waits on gen1recomp#3188" end
+        return c:get("retroachievements")
+      end,
+      keep = function(user, token)
+        if usable and type(c.set) == "function" then c:set("retroachievements", { user = user, token = token }) end
+      end,
+      forget = function()
+        if usable and type(c.clear) == "function" then c:clear("retroachievements") end
+      end,
+    }
+  end
+  sender = Sender.new({
+    RA = RA, transport = raTransport(), vault = raVault(),
+    store = { get = function() return mod.save:get("ra") end, set = function(t) mod.save:set("ra", t) end },
+    now = now, clock = os.time,
+    rows = function() return ach.list({ source = "core", unlocked = true }) end,
+  })
+  local function raOn()
+    return mod.options:get("raSend") == true and ach.currentGame() ~= nil
+  end
+  if ach.supports("ra_mode") then
+    mod.events:on(ach.events.unlocked, function(ev)
+      if type(ev) ~= "table" or not raOn() then return end
+      local row = ach.get(ev.key)
+      if type(row) == "table" then pcall(sender.unlocked, sender, row, ev.raMode == true) end
+    end)
+  end
+
   ach.addCardNote(mod, function()
     state.off = mod.options:get("onlineScores") == false
     state.button = mod.options:get("linkButton") ~= false
-    return Client.note(state)
+    local lines = Client.note(state)
+    local ra = raOn() and sender:line()
+    if ra and #lines < 3 then lines[#lines + 1] = ra end
+    return lines
   end, {
     onPress = function()
       if mod.options:get("onlineScores") == false or mod.options:get("linkButton") == false then
@@ -181,6 +249,7 @@ return function(mod)
 
   mod.hooks:wrap("core.update", function(nextFn, game, dt, ...)
     local result = nextFn(game, dt, ...)
+    if ach.supports("ra_mode") then pcall(sender.update, sender, raOn()) end
     if current then
       local r = mod.fetch:poll(current.handle) or { status = "error", err = "lost the request" }
       if r.status ~= "pending" then

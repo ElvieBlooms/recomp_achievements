@@ -8,6 +8,14 @@
   Gen 1 leader challenges and Blue's one-visit gym sweeps, or for the Gen 3
   gym trainer sweeps after the leader. Off is unchanged, except that an
   unlock earned through a rematch is now marked as one in the save.
+- **SEND TO RA** in Recomp Achievements Online: casual unlocks to
+  RetroAchievements with your own account. Built and tested, and waiting
+  on the engine (gen1recomp#3188): until then the card says RA: AWAITS
+  ENGINE and nothing is sent. Earlier official unlocks in a save go once,
+  then new ones earned with RA MODE on. Never hardcore, never rematch
+  unlocks, never bonus or custom cart ones.
+- For other mods: list() rows and unlocked events carry `loose` and
+  `raGameId`, and unlocked events `raMode` (capability `ra_mode`).
 
 ## 2.9.1
 

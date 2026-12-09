@@ -107,7 +107,8 @@ ordinary problems.
 
 ```lua
 mod.events:on(ach.events.ready, function(ev) end)     -- { game, how = "loaded"|"created" }
-mod.events:on(ach.events.unlocked, function(ev) end)  -- { key, id, source, provider, title, points, how, official, raId }
+mod.events:on(ach.events.unlocked, function(ev) end)  -- { key, id, source, provider, title, points, how, official, raId,
+--   raGameId, loose, raMode }  (the last three since 2.10.0, ra_mode)
 mod.events:on(ach.events.progress, function(ev) end)  -- { key, id, source, provider, value, goal }
 ```
 

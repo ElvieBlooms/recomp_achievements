@@ -28,6 +28,9 @@ Api.CAPABILITIES = {
   progress = true, query = true, events = true, games_filter = true,
   hidden = true, official_totals = true, leaderboard_card = true, provider_tabs = true,
   extra_card = true, card_notes = true, card_note_press = true,
+  -- since 2.10.0: rows and unlocked events carry loose (a rematch
+  -- allowance) and raGameId, and unlocked events raMode
+  ra_mode = true,
   cart_lists = true,
 }
 

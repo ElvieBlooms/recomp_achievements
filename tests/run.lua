@@ -1992,6 +1992,209 @@ test("pins: START pins in the menu, top of the list, tracker, unpinned on unlock
   env.loader.modOptions.recomp_achievements.tracker = nil
 end)
 
+test("RetroAchievements: requests and replies as rcheevos builds them", function()
+  local RA = assert(loadfile(H.PROJECT .. "/recomp_achievements_online/ra.lua"))()
+  eq(RA.md5(""), "d41d8cd98f00b204e9800998ecf8427e", "md5 empty")
+  eq(RA.md5("abc"), "900150983cd24fb0d6963f7d28e17f72", "md5 abc")
+  eq(RA.md5(("a"):rep(1000)), "cabe45dcc9ae5b66ba86600cca6b8ba8", "md5 over several blocks")
+  local r = RA.login("Elvie", { password = "pa ss&" })
+  eq(r.url, "https://retroachievements.org/dorequest.php", "dorequest")
+  eq(r.body, "r=login2&u=Elvie&p=pa%20ss%26", "login with a password, form-encoded")
+  eq(r.contentType, "application/x-www-form-urlencoded", "as a form")
+  eq(RA.login("Elvie", { token = "TOK" }).body, "r=login2&u=Elvie&t=TOK", "or with a connect token")
+  check(RA.login("Elvie", {}) == nil and RA.login("", { token = "x" }) == nil, "nothing to sign in with")
+  eq(RA.startSession("Elvie", "TOK", 576).body, "r=startsession&u=Elvie&t=TOK&g=576", "session")
+  eq(RA.award("Elvie", "TOK", 1234).body,
+    "r=awardachievement&u=Elvie&t=TOK&a=1234&h=0&v=" .. RA.md5("1234Elvie0"), "award, casual, signed")
+  eq(RA.award("Elvie", "TOK", 1234, 60).body,
+    "r=awardachievement&u=Elvie&t=TOK&a=1234&h=0&o=60&v=" .. RA.md5("1234Elvie0123460"), "a late one says how late")
+  check(not RA.award("Elvie", "TOK", 1234).body:find("h=1", 1, true), "never hardcore")
+
+  eq(RA.reply("ok", '{"Success":true,"User":"Elvie","Token":"abc"}').data.Token, "abc", "ok reply")
+  local already = RA.reply("ok", '{"Success":false,"Error":"User already has this achievement awarded."}')
+  check(already.kind == "ok" and already.already, "already on the account counts")
+  eq(RA.reply("ok", '{"Success":false,"Error":"Invalid user/password combination.","Code":"invalid_credentials"}').kind,
+    "signin", "bad password")
+  eq(RA.reply("ok", '{"Success":false,"Error":"x","Code":"expired_token"}').kind, "signin", "expired token")
+  eq(RA.reply("ok", '{"Success":false,"Error":"Achievement not found"}').kind, "refused", "refused")
+  eq(RA.reply("error", nil).kind, "retry", "no connection")
+  eq(RA.reply("ok", "{}", 503).kind, "retry", "server error")
+  eq(RA.reply("ok", "<html>").kind, "retry", "unreadable")
+  local j = RA.json('{"a":[1,2.5,-3],"b":"x\\u00e9\\n","c":null,"d":false}')
+  check(j and j.a[2] == 2.5 and j.a[3] == -3 and j.b == "x\195\169\n" and j.d == false, "json")
+  check(RA.json('{"a":1} junk') == nil and RA.json("") == nil, "bad json")
+  local waits = {}
+  for n = 1, 10 do waits[n] = RA.backoff(n) end
+  eq(table.concat(waits, ","), "0,1,2,4,8,16,32,64,120,120", "retry waits")
+
+  local row = { unlocked = true, official = true, source = "core", raId = 1234, raGameId = 576 }
+  check(RA.eligible(row), "an RA-list unlock")
+  for _, bad in ipairs({ { loose = true }, { unlocked = false }, { official = false }, { source = "mod:x" },
+                         { extra = true }, { archived = true }, { raId = false } }) do
+    local copy = {}
+    for k, v in pairs(row) do copy[k] = v end
+    for k, v in pairs(bad) do copy[k] = v ~= false and v or nil end
+    check(not RA.eligible(copy), "not sent: " .. next(bad))
+  end
+  eq(RA.userAgent("2.10.0", "0.4.10", "Android"), "recomp_achievements_online/2.10.0 (Gen1Recomp 0.4.10; Android)",
+    "the agent asked for in #3188")
+end)
+
+test("RetroAchievements sender: sign in, earlier unlocks, sessions, retries", function()
+  local RA = assert(loadfile(H.PROJECT .. "/recomp_achievements_online/ra.lua"))()
+  local Sender = assert(loadfile(H.PROJECT .. "/recomp_achievements_online/ra_sender.lua"))()
+  local t, wall = 0, 1000000
+  local saved
+  local sent, replies = {}, {}
+  local transport = {
+    post = function(req) sent[#sent + 1] = req.body; return #sent end,
+    poll = function(h)
+      local r = replies[h]
+      if r == nil then return { status = "pending" } end
+      return r
+    end,
+    release = function() end,
+  }
+  local creds = { user = "Elvie", password = "hunter2" }
+  local kept, forgot = nil, 0
+  local vault = {
+    credentials = function() if creds then return creds end return nil, "none" end,
+    keep = function(u, tok) kept = { u, tok }; creds = { user = u, token = tok } end,
+    forget = function() forgot = forgot + 1 end,
+  }
+  local rows = {
+    { key = "core:a", unlocked = true, official = true, source = "core", raId = 11, raGameId = 576, at = wall - 3600 },
+    { key = "core:b", unlocked = true, official = true, source = "core", raId = 12, raGameId = 576, at = wall - 60, loose = true },
+  }
+  local function new(tr)
+    return Sender.new({ RA = RA, transport = tr, vault = vault, now = function() return t end,
+      clock = function() return wall end, rows = function() return rows end,
+      store = { get = function() return saved end, set = function(x) saved = x end } })
+  end
+  local function reply(body) replies[#sent] = { status = "ok", body = body } end
+  local function last(prefix) return sent[#sent] and sent[#sent]:sub(1, #prefix) == prefix end
+
+  -- no POST in the engine yet: says so, sends nothing
+  local waiting = new(nil)
+  waiting:update(true)
+  eq(waiting:line(), "RA: AWAITS ENGINE", "waits on #3188")
+  waiting:update(false)
+  eq(waiting:line(), nil, "nothing on the card when it's off")
+
+  local s = new(transport)
+  s:update(true)
+  check(last("r=login2&u=Elvie&p=hunter2"), "signs in with the password")
+  reply('{"Success":true,"User":"Elvie","Token":"TOK"}')
+  s:update(true)
+  eq(kept and kept[2], "TOK", "keeps the token")
+  eq(#saved.pending, 1, "earlier unlocks queued once, the rematch one left out")
+  s:update(true)
+  check(last("r=startsession&u=Elvie&t=TOK&g=576"), "session for the game")
+  reply('{"Success":true}')
+  s:update(true)
+  s:update(true)
+  check(last("r=awardachievement&u=Elvie&t=TOK&a=11&h=0&o=3600&v="), "the earlier one, an hour late")
+  eq(s:line(), "RA: SENDING 1", "card while sending")
+  reply('{"Success":true,"Score":5}')
+  s:update(true)
+  check(saved.users.elvie.sent["11"] ~= nil and #saved.pending == 0, "recorded as sent")
+  eq(s:line(), "RA: 1 SENT", "card after")
+  check(not saved.users.elvie.password and not tostring(saved.users.elvie.token):find("TOK"), "no secrets in the save")
+
+  -- a new unlock: only with RA MODE on
+  local new1 = { key = "core:c", unlocked = true, official = true, source = "core", raId = 13, raGameId = 576, at = wall }
+  check(not s:unlocked(new1, false), "RA MODE off: not sent")
+  check(s:unlocked(new1, true), "RA MODE on: queued")
+  check(not s:unlocked(new1, true), "only once")
+  t = t + 2
+  s:update(true)
+  check(last("r=awardachievement&u=Elvie&t=TOK&a=13&h=0&v="), "sent as just earned")
+  -- no reply: one retry at once, then waits that grow
+  replies[#sent] = { status = "error", err = "timeout" }
+  s:update(true)
+  eq(s:line(), "RA: 1 WAITING", "waiting to retry")
+  local n = #sent
+  s:update(true)
+  eq(#sent, n + 1, "first retry at once")
+  replies[#sent] = { status = "error" }
+  s:update(true)
+  s:update(true)
+  eq(#sent, n + 1, "then a wait")
+  t = t + 1.5
+  s:update(true)
+  eq(#sent, n + 2, "and again after it")
+  reply('{"Success":false,"Error":"User already has this achievement awarded."}')
+  s:update(true)
+  check(saved.users.elvie.sent["13"] ~= nil, "already there counts as sent")
+
+  -- refused: not retried, kept with the reason
+  s:unlocked({ key = "core:d", unlocked = true, official = true, source = "core", raId = 99, raGameId = 576, at = wall }, true)
+  t = t + 2
+  s:update(true)
+  reply('{"Success":false,"Error":"Unknown achievement"}')
+  s:update(true)
+  eq(saved.users.elvie.refused["99"], "Unknown achievement", "refusal kept")
+  eq(#saved.pending, 0, "and dropped")
+
+  -- the token goes bad: forget it, and don't retry the same details
+  s:unlocked({ key = "core:e", unlocked = true, official = true, source = "core", raId = 14, raGameId = 576, at = wall }, true)
+  t = t + 2
+  s:update(true)
+  reply('{"Success":false,"Error":"Token expired","Code":"expired_token"}')
+  s:update(true)
+  eq(forgot, 1, "forgot the token")
+  eq(s:line(), "RA: SIGN IN AGAIN", "asks to sign in again")
+  t = t + 60
+  s:update(true)
+  check(last("r=login2&u=Elvie&t=TOK"), "tries the kept token once")
+  reply('{"Success":false,"Error":"Invalid","Code":"invalid_credentials"}')
+  s:update(true)
+  local before = #sent
+  for _ = 1, 5 do t = t + 60; s:update(true) end
+  eq(#sent, before, "the same refused details aren't tried again")
+  creds = { user = "Elvie", password = "new" }
+  s:update(true)
+  check(last("r=login2&u=Elvie&p=new"), "new details are")
+end)
+
+test("SEND TO RA on today's engine: waits on #3188, sends nothing", function()
+  local requests = {}
+  local fake = {
+    available = function() return true end,
+    get = function(url) requests[#requests + 1] = url; return #requests end,
+    post = function(url) requests[#requests + 1] = "POST " .. url; return #requests end,
+    poll = function() return { status = "pending" } end,
+    release = function() end, cancel = function() end,
+  }
+  local saved = package.loaded["src.net.Fetch"]
+  package.loaded["src.net.Fetch"] = fake
+  local ok, err = pcall(function()
+    local env = H.boot({ "recomp_achievements", "recomp_achievements_online" })
+    env.loader.modOptions.recomp_achievements_online = { raSend = true, onlineScores = false }
+    env.loader.modOptions.recomp_achievements = env.loader.modOptions.recomp_achievements or {}
+    env.loader.modOptions.recomp_achievements.raMode = "on"
+    env:newGame()
+    env.game.save.inventory.BOULDERBADGE = 1
+    env:setFlag("EVENT_BEAT_BROCK")
+    for _ = 1, 5 do env:frame() end
+    for _, item in ipairs(env:startMenu()) do
+      if item.label == "TROPHIES" or item.label == "TROPHY" then item.onSelect() end
+    end
+    env:press("select"); env:draw()
+    check(H.screenHas("RA: AWAITS ENGINE"), "the card says it's waiting on the engine")
+    env:press("b"); env:press("b")
+    for _, r in ipairs(requests) do
+      check(not r:find("retroachievements", 1, true), "nothing to RetroAchievements: " .. r)
+    end
+    -- an unlock with RA MODE on waits in the save for the day it can go
+    local ra = env.game.save.modData.recomp_achievements_online.ra
+    check(ra and #ra.pending >= 1, "Brock's badge waits to be sent")
+    env.loader.modOptions.recomp_achievements.raMode = nil
+  end)
+  package.loaded["src.net.Fetch"] = saved
+  if not ok then error(err, 0) end
+end)
+
 test("pins: ledger keeps three at most and drops bad keys", function()
   local Ledger = assert(loadfile(H.PROJECT .. "/recomp_achievements/core/ledger.lua"))()
   local saved = {}
