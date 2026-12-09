@@ -43,6 +43,11 @@ Extra Credit lines if SEND EXTRA CREDIT is on, and a random key kept in
 your save. Cloudflare sees your IP address like any website does. Nothing
 is sent to RetroAchievements.
 
+RetroAchievements now lets recomps send casual-mode unlocks. Doing that
+properly needs two engine changes first (a POST request with a reply, and a
+User-Agent with the mod's version), asked for in
+[gen1recomp#3188](https://github.com/bryanthaboi/gen1recomp/issues/3188).
+
 ## Options
 
 In the MODS menu:
