@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-10T21:43:25Z",
+ "updated": "2026-12-10T21:43:27Z",
  "banned": [],
  "games": {
   "red": {
@@ -729,14 +729,14 @@
   "pokepink": {
    "entries": [
     {
-     "name": "ELVIE",
-     "points": 55,
-     "earned": 17,
+     "name": "Elvie",
+     "points": 63,
+     "earned": 21,
      "saveId": "2JJB78",
-     "time": 549,
+     "time": 591,
      "owner": "online:7d2419d7ed1f98b0b5b79ef297105f7e",
      "via": "online",
-     "date": "2026-11-26T20:15:04Z",
+     "date": "2026-12-10T21:43:27Z",
      "first": "2026-11-14T13:26:41Z",
      "src": "online:7d2419d7ed1f98b0b5b79ef297105f7e"
     },
