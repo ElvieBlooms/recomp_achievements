@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-10T22:07:26Z",
+ "updated": "2026-12-11T19:21:34Z",
  "banned": [],
  "games": {
   "red": {
@@ -544,6 +544,18 @@
      "date": "2026-11-12T14:11:39Z",
      "first": "2026-11-12T14:11:39Z",
      "src": "online:6c9a862a29b72e444fa2d392c3631461"
+    },
+    {
+     "name": "Gareth",
+     "points": 10,
+     "earned": 6,
+     "saveId": "YY0M8P",
+     "time": 24,
+     "owner": "online:72f9fd4faad17d882aac97843459c3d4",
+     "via": "online",
+     "date": "2026-12-11T19:21:34Z",
+     "first": "2026-12-11T19:21:34Z",
+     "src": "online:72f9fd4faad17d882aac97843459c3d4"
     }
    ],
    "title": "Pokemon LeafGreen",
