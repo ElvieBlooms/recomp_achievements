@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-12T06:21:44Z",
+ "updated": "2026-12-13T03:24:38Z",
  "banned": [],
  "games": {
   "red": {
@@ -2420,6 +2420,54 @@
      "date": "2026-11-21T07:04:54Z",
      "first": "2026-11-21T07:04:54Z",
      "src": "online:043d74ab9cfb0ba1c1647b3d3ca1f9cc"
+    },
+    {
+     "name": "Azazle",
+     "points": 2,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 1,
+       "total": 11,
+       "points": 2
+      },
+      "facets": {
+       "earned": 0,
+       "total": 9,
+       "points": 0
+      },
+      "max_raids": {
+       "earned": 0,
+       "total": 14,
+       "points": 0
+      },
+      "name_tags": {
+       "earned": 0,
+       "total": 13,
+       "points": 0
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      },
+      "play_nav": {
+       "earned": 0,
+       "total": 63,
+       "points": 0
+      }
+     },
+     "saveId": "TFC488",
+     "owner": "online:82930f6b2155e5ed077ed224e2fefd97",
+     "via": "online",
+     "date": "2026-12-13T03:24:38Z",
+     "first": "2026-12-13T03:24:38Z",
+     "src": "online:82930f6b2155e5ed077ed224e2fefd97"
     }
    ]
   },
