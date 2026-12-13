@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-13T04:04:06Z",
+ "updated": "2026-12-13T04:04:09Z",
  "banned": [],
  "games": {
   "red": {
@@ -2371,6 +2371,54 @@
      "date": "2026-12-06T14:45:05Z",
      "first": "2026-12-06T14:45:05Z",
      "src": "online:ffd7bd6732eb0832eb72273b0473b069"
+    },
+    {
+     "name": "Azazle",
+     "points": 7,
+     "earned": 2,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 1,
+       "total": 11,
+       "points": 2
+      },
+      "facets": {
+       "earned": 1,
+       "total": 9,
+       "points": 5
+      },
+      "max_raids": {
+       "earned": 0,
+       "total": 14,
+       "points": 0
+      },
+      "name_tags": {
+       "earned": 0,
+       "total": 13,
+       "points": 0
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      },
+      "play_nav": {
+       "earned": 0,
+       "total": 63,
+       "points": 0
+      }
+     },
+     "saveId": "BXJA7P",
+     "owner": "online:58c3bea6e1426159e43631e5fdb01bb3",
+     "via": "online",
+     "date": "2026-12-13T04:04:09Z",
+     "first": "2026-12-13T04:04:09Z",
+     "src": "online:58c3bea6e1426159e43631e5fdb01bb3"
     },
     {
      "name": "JOtts",
