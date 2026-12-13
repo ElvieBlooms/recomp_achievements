@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-13T22:13:32Z",
+ "updated": "2026-12-13T23:22:10Z",
  "banned": [],
  "games": {
   "red": {
@@ -1629,6 +1629,49 @@
      "date": "2026-11-18T14:10:42Z",
      "first": "2026-11-18T14:10:42Z",
      "src": "online:1d5a6f9f9002188d6406b363e3f08643"
+    },
+    {
+     "name": "Azazle",
+     "points": 23,
+     "earned": 4,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 17,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 4,
+       "total": 9,
+       "points": 23
+      },
+      "facets": {
+       "earned": 0,
+       "total": 10,
+       "points": 0
+      },
+      "name_tags": {
+       "earned": 0,
+       "total": 17,
+       "points": 0
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      },
+      "play_nav": {
+       "earned": 0,
+       "total": 62,
+       "points": 0
+      }
+     },
+     "saveId": "V06Y63",
+     "owner": "online:6888427615fe61881a92766379ba6ec3",
+     "via": "online",
+     "date": "2026-12-13T23:22:10Z",
+     "first": "2026-12-13T23:22:10Z",
+     "src": "online:6888427615fe61881a92766379ba6ec3"
     },
     {
      "name": "KRIS",
