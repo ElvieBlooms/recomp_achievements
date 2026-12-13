@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-13T05:19:31Z",
+ "updated": "2026-12-13T05:19:36Z",
  "banned": [],
  "games": {
   "red": {
@@ -2195,6 +2195,54 @@
      "src": "online:46866d66f41c795dd00bf08f633685d6"
     },
     {
+     "name": "Azazle",
+     "points": 61,
+     "earned": 12,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 5,
+       "total": 11,
+       "points": 28
+      },
+      "facets": {
+       "earned": 1,
+       "total": 9,
+       "points": 5
+      },
+      "max_raids": {
+       "earned": 0,
+       "total": 14,
+       "points": 0
+      },
+      "name_tags": {
+       "earned": 2,
+       "total": 13,
+       "points": 3
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      },
+      "play_nav": {
+       "earned": 4,
+       "total": 63,
+       "points": 25
+      }
+     },
+     "saveId": "8A2HN1",
+     "owner": "online:1374ca06bcc054ba1b526db339b9d3c3",
+     "via": "online",
+     "date": "2026-12-13T05:19:36Z",
+     "first": "2026-12-13T04:31:10Z",
+     "src": "online:1374ca06bcc054ba1b526db339b9d3c3"
+    },
+    {
      "name": "JOtt",
      "points": 57,
      "earned": 11,
@@ -2431,54 +2479,6 @@
      "date": "2026-12-13T04:04:09Z",
      "first": "2026-12-13T04:04:09Z",
      "src": "online:58c3bea6e1426159e43631e5fdb01bb3"
-    },
-    {
-     "name": "Azazle",
-     "points": 7,
-     "earned": 2,
-     "sources": {
-      "bonus": {
-       "earned": 0,
-       "total": 1,
-       "points": 0
-      },
-      "emerald_lens": {
-       "earned": 1,
-       "total": 11,
-       "points": 2
-      },
-      "facets": {
-       "earned": 1,
-       "total": 9,
-       "points": 5
-      },
-      "max_raids": {
-       "earned": 0,
-       "total": 14,
-       "points": 0
-      },
-      "name_tags": {
-       "earned": 0,
-       "total": 13,
-       "points": 0
-      },
-      "national_dex_gen3": {
-       "earned": 0,
-       "total": 34,
-       "points": 0
-      },
-      "play_nav": {
-       "earned": 0,
-       "total": 63,
-       "points": 0
-      }
-     },
-     "saveId": "8A2HN1",
-     "owner": "online:1374ca06bcc054ba1b526db339b9d3c3",
-     "via": "online",
-     "date": "2026-12-13T04:45:28Z",
-     "first": "2026-12-13T04:31:10Z",
-     "src": "online:1374ca06bcc054ba1b526db339b9d3c3"
     },
     {
      "name": "JOtts",
