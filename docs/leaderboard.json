@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-14T04:23:21Z",
+ "updated": "2026-12-14T04:23:26Z",
  "banned": [],
  "games": {
   "red": {
@@ -2239,38 +2239,9 @@
      "src": "online:77a690f2d16cfeeb3a4ed57cf8242292"
     },
     {
-     "name": "Elvie",
-     "points": 106,
-     "earned": 9,
-     "sources": {
-      "bonus": {
-       "earned": 1,
-       "total": 1,
-       "points": 1
-      },
-      "facets": {
-       "earned": 8,
-       "total": 9,
-       "points": 105
-      },
-      "play_nav": {
-       "earned": 0,
-       "total": 63,
-       "points": 0
-      }
-     },
-     "saveId": "6F4FB8",
-     "owner": "gh:elvieblooms",
-     "via": "github",
-     "date": "2026-10-31T18:28:25Z",
-     "first": "2026-10-31T18:28:25Z",
-     "github": "ElvieBlooms",
-     "issue": 3
-    },
-    {
      "name": "Azazle",
-     "points": 103,
-     "earned": 18,
+     "points": 183,
+     "earned": 27,
      "sources": {
       "bonus": {
        "earned": 0,
@@ -2303,17 +2274,46 @@
        "points": 0
       },
       "play_nav": {
-       "earned": 7,
+       "earned": 16,
        "total": 63,
-       "points": 45
+       "points": 125
       }
      },
      "saveId": "8A2HN1",
      "owner": "online:1374ca06bcc054ba1b526db339b9d3c3",
      "via": "online",
-     "date": "2026-12-14T01:51:35Z",
+     "date": "2026-12-14T04:23:26Z",
      "first": "2026-12-13T04:31:10Z",
      "src": "online:1374ca06bcc054ba1b526db339b9d3c3"
+    },
+    {
+     "name": "Elvie",
+     "points": 106,
+     "earned": 9,
+     "sources": {
+      "bonus": {
+       "earned": 1,
+       "total": 1,
+       "points": 1
+      },
+      "facets": {
+       "earned": 8,
+       "total": 9,
+       "points": 105
+      },
+      "play_nav": {
+       "earned": 0,
+       "total": 63,
+       "points": 0
+      }
+     },
+     "saveId": "6F4FB8",
+     "owner": "gh:elvieblooms",
+     "via": "github",
+     "date": "2026-10-31T18:28:25Z",
+     "first": "2026-10-31T18:28:25Z",
+     "github": "ElvieBlooms",
+     "issue": 3
     },
     {
      "name": "Ryu",
