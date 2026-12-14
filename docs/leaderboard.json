@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-14T04:37:42Z",
+ "updated": "2026-12-14T11:37:04Z",
  "banned": [],
  "games": {
   "red": {
@@ -674,13 +674,13 @@
     },
     {
      "name": "MAY",
-     "points": 1,
-     "earned": 1,
+     "points": 5,
+     "earned": 3,
      "saveId": "Y5PK50",
-     "time": 1,
+     "time": 4,
      "owner": "online:6367aff938a81e82b1308d3a4c71650c",
      "via": "online",
-     "date": "2026-11-15T14:13:29Z",
+     "date": "2026-12-14T11:37:04Z",
      "first": "2026-11-15T14:13:29Z",
      "src": "online:6367aff938a81e82b1308d3a4c71650c"
     },
