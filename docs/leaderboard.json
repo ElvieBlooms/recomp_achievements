@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-13T23:22:10Z",
+ "updated": "2026-12-14T00:10:49Z",
  "banned": [],
  "games": {
   "red": {
@@ -1349,6 +1349,54 @@
      "date": "2026-11-27T03:39:58Z",
      "first": "2026-11-25T02:05:25Z",
      "src": "online:7b402e0949eb5d24d29968bd6fec9c80"
+    },
+    {
+     "name": "Azazle",
+     "points": 2,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 16,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 0,
+       "total": 10,
+       "points": 0
+      },
+      "facets": {
+       "earned": 0,
+       "total": 12,
+       "points": 0
+      },
+      "name_tags": {
+       "earned": 0,
+       "total": 13,
+       "points": 0
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      },
+      "pika_remastered": {
+       "earned": 1,
+       "total": 5,
+       "points": 2
+      },
+      "play_nav": {
+       "earned": 0,
+       "total": 62,
+       "points": 0
+      }
+     },
+     "saveId": "NW2C4B",
+     "owner": "online:6d31ed480e563508bfef8a3363b543cc",
+     "via": "online",
+     "date": "2026-12-14T00:10:49Z",
+     "first": "2026-12-14T00:10:49Z",
+     "src": "online:6d31ed480e563508bfef8a3363b543cc"
     }
    ]
   },
