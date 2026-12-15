@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-15T02:03:47Z",
+ "updated": "2026-12-15T03:38:44Z",
  "banned": [],
  "games": {
   "red": {
@@ -2284,42 +2284,9 @@
   "emerald": {
    "entries": [
     {
-     "name": "POOT",
-     "points": 200,
-     "earned": 26,
-     "sources": {
-      "bonus": {
-       "earned": 0,
-       "total": 1,
-       "points": 0
-      },
-      "max_raids": {
-       "earned": 8,
-       "total": 14,
-       "points": 60
-      },
-      "national_dex_gen3": {
-       "earned": 1,
-       "total": 34,
-       "points": 10
-      },
-      "play_nav": {
-       "earned": 17,
-       "total": 63,
-       "points": 130
-      }
-     },
-     "saveId": "BQY9M1",
-     "owner": "online:77a690f2d16cfeeb3a4ed57cf8242292",
-     "via": "online",
-     "date": "2026-12-12T06:21:44Z",
-     "first": "2026-11-22T07:36:20Z",
-     "src": "online:77a690f2d16cfeeb3a4ed57cf8242292"
-    },
-    {
      "name": "Azazle",
-     "points": 193,
-     "earned": 28,
+     "points": 218,
+     "earned": 32,
      "sources": {
       "bonus": {
        "earned": 0,
@@ -2352,17 +2319,50 @@
        "points": 0
       },
       "play_nav": {
-       "earned": 17,
+       "earned": 21,
        "total": 63,
-       "points": 135
+       "points": 160
       }
      },
      "saveId": "8A2HN1",
      "owner": "online:1374ca06bcc054ba1b526db339b9d3c3",
      "via": "online",
-     "date": "2026-12-15T02:03:45Z",
+     "date": "2026-12-15T03:38:44Z",
      "first": "2026-12-13T04:31:10Z",
      "src": "online:1374ca06bcc054ba1b526db339b9d3c3"
+    },
+    {
+     "name": "POOT",
+     "points": 200,
+     "earned": 26,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "max_raids": {
+       "earned": 8,
+       "total": 14,
+       "points": 60
+      },
+      "national_dex_gen3": {
+       "earned": 1,
+       "total": 34,
+       "points": 10
+      },
+      "play_nav": {
+       "earned": 17,
+       "total": 63,
+       "points": 130
+      }
+     },
+     "saveId": "BQY9M1",
+     "owner": "online:77a690f2d16cfeeb3a4ed57cf8242292",
+     "via": "online",
+     "date": "2026-12-12T06:21:44Z",
+     "first": "2026-11-22T07:36:20Z",
+     "src": "online:77a690f2d16cfeeb3a4ed57cf8242292"
     },
     {
      "name": "Elvie",
