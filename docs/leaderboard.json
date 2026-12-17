@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-17T10:31:02Z",
+ "updated": "2026-12-17T10:35:37Z",
  "banned": [],
  "games": {
   "red": {
@@ -255,13 +255,13 @@
     },
     {
      "name": "GOLD",
-     "points": 11,
-     "earned": 3,
+     "points": 16,
+     "earned": 4,
      "saveId": "86ZFY1",
-     "time": 20,
+     "time": 21,
      "owner": "online:8b9223aeae71b8453fa6e2cff85e466e",
      "via": "online",
-     "date": "2026-12-17T10:31:02Z",
+     "date": "2026-12-17T10:35:37Z",
      "first": "2026-12-14T12:12:51Z",
      "src": "online:8b9223aeae71b8453fa6e2cff85e466e"
     },
