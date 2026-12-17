@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-17T04:01:47Z",
+ "updated": "2026-12-17T04:10:15Z",
  "banned": [],
  "games": {
   "red": {
@@ -1859,6 +1859,24 @@
      "date": "2026-11-25T17:33:43Z",
      "first": "2026-11-25T17:33:43Z",
      "src": "online:c3b1b3d7b2897bf88829ac8c0f55a5d1"
+    },
+    {
+     "name": "Orochi",
+     "points": 7,
+     "earned": 2,
+     "sources": {
+      "bonus": {
+       "earned": 2,
+       "total": 17,
+       "points": 7
+      }
+     },
+     "saveId": "M66Z8F",
+     "owner": "online:445bea1006c173ab79e540ae909e0eef",
+     "via": "online",
+     "date": "2026-12-17T04:10:15Z",
+     "first": "2026-12-17T04:10:15Z",
+     "src": "online:445bea1006c173ab79e540ae909e0eef"
     },
     {
      "name": "AIDAN",
