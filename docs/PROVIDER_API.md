@@ -1,4 +1,4 @@
-# Recomp Achievements — Provider API (v1.6.0)
+# Recomp Achievements — Provider API (v1.7.0)
 
 How another Gen1Recomp mod adds its own achievements, reports progress,
 and listens for unlocks. `achievement_sandbox/main.lua` is a complete,
@@ -32,7 +32,8 @@ return function(mod)
 `ach.supports(name)` answers for these capabilities: `register`,
 `register_many`, `unlock`, `progress`, `query`, `events`, `games_filter`,
 `hidden`, since 1.1.0 `official_totals` and `leaderboard_card`, since
-1.3.0 `provider_tabs`, and since 1.6.0 `cart_lists`.
+1.3.0 `provider_tabs`, since 1.6.0 `cart_lists`, and since 1.7.0 `ra_mode`
+and `badges`.
 
 ## 3. Connect and register
 
@@ -108,7 +109,7 @@ ordinary problems.
 ```lua
 mod.events:on(ach.events.ready, function(ev) end)     -- { game, how = "loaded"|"created" }
 mod.events:on(ach.events.unlocked, function(ev) end)  -- { key, id, source, provider, title, points, how, official, raId,
---   raGameId, loose, raMode }  (the last three since 2.10.0, ra_mode)
+--   raGameId, loose, raMode }  (the last three since 1.7.0, ra_mode)
 mod.events:on(ach.events.progress, function(ev) end)  -- { key, id, source, provider, value, goal }
 ```
 
@@ -119,7 +120,7 @@ copies, so changing them changes nothing.
 Anyone can read any achievement:
 `ach.isUnlocked("core:champion")`, `ach.get(key)`,
 `ach.list({ source = "core", unlocked = true })`, `ach.totals()` and
-`ach.currentGame()`. Since 2.10.0 an RA-list row also has `badge`, RA's
+`ach.currentGame()`. Since 1.7.0 an RA-list row also has `badge`, RA's
 badge picture number, and `ach.setBadges(mod, fn)` lets an add-on supply
 the pictures: `fn(badge)` returns a LÖVE image or nil (capability
 `badges`). Recomp Achievements Online does this; the main mod never

@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.10.0
+## 3.0.0
 
 RetroAchievements, properly: their wording, their badges, and your unlocks
 on your own account.
@@ -23,7 +23,7 @@ on your own account.
   pinned tracker and second screen, downloaded once per save from their
   public media server. Locked ones are dimmed. Without the add-on, or with
   the classic menus, nothing changes.
-- For other mods: list() rows and unlocked events carry `loose` and
+- For other mods (API 1.7.0): list() rows and unlocked events carry `loose` and
   `raGameId`, and unlocked events `raMode` (capability `ra_mode`). Rows
   carry `badge`, and `setBadges` supplies the pictures (capability
   `badges`).
@@ -32,7 +32,7 @@ on your own account.
 - Update both zips together if you use Recomp Achievements Online.
 - SEND TO RA needs Gen1Recomp 0.4.14 or later. Everything else works on the
   same engines as before.
-- Unlocks earned before 2.10.0 through a rematch aren't marked as such,
+- Unlocks earned before 3.0.0 through a rematch aren't marked as such,
   since there's no way to tell afterwards.
 
 Everything else is unchanged from 2.9.1.

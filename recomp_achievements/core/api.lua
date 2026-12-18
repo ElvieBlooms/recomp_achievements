@@ -22,16 +22,16 @@
 
 local Api = {}
 
-Api.VERSION = "1.6.0"
+Api.VERSION = "1.7.0"
 Api.CAPABILITIES = {
   register = true, register_many = true, unlock = true,
   progress = true, query = true, events = true, games_filter = true,
   hidden = true, official_totals = true, leaderboard_card = true, provider_tabs = true,
   extra_card = true, card_notes = true, card_note_press = true,
-  -- since 2.10.0: rows and unlocked events carry loose (a rematch
+  -- since 1.7.0: rows and unlocked events carry loose (a rematch
   -- allowance) and raGameId, and unlocked events raMode
   ra_mode = true,
-  -- since 2.10.0: rows carry badge (RA's badge number), and setBadges
+  -- since 1.7.0: rows carry badge (RA's badge number), and setBadges
   badges = true,
   cart_lists = true,
 }
@@ -289,7 +289,7 @@ function Api.install(mod, engine, util, Share, Modern)
              label = list.label, provider = list.provider }
   end)
 
-  -- Badge art for the modern menu and popups (since 2.10.0). fn(badge)
+  -- Badge art for the modern menu and popups (since 1.7.0). fn(badge)
   -- gets RA's badge number as a string and returns a LÖVE image, or nil
   -- while it hasn't got one. The online add-on uses it; this mod never
   -- downloads anything itself. setBadges(providerId, nil) turns it off.

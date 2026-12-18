@@ -1,7 +1,7 @@
 {
   "id": "recomp_achievements_online",
   "name": "Recomp Achievements Online",
-  "version": "2.10.0",
+  "version": "3.0.0",
   "github": "ElvieBlooms/recomp_achievements",
   "api": 3,
   "entry": "main.lua",
