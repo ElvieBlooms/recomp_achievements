@@ -56,28 +56,40 @@ badge dimmed. The classic Game Boy menus keep their own look.
 
 ## RetroAchievements (casual)
 
-RetroAchievements now lets recomps send casual-mode unlocks. **SEND TO RA**
-does that with your own RetroAchievements account, and it's built and
-waiting: it needs engine changes first, asked for in
-[gen1recomp#3188](https://github.com/bryanthaboi/gen1recomp/issues/3188).
-Until then the card says RA: AWAITS ENGINE and nothing goes to
-RetroAchievements.
+RetroAchievements lets recomps send casual-mode unlocks. **SEND TO RA**
+does that with your own RetroAchievements account. It needs Gen1Recomp
+0.4.14 or later (which added what it needs,
+[gen1recomp#3188](https://github.com/bryanthaboi/gen1recomp/issues/3188));
+on an older one the card says RA: NEEDS 0.4.14 and nothing is sent.
 
-Once the engine has them:
+To set it up, in the launcher's mod settings for Recomp Achievements Online:
 
-- You sign in from the launcher's mod settings, with your username and
-  password, or your username and connect token (the one RetroArch and
-  other emulators ask for). A password is sent once, for a token, and
-  never kept. Nothing about your account goes in the save.
-- The first time, the official achievements already in that save are sent,
-  each with how long ago it was earned. After that, new ones are sent as
-  you earn them while **RA MODE** (in Recomp Achievements' options) is on.
-- Only achievements from RetroAchievements' list for the game go, and
-  never ones earned through a rematch from another mod. Bonus, Extra Credit
-  and custom cart achievements stay here.
-- Casual mode only, never hardcore. If RetroAchievements turns your sign-in
-  down, it stops and asks you to sign in again rather than trying the same
-  details over and over.
+1. Turn on **SEND TO RA**.
+2. **RA USERNAME**: your RetroAchievements username.
+3. **RA TOKEN**: your connect token. It's the one emulators keep after you
+   sign in, for example `cheevos_token` in RetroArch's `retroarch.cfg`. It
+   isn't the Web API key on the RetroAchievements website, which can't
+   unlock anything.
+
+Type these in the launcher, not the in-game mod menu: the in-game one is
+the naming screen, which has no digits. The token is kept in the launcher's
+options, the same way RetroArch keeps it, and is shown there, so treat it
+like a password. It's never put in your save. A password sign-in isn't
+offered, because the engine has no hidden field to type one into yet.
+
+What's sent:
+
+- The first time, the official achievements already earned in that save,
+  each with how long ago it was earned. After that, new ones as you earn
+  them while **RA MODE** (in Recomp Achievements' options) is on.
+- Only achievements from RetroAchievements' list for the game, and never
+  ones earned through a rematch from another mod. Bonus, Extra Credit and
+  custom cart achievements stay here.
+- Casual mode only, never hardcore. The engine names the mod and version
+  in every request (`recomp_achievements_online/<version> (Gen1Recomp
+  <version>; <OS>)`), as RetroAchievements asks.
+- If RetroAchievements turns the token down, it stops and doesn't try the
+  same one again until you change it.
 
 The card shows how it's going on its last line: RA: SENDING, RA: 2 SENT,
 RA: SIGN IN AGAIN and so on.
@@ -91,7 +103,7 @@ In the MODS menu:
 - **LINK CODE ON A**: A on the card gets and shows a `/link` code. On by
   default; off, A closes the card as usual.
 - **SEND TO RA**: off by default. Casual unlocks to RetroAchievements, as
-  above.
+  above, with **RA USERNAME** and **RA TOKEN**.
 - **RA BADGES**: on by default. RetroAchievements' badge pictures in the
   menu and popups.
 

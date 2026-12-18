@@ -13,9 +13,11 @@
 --
 -- SEND TO RA (off by default) also sends casual unlocks to
 -- RetroAchievements with the player's own account (ra.lua, ra_sender.lua).
--- It waits on the engine for two things, gen1recomp#3188: a POST with a
--- reply, and somewhere safe to type the sign-in. Until then the card says
--- so and nothing goes to RetroAchievements.
+-- It needs the engine's POST, which came with 0.4.14 (gen1recomp#3188); on
+-- older engines the card says so and nothing goes to RetroAchievements.
+-- Sign-in is RA USERNAME and RA TOKEN in the launcher's mod settings: a
+-- connect token, kept in the options as emulators keep it. A password
+-- needs a masked field the engine doesn't have yet, so it isn't asked for.
 --
 -- RA BADGES (on by default) downloads RetroAchievements' badge pictures
 -- from their public media server for the menu and popups (badges.lua),
@@ -46,9 +48,13 @@ return function(mod)
     -- stays hidden until asked for, since it hands the save to whoever uses
     -- it and people share screenshots of the card.
     { key = "linkButton", type = "toggle", label = "LINK CODE ON A", default = true },
-    -- casual unlocks to RetroAchievements, with your own account; needs
-    -- gen1recomp#3188 before it can send anything
+    -- casual unlocks to RetroAchievements, with your own account (engine
+    -- 0.4.14 or later), signed in with the two rows below
     { key = "raSend", type = "toggle", label = "SEND TO RA", default = false },
+    -- typed in the launcher's mod settings, which takes any character; the
+    -- in-game naming screen has no digits, so a token can't go in there
+    { key = "raUser", type = "text", label = "RA USERNAME", default = "", maxLen = 32 },
+    { key = "raToken", type = "text", label = "RA TOKEN", default = "", maxLen = 64 },
     -- RetroAchievements' badge pictures in the menu and popups
     { key = "raBadges", type = "toggle", label = "RA BADGES", default = true },
   })
@@ -80,38 +86,58 @@ return function(mod)
   end
 
   -- ------------------ RetroAchievements
-  -- The engine's side of it, looked for by name: these are what #3188 asks
-  -- for, so this is the one place to match whatever it ships as. Nothing
-  -- here falls back to GET: a password must never go in a URL.
+  -- The engine's POST (0.4.14, gen1recomp#3188): mod.fetch:request. Only
+  -- engines with POST have it, so its absence is the check. A 4xx reply
+  -- still polls "ok" with its code, which is where RA puts its reasons.
+  -- Nothing here falls back to GET: a sign-in must never go in a URL. The
+  -- engine writes the User-Agent RA asks for:
+  -- recomp_achievements_online/<version> (Gen1Recomp <engine>; <OS>).
   local function raTransport()
     local f = mod.fetch
-    if type(f) ~= "table" or type(f.post) ~= "function" then return nil end
+    if type(f) ~= "table" or type(f.request) ~= "function" then return nil end
     return {
       post = function(req)
-        return f:post(req.url, req.body, { contentType = req.contentType,
-          accept = "application/json", maxSeconds = 20 })
+        if not f:available() then return nil, "no network" end
+        return f:request(req.url, { method = "POST", body = req.body,
+          contentType = req.contentType, accept = "application/json", maxSeconds = 20 })
       end,
-      poll = function(handle) return f:poll(handle) end,
+      poll = function(handle)
+        local r = f:poll(handle)
+        if type(r) == "table" then r.http = r.code end
+        return r
+      end,
       release = function(handle) return f:release(handle) end,
     }
   end
-  -- Sign-in from the launcher's mod settings, kept by the engine on this
-  -- device: a username with a password (sent once, for a token) or a
-  -- connect token (as emulators take it). Never in the save or the options.
+  local function trimmed(v)
+    return type(v) == "string" and v:match("^%s*(.-)%s*$") or ""
+  end
+  -- Where the sign-in comes from. A masked field from the engine, if it
+  -- ever has one (mod.credentials, the name asked for in #3188), takes a
+  -- password too; until then the launcher's RA USERNAME and RA TOKEN.
   local function raVault()
     local c = mod.credentials
-    local usable = type(c) == "table" and type(c.get) == "function"
+    if type(c) == "table" and type(c.get) == "function" then
+      return {
+        credentials = function() return c:get("retroachievements") end,
+        keep = function(user, token)
+          if type(c.set) == "function" then c:set("retroachievements", { user = user, token = token }) end
+        end,
+        forget = function()
+          if type(c.clear) == "function" then c:clear("retroachievements") end
+        end,
+      }
+    end
     return {
       credentials = function()
-        if not usable then return nil, "waits on gen1recomp#3188" end
-        return c:get("retroachievements")
+        local user, token = trimmed(mod.options:get("raUser")), trimmed(mod.options:get("raToken"))
+        if user == "" or token == "" then return nil, "RA USERNAME and RA TOKEN in the launcher" end
+        return { user = user, token = token }
       end,
-      keep = function(user, token)
-        if usable and type(c.set) == "function" then c:set("retroachievements", { user = user, token = token }) end
-      end,
-      forget = function()
-        if usable and type(c.clear) == "function" then c:clear("retroachievements") end
-      end,
+      -- the options are the player's to change; a turned-down token simply
+      -- isn't tried again until they do (ra_sender.lua)
+      keep = function() end,
+      forget = function() end,
     }
   end
   sender = Sender.new({

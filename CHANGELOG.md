@@ -9,11 +9,12 @@
   gym trainer sweeps after the leader. Off is unchanged, except that an
   unlock earned through a rematch is now marked as one in the save.
 - **SEND TO RA** in Recomp Achievements Online: casual unlocks to
-  RetroAchievements with your own account. Built and tested, and waiting
-  on the engine (gen1recomp#3188): until then the card says RA: AWAITS
-  ENGINE and nothing is sent. Earlier official unlocks in a save go once,
-  then new ones earned with RA MODE on. Never hardcore, never rematch
-  unlocks, never bonus or custom cart ones.
+  RetroAchievements with your own account, signed in with RA USERNAME and
+  RA TOKEN (your connect token) in the launcher's mod settings. Needs
+  Gen1Recomp 0.4.14 or later, for its POST and User-Agent
+  (gen1recomp#3188). Earlier official unlocks in a save go once, then new
+  ones earned with RA MODE on. Never hardcore, never rematch unlocks, never
+  bonus or custom cart ones.
 - **RA BADGES** in Recomp Achievements Online, on by default:
   RetroAchievements' badge pictures in the modern menu, unlock popup,
   pinned tracker and second screen, downloaded once per save from their

@@ -103,8 +103,7 @@ end
 function Sender:line()
   local s = self.state
   if s == "off" then return nil end
-  -- no "#": the Game Boy font shows it as "No."
-  if s == "engine" then return "RA: AWAITS ENGINE" end
+  if s == "engine" then return "RA: NEEDS 0.4.14" end
   if s == "signin" then return "RA: SIGN IN" end
   if s == "badtoken" then return "RA: SIGN IN AGAIN" end
   local d = self:data()

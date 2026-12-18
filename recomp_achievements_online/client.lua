@@ -12,9 +12,9 @@
 -- "Sent" means the worker passed it to the board's GitHub Action, which
 -- checks it again. The worker already turns away a save ID that belongs to
 -- someone else, which is the usual reason the Action would.
--- mod.fetch only does GET, so the card goes in the query string. Casual
--- unlocks to RetroAchievements wait on POST and a versioned User-Agent in
--- the engine: bryanthaboi/gen1recomp#3188.
+-- The card goes in the query string, which works on every engine. Casual
+-- unlocks to RetroAchievements use the engine's POST instead (0.4.14,
+-- gen1recomp#3188): see ra_sender.lua.
 -- ------------------
 
 local Client = {}

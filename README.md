@@ -16,11 +16,10 @@ unlocks and is saved locally, in your game.
 > emulator. Please report problems with this mod here, not to
 > RetroAchievements.
 >
-> RetroAchievements now allows casual-mode unlocks from recomps. Sending
-> them from Recomp Achievements Online is planned and waits on engine
-> changes ([gen1recomp#3188](https://github.com/bryanthaboi/gen1recomp/issues/3188));
-> RA MODE in the options already counts only what RetroAchievements'
-> wording allows.
+> RetroAchievements allows casual-mode unlocks from recomps. Recomp
+> Achievements Online can send yours with your own account (SEND TO RA,
+> Gen1Recomp 0.4.14 or later), and RA MODE in the options counts only what
+> RetroAchievements' wording allows.
 
 - **Local only.** No account, no sign-in, and nothing is ever sent to
   RetroAchievements or anywhere else. Unlocks live in your save.

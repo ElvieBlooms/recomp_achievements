@@ -2020,6 +2020,10 @@ test("RetroAchievements: requests and replies as rcheevos builds them", function
   eq(RA.reply("ok", '{"Success":false,"Error":"Invalid user/password combination.","Code":"invalid_credentials"}').kind,
     "signin", "bad password")
   eq(RA.reply("ok", '{"Success":false,"Error":"x","Code":"expired_token"}').kind, "signin", "expired token")
+  -- word for word what retroachievements.org sent back for a made-up token
+  local real = RA.reply("ok", '{"Success":false,"Status":401,"Code":"invalid_credentials","Error":"Invalid user\\/token combination."}', 401)
+  eq(real.kind, "signin", "RA's real refusal")
+  eq(real.message, "Invalid user/token combination.", "its message, unescaped")
   eq(RA.reply("ok", '{"Success":false,"Error":"Achievement not found"}').kind, "refused", "refused")
   eq(RA.reply("error", nil).kind, "retry", "no connection")
   eq(RA.reply("ok", "{}", 503).kind, "retry", "server error")
@@ -2081,7 +2085,7 @@ test("RetroAchievements sender: sign in, earlier unlocks, sessions, retries", fu
   -- no POST in the engine yet: says so, sends nothing
   local waiting = new(nil)
   waiting:update(true)
-  eq(waiting:line(), "RA: AWAITS ENGINE", "waits on #3188")
+  eq(waiting:line(), "RA: NEEDS 0.4.14", "an engine without POST")
   waiting:update(false)
   eq(waiting:line(), nil, "nothing on the card when it's off")
 
@@ -2161,48 +2165,103 @@ test("RetroAchievements sender: sign in, earlier unlocks, sessions, retries", fu
   check(last("r=login2&u=Elvie&p=new"), "new details are")
 end)
 
-test("SEND TO RA on today's engine: waits on #3188, sends nothing", function()
-  local requests = {}
-  local fake = {
+test("SEND TO RA on the engine: POST with the token in the body, the engine's agent", function()
+  local Fetch = package.loaded["src.net.Fetch"] or require("src.net.Fetch")
+  local jobs, replies = {}, {}
+  local fake = setmetatable({
     available = function() return true end,
-    get = function(url) requests[#requests + 1] = url; return #requests end,
-    post = function(url) requests[#requests + 1] = "POST " .. url; return #requests end,
-    poll = function() return { status = "pending" } end,
+    get = function(url, opts) jobs[#jobs + 1] = { url = url, opts = opts or {}, method = "GET" }; return #jobs end,
+    request = function(url, opts) jobs[#jobs + 1] = { url = url, opts = opts or {}, method = opts and opts.method }; return #jobs end,
+    poll = function(id) return replies[id] or { status = "pending" } end,
     release = function() end, cancel = function() end,
-  }
-  local saved = package.loaded["src.net.Fetch"]
+  }, { __index = Fetch })
   package.loaded["src.net.Fetch"] = fake
   local ok, err = pcall(function()
     local env = H.boot({ "recomp_achievements", "recomp_achievements_online" })
-    env.loader.modOptions.recomp_achievements_online = { raSend = true, onlineScores = false }
+    local opts = { raSend = true, onlineScores = false, raBadges = false }
+    env.loader.modOptions.recomp_achievements_online = opts
     env.loader.modOptions.recomp_achievements = env.loader.modOptions.recomp_achievements or {}
     env.loader.modOptions.recomp_achievements.raMode = "on"
     env:newGame()
-    env.game.save.inventory.BOULDERBADGE = 1
-    env:setFlag("EVENT_BEAT_BROCK")
     for _ = 1, 5 do env:frame() end
+    local function raJobs()
+      local out = {}
+      for _, j in ipairs(jobs) do if j.url:find("dorequest", 1, true) then out[#out + 1] = j end end
+      return out
+    end
+    eq(#raJobs(), 0, "not signed in: nothing sent")
     for _, item in ipairs(env:startMenu()) do
       if item.label == "TROPHIES" or item.label == "TROPHY" then item.onSelect() end
     end
     env:press("select"); env:draw()
-    check(H.screenHas("RA: AWAITS ENGINE"), "the card says it's waiting on the engine")
+    local engineHasPost = not H.screenHas("RA: NEEDS 0.4.14")
+    if not engineHasPost then
+      -- an engine from before 0.4.14: no POST, so nothing to RA at all
+      opts.raUser, opts.raToken = "Elvie", "TOK123abc"
+      for _ = 1, 5 do env:frame() end
+      eq(#raJobs(), 0, "nothing to RA on an engine without POST")
+      return
+    end
+    check(H.screenHas("RA: SIGN IN"), "card asks for a sign-in")
     env:press("b"); env:press("b")
-    for _, r in ipairs(requests) do
-      check(not r:find("dorequest", 1, true), "nothing to RetroAchievements' account side: " .. r)
+
+    -- the launcher's two fields
+    opts.raUser, opts.raToken = " Elvie ", "TOK123abc"
+    env:frame()
+    local ra = raJobs()
+    eq(#ra, 1, "one request")
+    local login = ra[1]
+    eq(login.method, "POST", "a POST")
+    eq(login.url, "https://retroachievements.org/dorequest.php", "nothing in the URL")
+    eq(login.opts.body, "r=login2&u=Elvie&t=TOK123abc", "the token goes in the body")
+    local headers = table.concat(login.opts.headers or {}, "|")
+    check(headers:find("Content-Type: application/x-www-form-urlencoded", 1, true), "as a form: " .. headers)
+    check(tostring(login.opts.userAgent):match("^recomp_achievements_online/[%d%.]+ %(Gen1Recomp [^;]+; .+%)$"),
+      "the engine's agent, as RA asks: " .. tostring(login.opts.userAgent))
+
+    -- RA turns the token down: it isn't tried again
+    replies[#jobs] = { status = "ok", code = 401,
+      body = '{"Success":false,"Error":"Invalid user/token combination.","Code":"invalid_credentials"}' }
+    for _ = 1, 3 do env:frame() end
+    H.advance(120); for _ = 1, 3 do env:frame() end
+    eq(#raJobs(), 1, "the same token isn't sent again")
+    -- a new one is
+    opts.raToken = "NEWTOKEN1"
+    env:frame()
+    ra = raJobs()
+    eq(ra[#ra].opts.body, "r=login2&u=Elvie&t=NEWTOKEN1", "new token tried")
+    replies[#jobs] = { status = "ok", code = 200, body = '{"Success":true,"User":"Elvie","Token":"NEWTOKEN1"}' }
+    env:frame()
+
+    -- an unlock with RA MODE on goes, in casual
+    env.game.save.inventory.BOULDERBADGE = 1
+    env:setFlag("EVENT_BEAT_BROCK")
+    for _ = 1, 30 do
+      env:frame()
+      for id, j in ipairs(jobs) do
+        if not replies[id] and j.url:find("dorequest", 1, true) then
+          replies[id] = { status = "ok", code = 200, body = '{"Success":true}' }
+        end
+      end
+      H.advance(2)
     end
-    local core = env:exports("recomp_achievements")
-    check(core.supports("badges"), "badges capability")
-    local withBadge = 0
-    for _, row in ipairs(core.list({ source = "core" })) do
-      if row.official and type(row.badge) == "string" then withBadge = withBadge + 1 end
+    local award
+    for _, j in ipairs(raJobs()) do
+      if j.opts.body:find("r=awardachievement", 1, true) then award = j end
     end
-    check(withBadge > 50, "Red's RA rows carry their badge numbers: " .. withBadge)
-    -- an unlock with RA MODE on waits in the save for the day it can go
-    local ra = env.game.save.modData.recomp_achievements_online.ra
-    check(ra and #ra.pending >= 1, "Brock's badge waits to be sent")
+    check(award ~= nil, "an award was sent")
+    if award then
+      check(award.opts.body:find("&h=0&", 1, true) and not award.opts.body:find("h=1", 1, true), "casual only")
+      check(award.opts.body:find("&t=NEWTOKEN1&", 1, true), "with the token")
+    end
+    local saved = env.game.save.modData.recomp_achievements_online.ra
+    check(saved and saved.users and saved.users.elvie and next(saved.users.elvie.sent) ~= nil, "recorded as sent")
+    local blob = ""
+    for k, v in pairs(saved.users.elvie) do blob = blob .. tostring(k) .. tostring(v) end
+    check(not blob:find("NEWTOKEN1", 1, true), "the token isn't in the save")
     env.loader.modOptions.recomp_achievements.raMode = nil
   end)
-  package.loaded["src.net.Fetch"] = saved
+  package.loaded["src.net.Fetch"] = Fetch
   if not ok then error(err, 0) end
 end)
 
