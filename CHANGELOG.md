@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.1
+
+### Changed
+- Yellow's partner checks (the mood and reaction achievements, Pikachu
+  League, and the Jessie & James battles with only Pikachu) follow the
+  partner a mod names through gen1recomp's partner.species hook (0.4.18),
+  so they count Clefairy on the Pokémon Pink cart. Plain Yellow is
+  unchanged.
+
 ## 3.0.0
 
 RetroAchievements, properly: their wording, their badges, and your unlocks

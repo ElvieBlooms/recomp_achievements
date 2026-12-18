@@ -1,8 +1,8 @@
 -- adapters/gen1.lua
 -- Turns Red, Blue and Yellow game state into plain "facts" the rules can ask about.
 -- Rules never touch the save table, so if Gen1Recomp changes how it stores
--- something, only this file changes. Everything goes through mod.game, so the
--- mod needs no "engine_internals" permission, and nothing here writes to the save.
+-- something, only this file changes. Everything goes through mod.game except
+-- Yellow's partner species (partnerSpecies), and nothing here writes to the save.
 --
 -- Where the facts come from (engine 0.3.97, all read-only):
 --   save.flags[NAME] == true        pokered event flags (src/script/Flags.lua)
@@ -70,6 +70,19 @@ local function countTrue(set)
 end
 
 local function tbl(v) return type(v) == "table" and v or {} end
+
+-- Yellow's partner species: PIKACHU, unless a mod names another through the
+-- engine's partner.species hook (0.4.18, src/world/Partner.lua), as the
+-- Pokémon Pink cart does.  The one engine module this file reads, guarded,
+-- so an older engine just answers PIKACHU.
+local function partnerSpecies(save)
+  local ok, Partner = pcall(require, "src.world.Partner")
+  if ok and type(Partner) == "table" and type(Partner.species) == "function" then
+    local okS, species = pcall(Partner.species, save)
+    if okS and type(species) == "string" and species ~= "" then return species end
+  end
+  return "PIKACHU"
+end
 
 -- Cuts a Pokémon record down to the fields rules use.
 local function monSummary(mon)
@@ -424,11 +437,12 @@ function Gen1:facts()
     local mon = box[tonumber(index) or 0]
     return type(mon) == "table" and mon or nil
   end
-  -- Yellow: the starter Pikachu has your own trainer id and name,
-  -- same test as PikachuFollower.isStarterPikachu.
+  -- Yellow: the starter Pikachu (or the partner a mod names instead) has
+  -- your own trainer id and name, same test as PikachuFollower.isStarterPikachu.
   function facts.isStarterPikachu(mon)
     local player = tbl(save.player)
-    return type(mon) == "table" and mon.species == "PIKACHU"
+    return type(mon) == "table"
+      and mon.species == partnerSpecies(save)
       and mon.otId == player.id and mon.ot == player.name
   end
   function facts.topScreen()

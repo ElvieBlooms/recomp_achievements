@@ -115,6 +115,18 @@ function L.tracker(id, ra, title, on, init, extra)
     init = init }, extra)
 end
 
+-- Yellow's partner species: PIKACHU, unless a mod names another through the
+-- engine's partner.species hook (gen1recomp 0.4.18, src/world/Partner.lua),
+-- as the Pokémon Pink cart does with CLEFAIRY.  Older engines have no hook.
+function L.partnerSpecies(save)
+  local ok, Partner = pcall(require, "src.world.Partner")
+  if ok and type(Partner) == "table" and type(Partner.species) == "function" then
+    local okS, species = pcall(Partner.species, save)
+    if okS and type(species) == "string" and species ~= "" then return species end
+  end
+  return "PIKACHU"
+end
+
 -- True when every Pokémon the player sent out in battle `b` passes pred.
 function L.usedOnly(b, pred)
   if not (b and b.used and #b.used > 0) then return false end

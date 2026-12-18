@@ -336,6 +336,23 @@ test("Yellow Jessie and James with only Pikachu", function()
   check(has(env, "off_y_event_beat_mt_moon_3_jessie_james"), "pikachu only")
 end)
 
+test("Yellow partner named by a mod (partner.species)", function()
+  -- the Pokémon Pink cart names CLEFAIRY; RA asks the engine's Partner module
+  package.loaded["src.world.Partner"] = { species = function() return "CLEFAIRY" end }
+  local ok, err = pcall(function()
+    local env = boot("yellow")
+    env:battle({ trainerId = "OPP_ROCKET", lead = "CLEFAIRY" })
+    env:setFlag("EVENT_BEAT_MT_MOON_3_JESSIE_JAMES")
+    check(has(env, "off_y_event_beat_mt_moon_3_jessie_james"), "partner only")
+    local miss = boot("yellow")
+    miss:battle({ trainerId = "OPP_ROCKET", lead = "PIKACHU" })
+    miss:setFlag("EVENT_BEAT_MT_MOON_3_JESSIE_JAMES")
+    check(not has(miss, "off_y_event_beat_mt_moon_3_jessie_james"), "a Pikachu isn't the partner")
+  end)
+  package.loaded["src.world.Partner"] = nil
+  if not ok then error(err, 0) end
+end)
+
 test("crits, Metronome boom, Ditto, Pay Day", function()
   local env = boot("red")
   local me = { mon = { species = "DITTO", level = 30, hp = 10 }, isPlayer = true }

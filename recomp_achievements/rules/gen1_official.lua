@@ -178,7 +178,7 @@ return function(L)
     { fidelity = "interpretation",
       note = "Safari species are read from the game's Safari Zone grass and fishing tables, plus everything they evolve into." }))
   add(L.leagueRun("off_league_pikachu", { yellow = 4449 }, "Pikachu League",
-    function(party) return #party == 1 and party[1].species == "PIKACHU" end, nil, nil,
+    function(party) return #party == 1 and party[1].species == L.partnerSpecies() end, nil, nil,
     { fidelity = "interpretation", note = "Surfing Pikachu can't be told apart, so it is allowed." }))
 
   -- ------------------ Pokémon
@@ -855,7 +855,8 @@ return function(L)
     end,
   }, nil, { category = "STORY" }))
   local pikachuOnly = function(b)
-    return L.usedOnly(b, function(s) return s == "PIKACHU" end)
+    local partner = L.partnerSpecies()
+    return L.usedOnly(b, function(s) return s == partner end)
   end
   local jj = {
     { "EVENT_BEAT_MT_MOON_3_JESSIE_JAMES", 81657 },
