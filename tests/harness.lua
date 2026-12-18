@@ -234,6 +234,8 @@ function H.boot(modIds, opts)
   end
   if opts.files then
     for path, content in pairs(opts.files) do
+      local dir = path:match("^(.*)/[^/]+$")
+      if dir then sh(("mkdir -p '%s/%s'"):format(root, dir)) end
       local f = io.open(root .. "/" .. path, "wb"); f:write(content); f:close()
     end
   end

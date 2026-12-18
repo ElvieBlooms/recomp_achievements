@@ -28,5 +28,21 @@
     "ruby",
     "sapphire"
   ],
-  "description": "An add-on for Recomp Achievements that sends your leaderboard card to the community leaderboard when you save, instead of copying it out by hand. Link a save to Discord with /link and the code on the card. Sends the card's game, trainer name, points, play time, save ID and check code, plus a random key kept in the save. With SEND TO RA on, it also sends casual unlocks to RetroAchievements with your own account (Gen1Recomp 0.4.14 or later). Also shows RetroAchievements' badge pictures in the menu and popups (RA BADGES). Needs Recomp Achievements."
+  "description": "An add-on for Recomp Achievements that sends your leaderboard card to the community leaderboard when you save, instead of copying it out by hand. Link a save to Discord with /link and the code on the card. Sends the card's game, trainer name, points, play time, save ID and check code, plus a random key kept in the save. With SEND TO RA on, it also sends casual unlocks to RetroAchievements with your own account (Gen1Recomp 0.4.14 or later). Also shows RetroAchievements' badge pictures in the menu and popups (RA BADGES). Needs Recomp Achievements.",
+  "optional_imports": [
+    {
+      "id": "ra_signin",
+      "name": "RetroAchievements sign-in",
+      "file": "ra_signin.txt",
+      "verify": "mod",
+      "extensions": [
+        ".txt",
+        ".cfg",
+        ".ini",
+        ".json"
+      ],
+      "max_size": 1048576,
+      "description": "For SEND TO RA. The ra_signin.txt template with your RetroAchievements username and connect token filled in, or the config of an emulator you've signed in to RetroAchievements with (RetroArch's retroarch.cfg, DuckStation, PCSX2, Dolphin or RAIntegration)."
+    }
+  ]
 }

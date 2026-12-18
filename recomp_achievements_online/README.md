@@ -62,20 +62,33 @@ does that with your own RetroAchievements account. It needs Gen1Recomp
 [gen1recomp#3188](https://github.com/bryanthaboi/gen1recomp/issues/3188));
 on an older one the card says RA: NEEDS 0.4.14 and nothing is sent.
 
-To set it up, in the launcher's mod settings for Recomp Achievements Online:
+To set it up you need your RetroAchievements username and your connect
+token. The token is the one an emulator keeps after you sign in to
+RetroAchievements there, for example `cheevos_token` in RetroArch's
+`retroarch.cfg`. It isn't the Web API key on the RetroAchievements website,
+which can't unlock anything. Then either:
 
-1. Turn on **SEND TO RA**.
-2. **RA USERNAME**: your RetroAchievements username.
-3. **RA TOKEN**: your connect token. It's the one emulators keep after you
-   sign in, for example `cheevos_token` in RetroArch's `retroarch.cfg`. It
-   isn't the Web API key on the RetroAchievements website, which can't
-   unlock anything.
+- **Import a sign-in file** (easiest on a handheld). Download
+  `ra_signin.txt` from the release, fill in the two lines on your phone or
+  computer, and in the launcher import it under Recomp Achievements Online
+  as **RetroAchievements sign-in**. Or import your emulator's own config
+  instead: RetroArch's `retroarch.cfg`, or the settings file from
+  DuckStation, PCSX2, Dolphin or RAIntegration. The add-on reads only the
+  username and token from it.
+- **Or type them** in the launcher's mod settings as **RA USERNAME** and
+  **RA TOKEN**. If both are filled in, they're used instead of the file.
+  Use the launcher, not the in-game mod menu: the in-game one is the
+  naming screen, which has no digits.
 
-Type these in the launcher, not the in-game mod menu: the in-game one is
-the naming screen, which has no digits. The token is kept in the launcher's
-options, the same way RetroArch keeps it, and is shown there, so treat it
-like a password. It's never put in your save. A password sign-in isn't
-offered, because the engine has no hidden field to type one into yet.
+Then turn on **SEND TO RA**. If the file is there but has no usable
+username and token, the card says RA: CHECK FILE.
+
+The imported file is copied into the add-on's folder (`baseroms/`), and
+typed ones are kept in the launcher's options, as emulators keep them.
+Either way treat the token like a password, and leave that folder out if
+you share your mods folder. It's never put in your save. Your password
+isn't asked for, because the engine has no hidden field to type one into
+yet.
 
 What's sent:
 
@@ -103,7 +116,8 @@ In the MODS menu:
 - **LINK CODE ON A**: A on the card gets and shows a `/link` code. On by
   default; off, A closes the card as usual.
 - **SEND TO RA**: off by default. Casual unlocks to RetroAchievements, as
-  above, with **RA USERNAME** and **RA TOKEN**.
+  above, signed in with the imported file or **RA USERNAME** and
+  **RA TOKEN**.
 - **RA BADGES**: on by default. RetroAchievements' badge pictures in the
   menu and popups.
 

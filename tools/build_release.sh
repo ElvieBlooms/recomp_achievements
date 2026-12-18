@@ -81,3 +81,11 @@ rm -f "dist/recomp_achievements_online-$VERSION.zip"
 (cd "$STAGE/recomp_achievements_online" && zip -qr "$ROOT/dist/recomp_achievements_online-$VERSION.zip" .)
 rm -rf "$STAGE"
 echo "wrote dist/recomp_achievements_online-$VERSION.zip"
+
+# The blank RetroAchievements sign-in template goes up as its own download
+# too, so players can fill it in on a phone or computer before importing it.
+if grep -qiE "^(username|token)[[:space:]]*=[[:space:]]*[^[:space:]]" recomp_achievements_online/ra_signin.txt; then
+  echo "ra_signin.txt has something filled in; it must ship blank" >&2; exit 1
+fi
+cp recomp_achievements_online/ra_signin.txt dist/ra_signin.txt
+echo "wrote dist/ra_signin.txt"

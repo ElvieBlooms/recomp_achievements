@@ -1,0 +1,18 @@
+# RetroAchievements sign-in for Recomp Achievements Online
+#
+# Fill in the two lines at the bottom and save. Then, in the launcher, open
+# Recomp Achievements Online, import this file as "RetroAchievements
+# sign-in", and turn on SEND TO RA in its options.
+#
+# username: your RetroAchievements username.
+# token: your connect token, the one an emulator keeps after you sign in
+# to RetroAchievements there. In RetroArch it is cheevos_token in
+# retroarch.cfg. It is not the Web API key on the RetroAchievements site,
+# which cannot unlock anything. You can also import that emulator file
+# itself instead of this one.
+#
+# Keep this file to yourself: anyone with the token can unlock
+# achievements on your account. Your password is never asked for.
+
+username =
+token =

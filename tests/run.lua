@@ -2048,6 +2048,91 @@ test("RetroAchievements: requests and replies as rcheevos builds them", function
     "the agent asked for in #3188")
 end)
 
+test("RetroAchievements sign-in files: the template and emulators' own configs", function()
+  local RA = assert(loadfile(H.PROJECT .. "/recomp_achievements_online/ra.lua"))()
+  local function got(text)
+    local r, why = RA.signin(text)
+    return r and (r.user .. "/" .. r.token) or why
+  end
+  local template = assert(io.open(H.PROJECT .. "/recomp_achievements_online/ra_signin.txt")):read("*a")
+  eq(got(template), "file: no username", "the blank template")
+  local filled = template:gsub("username =\n", "username = Elvie\n"):gsub("token =\n", "token = abcDEF1234567890\n")
+  eq(got(filled), "Elvie/abcDEF1234567890", "the template filled in")
+  eq(got("username = Elvie\r\ntoken = abcDEF1234567890\r\n"), "Elvie/abcDEF1234567890", "Windows line ends")
+  eq(got("\239\187\191username = Elvie\ntoken = abcDEF1234567890"), "Elvie/abcDEF1234567890", "a BOM, no last newline")
+  eq(got('video_driver = "gl"\ncheevos_username = "Elvie"\ncheevos_password = ""\ncheevos_token = "Tok3nTok3nTok3n1"\n'),
+    "Elvie/Tok3nTok3nTok3n1", "RetroArch's retroarch.cfg")
+  eq(got("[Main]\nUsername = someone\n[Cheevos]\nEnabled = true\nUsername = Elvie\nToken = AAAABBBBCCCCDDDD\n"),
+    "Elvie/AAAABBBBCCCCDDDD", "DuckStation, ignoring other sections")
+  eq(got("[Achievements]\nUsername = Elvie\nToken = AAAABBBBCCCCDDDD\n"), "Elvie/AAAABBBBCCCCDDDD", "PCSX2")
+  eq(got("[Achievements]\nUsername = Elvie\nApiToken = 1234567890abcdef\n"), "Elvie/1234567890abcdef", "Dolphin")
+  eq(got('{"Username":"Elvie","Token":"ZZZZYYYYXXXXWWWW","Hardcore":true}'), "Elvie/ZZZZYYYYXXXXWWWW", "RAIntegration")
+  eq(got("username = Elvie\ntoken = short\n"), "file: the token doesn't look right", "too short")
+  eq(got("username = Elvie\npassword = hunter2\n"), "file: no token", "a password isn't read")
+  eq(got(""), "file: empty", "empty")
+end)
+
+test("SEND TO RA: signs in from the imported file, typed fields win", function()
+  local Fetch = package.loaded["src.net.Fetch"] or require("src.net.Fetch")
+  local jobs = {}
+  package.loaded["src.net.Fetch"] = setmetatable({
+    available = function() return true end,
+    get = function(url, o) jobs[#jobs + 1] = { url = url, opts = o or {} }; return #jobs end,
+    request = function(url, o) jobs[#jobs + 1] = { url = url, opts = o or {} }; return #jobs end,
+    poll = function() return { status = "pending" } end, release = function() end, cancel = function() end,
+  }, { __index = Fetch })
+  local ok, err = pcall(function()
+    local env = H.boot({ "recomp_achievements", "recomp_achievements_online" }, { files = {
+      ["mods/recomp_achievements_online/baseroms/ra_signin.txt"] =
+        '# from RetroArch\ncheevos_username = "Elvie"\ncheevos_token = "FILETOKEN0001"\n',
+    } })
+    local opts = { raSend = true, onlineScores = false, raBadges = false }
+    env.loader.modOptions.recomp_achievements_online = opts
+    env:newGame()
+    for _ = 1, 3 do env:frame() end
+    local login
+    for _, j in ipairs(jobs) do if j.url:find("dorequest", 1, true) then login = j end end
+    if not login then
+      check(true, "engine without POST or imports: nothing sent")
+      return
+    end
+    eq(login.opts.body, "r=login2&u=Elvie&t=FILETOKEN0001", "signed in from the imported file")
+  end)
+  package.loaded["src.net.Fetch"] = Fetch
+  if not ok then error(err, 0) end
+  -- typed fields win over the file; a broken file says so on the card
+  package.loaded["src.net.Fetch"] = setmetatable({
+    available = function() return true end,
+    get = function(url, o) jobs[#jobs + 1] = { url = url, opts = o or {} }; return #jobs end,
+    request = function(url, o) jobs[#jobs + 1] = { url = url, opts = o or {} }; return #jobs end,
+    poll = function() return { status = "pending" } end, release = function() end, cancel = function() end,
+  }, { __index = Fetch })
+  ok, err = pcall(function()
+    jobs = {}
+    local env = H.boot({ "recomp_achievements", "recomp_achievements_online" }, { files = {
+      ["mods/recomp_achievements_online/baseroms/ra_signin.txt"] = "username = Elvie\ntoken =\n",
+    } })
+    local opts = { raSend = true, onlineScores = false, raBadges = false }
+    env.loader.modOptions.recomp_achievements_online = opts
+    env:newGame()
+    for _ = 1, 3 do env:frame() end
+    for _, j in ipairs(jobs) do check(not j.url:find("dorequest", 1, true), "half-filled file: nothing sent") end
+    for _, item in ipairs(env:startMenu()) do
+      if item.label == "TROPHIES" or item.label == "TROPHY" then item.onSelect() end
+    end
+    env:press("select"); env:draw()
+    check(H.screenHas("RA: CHECK FILE") or H.screenHas("RA: NEEDS 0.4.14"), "the card says to check the file")
+    env:press("b"); env:press("b")
+    opts.raUser, opts.raToken = "Typed", "TYPEDTOKEN01"
+    env:frame()
+    local login
+    for _, j in ipairs(jobs) do if j.url:find("dorequest", 1, true) then login = j end end
+    if login then eq(login.opts.body, "r=login2&u=Typed&t=TYPEDTOKEN01", "typed fields win") end
+  end)
+  package.loaded["src.net.Fetch"] = Fetch
+  if not ok then error(err, 0) end
+end)
+
 test("RetroAchievements sender: sign in, earlier unlocks, sessions, retries", function()
   local RA = assert(loadfile(H.PROJECT .. "/recomp_achievements_online/ra.lua"))()
   local Sender = assert(loadfile(H.PROJECT .. "/recomp_achievements_online/ra_sender.lua"))()

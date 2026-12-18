@@ -104,7 +104,10 @@ function Sender:line()
   local s = self.state
   if s == "off" then return nil end
   if s == "engine" then return "RA: NEEDS 0.4.14" end
-  if s == "signin" then return "RA: SIGN IN" end
+  -- a sign-in file that's there but has no usable username and token
+  if s == "signin" then
+    return tostring(self.message or ""):match("^file:") and "RA: CHECK FILE" or "RA: SIGN IN"
+  end
   if s == "badtoken" then return "RA: SIGN IN AGAIN" end
   local d = self:data()
   local waiting = #d.pending

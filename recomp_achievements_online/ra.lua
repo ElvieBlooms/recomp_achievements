@@ -264,6 +264,70 @@ function RA.eligible(row)
     and tonumber(row.raId) ~= nil and tonumber(row.raGameId) ~= nil
 end
 
+-- ------------------ sign-in from a file
+-- The RetroAchievements sign-in file the launcher imports: our template
+-- (ra_signin.txt: username = ..., token = ...), or a config from an
+-- emulator the player has signed in with, which keeps the same two things:
+--   RetroArch    retroarch.cfg        cheevos_username = "..." / cheevos_token
+--   DuckStation  settings.ini         [Cheevos] Username / Token
+--   PCSX2        PCSX2.ini            [Achievements] Username / Token
+--   Dolphin      RetroAchievements.ini [Achievements] Username / ApiToken
+--   RAIntegration RAPrefs_*.cfg (JSON) "Username" / "Token"
+-- Returns { user, token }, or nil and why ("file: ..."). A password is
+-- never read.
+local USER_KEYS = { username = true, user = true, achievementsusername = true }
+local TOKEN_KEYS = { token = true, apitoken = true, achievementstoken = true }
+
+local function validUser(v) return type(v) == "string" and #v >= 2 and #v <= 32 and v:match("^[%w_%.%-]+$") ~= nil end
+local function validToken(v) return type(v) == "string" and #v >= 8 and #v <= 64 and v:match("^%w+$") ~= nil end
+
+function RA.signin(text)
+  if type(text) ~= "string" or text == "" then return nil, "file: empty" end
+  text = text:gsub("^\239\187\191", "") -- a BOM from some editors
+  local best = { user = { score = 0 }, token = { score = 0 } }
+  local function offer(kind, value, score)
+    if score > best[kind].score then best[kind] = { value = value, score = score } end
+  end
+  if text:match("^%s*{") then
+    local j = RA.json(text)
+    if type(j) ~= "table" then return nil, "file: unreadable" end
+    for k, v in pairs(j) do
+      local key = tostring(k):lower()
+      if USER_KEYS[key] and type(v) == "string" then offer("user", v, 2) end
+      if TOKEN_KEYS[key] and type(v) == "string" then offer("token", v, 2) end
+    end
+  else
+    local section = ""
+    for line in (text .. "\n"):gmatch("([^\r\n]*)\r?\n") do
+      line = line:match("^%s*(.-)%s*$")
+      local sec = line:match("^%[(.-)%]$")
+      if sec then
+        section = sec:lower()
+      elseif line ~= "" and not line:match("^[#;]") then
+        local key, value = line:match("^([%w_%.]+)%s*=%s*(.-)$")
+        if key then
+          key = key:lower()
+          value = value:match('^"(.*)"$') or value:match("^'(.*)'$") or value
+          -- the RetroAchievements section of an emulator's file beats a
+          -- same-named key anywhere else; RetroArch's own names beat both
+          local here = (section == "" and 2)
+            or ((section:find("cheevo") or section:find("achiev") or section:find("retroach")) and 2) or 0
+          if key == "cheevos_username" then offer("user", value, 3)
+          elseif key == "cheevos_token" then offer("token", value, 3)
+          elseif here > 0 and USER_KEYS[key] then offer("user", value, here)
+          elseif here > 0 and TOKEN_KEYS[key] then offer("token", value, here) end
+        end
+      end
+    end
+  end
+  local user, token = best.user.value, best.token.value
+  if not user or user == "" then return nil, "file: no username" end
+  if not token or token == "" then return nil, "file: no token" end
+  if not validUser(user) then return nil, "file: the username doesn't look right" end
+  if not validToken(token) then return nil, "file: the token doesn't look right" end
+  return { user = user, token = token }
+end
+
 -- The agent RA asks for (Name/1.2.3 (OS)). The engine writes the agent, so
 -- this is what #3188 asks it to send; kept here to test the shape.
 function RA.userAgent(modVersion, engineVersion, os)

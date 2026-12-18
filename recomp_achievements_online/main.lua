@@ -15,9 +15,10 @@
 -- RetroAchievements with the player's own account (ra.lua, ra_sender.lua).
 -- It needs the engine's POST, which came with 0.4.14 (gen1recomp#3188); on
 -- older engines the card says so and nothing goes to RetroAchievements.
--- Sign-in is RA USERNAME and RA TOKEN in the launcher's mod settings: a
--- connect token, kept in the options as emulators keep it. A password
--- needs a masked field the engine doesn't have yet, so it isn't asked for.
+-- Sign-in is a file the launcher imports (the ra_signin.txt template filled
+-- in, or an emulator's own config), or RA USERNAME and RA TOKEN typed in
+-- its mod settings. Either way a connect token, never a password: there's
+-- no hidden field for one yet.
 --
 -- RA BADGES (on by default) downloads RetroAchievements' badge pictures
 -- from their public media server for the menu and popups (badges.lua),
@@ -114,7 +115,19 @@ return function(mod)
   end
   -- Where the sign-in comes from. A masked field from the engine, if it
   -- ever has one (mod.credentials, the name asked for in #3188), takes a
-  -- password too; until then the launcher's RA USERNAME and RA TOKEN.
+  -- password too. Until then: RA USERNAME and RA TOKEN if both are typed,
+  -- otherwise the imported sign-in file (ra_signin in the manifest).
+  local function importedSignin()
+    local imp = mod.imports
+    if type(imp) ~= "table" or type(imp.info) ~= "function" then return nil, "no imports on this engine" end
+    local info = imp:info("ra_signin")
+    if type(info) ~= "table" or not tonumber(info.size) then
+      return nil, "import a sign-in file, or type RA USERNAME and RA TOKEN"
+    end
+    local text, err = imp:read("ra_signin", 0, math.min(tonumber(info.size), 1048576))
+    if not text then return nil, err end
+    return RA.signin(text)
+  end
   local function raVault()
     local c = mod.credentials
     if type(c) == "table" and type(c.get) == "function" then
@@ -131,8 +144,10 @@ return function(mod)
     return {
       credentials = function()
         local user, token = trimmed(mod.options:get("raUser")), trimmed(mod.options:get("raToken"))
-        if user == "" or token == "" then return nil, "RA USERNAME and RA TOKEN in the launcher" end
-        return { user = user, token = token }
+        if user ~= "" and token ~= "" then return { user = user, token = token } end
+        local ok, creds, why = pcall(importedSignin)
+        if ok and creds then return creds end
+        return nil, ok and why or "couldn't read the sign-in file"
       end,
       -- the options are the player's to change; a turned-down token simply
       -- isn't tried again until they do (ra_sender.lua)
