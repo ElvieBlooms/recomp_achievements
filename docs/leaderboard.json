@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-18T19:23:46Z",
+ "updated": "2026-12-18T20:32:12Z",
  "banned": [],
  "games": {
   "red": {
@@ -386,6 +386,18 @@
      "date": "2026-11-20T05:09:30Z",
      "first": "2026-11-20T05:09:30Z",
      "src": "online:8e372eb9c2571905ad47424fa05560d2"
+    },
+    {
+     "name": "Gareth",
+     "points": 1,
+     "earned": 1,
+     "saveId": "KB8VZS",
+     "time": 9,
+     "owner": "online:a111d62d9448c7df06d9d364bb1e74e7",
+     "via": "online",
+     "date": "2026-12-18T20:32:12Z",
+     "first": "2026-12-18T20:32:12Z",
+     "src": "online:a111d62d9448c7df06d9d364bb1e74e7"
     },
     {
      "name": "Crystal",
