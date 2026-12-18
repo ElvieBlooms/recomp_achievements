@@ -5,6 +5,9 @@
 # Works on copies of the extracted data folder, so the originals are never touched.
 #   run_e2e.sh <game> <plan.lua> [seconds]
 # MODS, SLOT, KEEP_OPTIONS, E2E_RUN and LINES_MAX change what it copies and shows.
+# E2E_FILES is a folder laid over the copied data folder before the game
+# starts (an imported file under mods/<id>/baseroms/, say), so nothing
+# private has to sit in the repo.
 # ------------------
 set -u
 GAME=$1; PLAN=$2; SECS=${3:-60}; shift 3 || true
@@ -21,6 +24,7 @@ cp -r "$SRC/$GAME" "$SAVE/"
 for m in ${MODS:-recomp_achievements achievement_sandbox}; do cp -r "$PROJECT/$m" "$SAVE/mods/"; done
 cp -r "$HERE/e2e_driver" "$SAVE/mods/"
 cp "$PLAN" "$SAVE/mods/e2e_driver/plan.lua"
+[ -n "${E2E_FILES:-}" ] && cp -r "$E2E_FILES"/. "$SAVE/"
 echo "run dir: $RUN"
 XDG_DATA_HOME="$RUN" timeout "$SECS" stdbuf -oL xvfb-run -a -s "-screen 0 800x720x24" \
   love "$ENGINE" --game="$GAME" ${SLOT:+--slot=$SLOT} 2>&1 | grep -v "^ALSA\|^AL lib" | tee "$RUN/stdout.log" | grep -E "E2E|rror|recomp|sandbox|warn" | head -${LINES_MAX:-80}

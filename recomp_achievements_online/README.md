@@ -62,33 +62,37 @@ does that with your own RetroAchievements account. It needs Gen1Recomp
 [gen1recomp#3188](https://github.com/bryanthaboi/gen1recomp/issues/3188));
 on an older one the card says RA: NEEDS 0.4.14 and nothing is sent.
 
-To set it up you need your RetroAchievements username and your connect
-token. The token is the one an emulator keeps after you sign in to
-RetroAchievements there, for example `cheevos_token` in RetroArch's
-`retroarch.cfg`. It isn't the Web API key on the RetroAchievements website,
-which can't unlock anything. Then either:
+Your password is only ever used once, to get a sign-in token from
+RetroAchievements. The add-on keeps that token and drops the password. Set
+it up one of these ways, then turn on **SEND TO RA**:
 
-- **Import a sign-in file** (easiest on a handheld). Download
-  `ra_signin.txt` from the release, fill in the two lines on your phone or
-  computer, and in the launcher import it under Recomp Achievements Online
-  as **RetroAchievements sign-in**. Or import your emulator's own config
+- **RA SIGN IN on the START menu** (easiest). It shows while SEND TO RA is
+  on and you aren't signed in. Type your username and password on the
+  on-screen keyboard (D-pad and A, touch, or a real keyboard), then START.
+  B deletes, SELECT moves between the two fields. The password shows as
+  dots.
+- **Import a sign-in file.** Download `ra_signin.txt` from the release, fill
+  in your username and either your password or a connect token, and in the
+  launcher import it under Recomp Achievements Online as
+  **RetroAchievements sign-in**. You can import your emulator's own config
   instead: RetroArch's `retroarch.cfg`, or the settings file from
-  DuckStation, PCSX2, Dolphin or RAIntegration. The add-on reads only the
-  username and token from it.
-- **Or type them** in the launcher's mod settings as **RA USERNAME** and
-  **RA TOKEN**. If both are filled in, they're used instead of the file.
-  Use the launcher, not the in-game mod menu: the in-game one is the
-  naming screen, which has no digits.
+  DuckStation, PCSX2, Dolphin or RAIntegration. Only the username and token
+  are read from those.
+- **Or type them in the launcher's mod settings** as **RA USERNAME** with
+  **RA PASSWORD** or **RA TOKEN**. Use the launcher, not the in-game mod
+  menu, which is the naming screen and has no digits.
 
-Then turn on **SEND TO RA**. If the file is there but has no usable
-username and token, the card says RA: CHECK FILE.
+A connect token is the one an emulator keeps after you sign in there, like
+`cheevos_token` in RetroArch. It isn't the Web API key on the
+RetroAchievements website, which can't unlock anything.
 
-The imported file is copied into the add-on's folder (`baseroms/`), and
-typed ones are kept in the launcher's options, as emulators keep them.
-Either way treat the token like a password, and leave that folder out if
-you share your mods folder. It's never put in your save. Your password
-isn't asked for, because the engine has no hidden field to type one into
-yet.
+Once signed in, the token is kept on this device in the add-on's cache
+(`mod_cache/recomp_achievements_online/`), never in your save, so it
+doesn't follow a synced save to another device. The add-on can't empty a
+launcher field or delete an imported file itself, so if a password is
+still in one after signing in, the card says RA: CLEAR PASSWORD until you
+remove it. If the file is there but has no usable username and password
+or token, the card says RA: CHECK FILE.
 
 What's sent:
 
@@ -101,8 +105,8 @@ What's sent:
 - Casual mode only, never hardcore. The engine names the mod and version
   in every request (`recomp_achievements_online/<version> (Gen1Recomp
   <version>; <OS>)`), as RetroAchievements asks.
-- If RetroAchievements turns the token down, it stops and doesn't try the
-  same one again until you change it.
+- If RetroAchievements turns the sign-in down, it stops and doesn't try
+  the same details again until you change them or use RA SIGN IN.
 
 The card shows how it's going on its last line: RA: SENDING, RA: 2 SENT,
 RA: SIGN IN AGAIN and so on.

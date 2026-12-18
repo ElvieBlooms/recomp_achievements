@@ -126,6 +126,16 @@ the pictures: `fn(badge)` returns a LÖVE image or nil (capability
 `badges`). Recomp Achievements Online does this; the main mod never
 downloads anything.
 
+**Signing in somewhere.** Since 1.7.0 (`ach.supports("sign_in")`),
+`ach.promptSignIn(mod, { title, note, user, onDone, onCancel })` opens a
+username and password screen with an on-screen keyboard (D-pad, touch or a
+real keyboard; the password shows as dots). Call it from a START menu row
+or the like while a game is running. `onDone(user, password)` gets the
+values in memory; the main mod doesn't keep, log or send them, so what you
+do with the password is up to you. Swap it for a token and drop it, as
+Recomp Achievements Online does. Returns true, or nil and `"busy"`,
+`"no_game"` or `"unavailable"`.
+
 **Extra Credit.** Your achievements don't count on the main leaderboard,
 but they do on Extra Credit: the card's Extra Credit page has a line for
 your mod, keyed by your mod id (`naviplay 12/25 85`), and the site and

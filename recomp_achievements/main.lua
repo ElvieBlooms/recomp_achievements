@@ -183,7 +183,9 @@ return function(mod)
   -- ------------------ public API
   -- Whatever is in mod.exports when this returns is what other mods get
   -- from mod.find("recomp_achievements").exports.
-  Api.install(mod, engine, util, Share, Modern)
+  local SignIn = import("ui/signin.lua")
+  SignIn.install(mod, engine, Modern)
+  Api.install(mod, engine, util, Share, Modern, SignIn)
 
   -- ------------------ engine events
   -- Save, battle and frame hooks; core/engine.lua explains each one.

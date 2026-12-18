@@ -12,12 +12,13 @@ on your own account.
   gym trainer sweeps after the leader. Off is unchanged, except that an
   unlock earned through a rematch is now marked as one in the save.
 - **SEND TO RA** in Recomp Achievements Online: casual unlocks to
-  RetroAchievements with your own account. Sign in by importing a file in
-  the launcher: the ra_signin.txt template filled in, or the config of an
-  emulator you've signed in with (RetroArch, DuckStation, PCSX2, Dolphin,
-  RAIntegration). Or type RA USERNAME and RA TOKEN (your connect token) in
-  its mod settings. Needs
-  Gen1Recomp 0.4.14 or later, for its POST and User-Agent
+  RetroAchievements with your own account. Sign in with **RA SIGN IN** on
+  the START menu (username and password on an on-screen keyboard), by
+  importing the ra_signin.txt template or an emulator's config
+  (RetroArch, DuckStation, PCSX2, Dolphin, RAIntegration) in the launcher,
+  or with RA USERNAME and RA PASSWORD or RA TOKEN in its mod settings. The
+  password is used once for a token, and only the token is kept, on that
+  device. Needs Gen1Recomp 0.4.14 or later, for its POST and User-Agent
   (gen1recomp#3188). Earlier official unlocks in a save go once, then new
   ones earned with RA MODE on. Never hardcore, never rematch unlocks, never
   bonus or custom cart ones.
@@ -29,7 +30,8 @@ on your own account.
 - For other mods (API 1.7.0): list() rows and unlocked events carry `loose` and
   `raGameId`, and unlocked events `raMode` (capability `ra_mode`). Rows
   carry `badge`, and `setBadges` supplies the pictures (capability
-  `badges`).
+  `badges`). `promptSignIn` opens the sign-in screen for an add-on
+  (capability `sign_in`).
 
 ### Upgrading
 - Update both zips together if you use Recomp Achievements Online.

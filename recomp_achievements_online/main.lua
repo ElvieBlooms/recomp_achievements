@@ -55,6 +55,8 @@ return function(mod)
     -- typed in the launcher's mod settings, which takes any character; the
     -- in-game naming screen has no digits, so a token can't go in there
     { key = "raUser", type = "text", label = "RA USERNAME", default = "", maxLen = 32 },
+    -- used once for a token, then the card asks for it to be cleared
+    { key = "raPassword", type = "text", label = "RA PASSWORD", default = "", maxLen = 64 },
     { key = "raToken", type = "text", label = "RA TOKEN", default = "", maxLen = 64 },
     -- RetroAchievements' badge pictures in the menu and popups
     { key = "raBadges", type = "toggle", label = "RA BADGES", default = true },
@@ -113,21 +115,53 @@ return function(mod)
   local function trimmed(v)
     return type(v) == "string" and v:match("^%s*(.-)%s*$") or ""
   end
-  -- Where the sign-in comes from. A masked field from the engine, if it
-  -- ever has one (mod.credentials, the name asked for in #3188), takes a
-  -- password too. Until then: RA USERNAME and RA TOKEN if both are typed,
-  -- otherwise the imported sign-in file (ra_signin in the manifest).
+  -- Where the sign-in comes from, in this order:
+  --   1. RA SIGN IN on the START menu: the core mod's sign-in screen hands
+  --      us a username and password, held in memory until it's used once
+  --   2. the token kept from an earlier sign-in, in mod.cache: this device
+  --      only, never in a save, and never a password
+  --   3. RA USERNAME with RA PASSWORD or RA TOKEN typed in the launcher
+  --   4. the imported sign-in file (ra_signin in the manifest)
+  -- A password from 3 or 4 is swapped for a token once and then not used
+  -- again; the add-on can't clear the launcher field or delete the import,
+  -- so the card asks the player to (RA: CLEAR PASSWORD). A masked field from
+  -- the engine (mod.credentials, as asked in #3188) would come first.
+  local TOKEN_KEY = "ra/signin"
+  local prompted -- { user, password } from the sign-in screen, used once
+  local held -- the token when mod.cache isn't there (older engines)
   local function importedSignin()
     local imp = mod.imports
     if type(imp) ~= "table" or type(imp.info) ~= "function" then return nil, "no imports on this engine" end
     local info = imp:info("ra_signin")
     if type(info) ~= "table" or not tonumber(info.size) then
-      return nil, "import a sign-in file, or type RA USERNAME and RA TOKEN"
+      return nil, "RA SIGN IN on the START menu, a sign-in file, or the launcher fields"
     end
     local text, err = imp:read("ra_signin", 0, math.min(tonumber(info.size), 1048576))
     if not text then return nil, err end
     return RA.signin(text)
   end
+  local function configured()
+    local user = trimmed(mod.options:get("raUser"))
+    local password, token = trimmed(mod.options:get("raPassword")), trimmed(mod.options:get("raToken"))
+    if user ~= "" and token ~= "" then return { user = user, token = token } end
+    if user ~= "" and password ~= "" then return { user = user, password = password } end
+    local ok, creds, why = pcall(importedSignin)
+    if ok and creds then return creds end
+    return nil, ok and why or "couldn't read the sign-in file"
+  end
+  local function cache()
+    local c = mod.cache
+    return type(c) == "table" and type(c.read) == "function" and c or nil
+  end
+  local function kept()
+    local c = cache()
+    if not c then return held end
+    local ok, body = pcall(c.read, c, TOKEN_KEY)
+    if not ok or type(body) ~= "string" then return nil end
+    local user, token = body:match("^([^\n]+)\n(%w+)%s*$")
+    return user and { user = user, token = token } or nil
+  end
+  local function sameUser(a, b) return tostring(a):lower() == tostring(b):lower() end
   local function raVault()
     local c = mod.credentials
     if type(c) == "table" and type(c.get) == "function" then
@@ -143,17 +177,36 @@ return function(mod)
     end
     return {
       credentials = function()
-        local user, token = trimmed(mod.options:get("raUser")), trimmed(mod.options:get("raToken"))
-        if user ~= "" and token ~= "" then return { user = user, token = token } end
-        local ok, creds, why = pcall(importedSignin)
-        if ok and creds then return creds end
-        return nil, ok and why or "couldn't read the sign-in file"
+        if prompted then
+          local p = prompted
+          prompted = nil
+          return p
+        end
+        local setUp = configured()
+        local k = kept()
+        -- the kept token, unless the player has since set up another account
+        if k and not (setUp and not sameUser(setUp.user, k.user)) then return k end
+        if setUp then return setUp end
+        return nil, select(2, configured())
       end,
-      -- the options are the player's to change; a turned-down token simply
-      -- isn't tried again until they do (ra_sender.lua)
-      keep = function() end,
-      forget = function() end,
+      keep = function(user, token)
+        local c2 = cache()
+        if c2 then pcall(c2.write, c2, TOKEN_KEY, user .. "\n" .. token .. "\n") else held = { user = user, token = token } end
+      end,
+      forget = function()
+        local c2 = cache()
+        if c2 and type(c2.delete) == "function" then pcall(c2.delete, c2, TOKEN_KEY) end
+        held = nil
+      end,
     }
+  end
+  -- A password still in the launcher field or the imported file after its
+  -- token is kept: the card asks for it to be removed.
+  local function passwordLeft()
+    local k = kept()
+    if not k then return false end
+    local setUp = configured()
+    return setUp ~= nil and setUp.password ~= nil and sameUser(setUp.user, k.user)
   end
   sender = Sender.new({
     RA = RA, transport = raTransport(), vault = raVault(),
@@ -169,6 +222,41 @@ return function(mod)
       if type(ev) ~= "table" or not raOn() then return end
       local row = ach.get(ev.key)
       if type(row) == "table" then pcall(sender.unlocked, sender, row, ev.raMode == true) end
+    end)
+  end
+
+  -- RA SIGN IN on the START menu, while SEND TO RA is on and there's no
+  -- working token. The core mod's screen asks for a username and password;
+  -- the password is used once for a token and then dropped.
+  local function needsSignIn()
+    return raOn() and not sender.token and not sender.current
+      and (sender.state == "signin" or sender.state == "badtoken")
+  end
+  if ach.supports("sign_in") then
+    mod.hooks:wrap("ui.start_menu.items", function(nextFn, game, items)
+      items = nextFn(game, items)
+      if type(items) ~= "table" or not needsSignIn() then return items end
+      local k = kept()
+      local prefill = trimmed(mod.options:get("raUser"))
+      if prefill == "" and k then prefill = k.user end
+      mod.ui.insertBefore(items, "OPTION", {
+        -- Gen 1/2 START boxes widen past 7 letters
+        label = mod.generation == 3 and "RA SIGN IN" or "SIGN IN",
+        desc = { "Sign in", "to RA" },
+        onSelect = function()
+          ach.promptSignIn(mod, {
+            title = "RetroAchievements",
+            note = "Your password is used once to sign in and isn't kept.",
+            user = prefill,
+            onDone = function(user, password)
+              prompted = { user = user, password = password }
+              -- a fresh try, even with details RA turned down before
+              sender.refusedCreds, sender.waitUntil = nil, 0
+            end,
+          })
+        end,
+      })
+      return items
     end)
   end
 
@@ -218,6 +306,7 @@ return function(mod)
     state.button = mod.options:get("linkButton") ~= false
     local lines = Client.note(state)
     local ra = raOn() and sender:line()
+    if ra and not sender.current and passwordLeft() then ra = "RA: CLEAR PASSWORD" end
     if ra and #lines < 3 then lines[#lines + 1] = ra end
     return lines
   end, {

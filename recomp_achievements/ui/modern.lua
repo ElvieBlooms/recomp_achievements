@@ -812,6 +812,128 @@ function Modern.endSecond()
   onCanvas, thick = false, false
 end
 
+local SignIn_LABELS = { space = "Space", delete = "Del", done = "Sign in" }
+
+-- ------------------ sign-in screen (ui/signin.lua holds its state)
+-- deps: { mod, game, form = SignIn.new(...) }. Drawn at window size from
+-- render.hud like the menu, and it records where each key landed so a tap
+-- can find it (form.hits).
+function Modern.newSignIn(deps)
+  local mod, game, form = deps.mod, deps.game, deps.form
+  local self = { isMenu = true, isOpaque = true, game = game, modern = true, signIn = form }
+  form.hits = {}
+
+  function self:update()
+    local input = game.input
+    if form.finished then game.stack:pop() return end
+    if not input then return end
+    -- skip the frame we opened on, so the START press doesn't sign in
+    if not self.settled then self.settled = true return end
+    for _, b in ipairs({ "up", "down", "left", "right", "a", "b", "select", "start" }) do
+      if input:wasPressed(b) then form:button(b) end
+    end
+  end
+
+  function self:drawsWidescreen() return true end
+  function self:drawWidescreen(w, h)
+    Modern.apply(mod.options:get("menuTheme"))
+    love.graphics.setColor(C.backdrop)
+    love.graphics.rectangle("fill", 0, 0, w or 4000, h or 4000)
+    love.graphics.setColor(1, 1, 1, 1)
+  end
+  function self:draw()
+    Modern.apply(mod.options:get("menuTheme"))
+    love.graphics.setColor(C.backdrop)
+    love.graphics.rectangle("fill", 0, 0, 1000, 1000)
+    love.graphics.setColor(1, 1, 1, 1)
+  end
+
+  function self:drawWindow(vp)
+    G = love.graphics
+    local x0, y0, W, H = Modern.region(vp, mod.options:get("menuSize"))
+    local u = Modern.unit(vp, W, H)
+    if H > W * 1.2 then H = H - Modern.deckHeight(vp.width or W, vp.height or H) end
+    Modern.apply(mod.options:get("menuTheme"), mod.options:get("menuFont"), u)
+    local accent = Modern.accent(deps.engine and deps.engine.game)
+    local fTitle, fBody, fSmall, fTiny = font(8 * u), font(5.4 * u), font(4.6 * u), font(4 * u)
+    local p = 6 * u
+    local hits = {}
+    G.push("all")
+    G.setScissor(x0, y0, W, H)
+    rrect("fill", x0, y0, W, H, 0, C.backdrop)
+    rrect("fill", x0, y0, W, 1.2 * u, 0, accent)
+
+    local y = y0 + p * 0.9
+    text(fTitle, form.title, x0 + p, y, C.text)
+    y = y + fh(fTitle) + 2 * u
+    if form.note then
+      text(fTiny, Modern.ellipsize(fTiny, form.note, W - 2 * p), x0 + p, y, C.muted)
+      y = y + fh(fTiny) + 3 * u
+    end
+
+    -- the two fields
+    local fieldH = fh(fBody) + 5 * u
+    local labelW = math.max(fSmall:getWidth("Username"), fSmall:getWidth("Password")) + 4 * u
+    for i, f in ipairs({ { "Username", form.user }, { "Password", ("\226\128\162"):rep(#form.pass) } }) do
+      local active = form.field == i
+      local fx, fw = x0 + p + labelW, W - 2 * p - labelW
+      text(fSmall, f[1], x0 + p, y + (fieldH - fh(fSmall)) / 2, active and C.text or C.muted)
+      rrect("fill", fx, y, fw, fieldH, 2.5 * u, C.raised)
+      if active then
+        G.setLineWidth(math.max(1, 0.5 * u))
+        rrect("line", fx, y, fw, fieldH, 2.5 * u, accent)
+      end
+      local shown = f[2]
+      -- keep the end of a long value in view, with a caret after it
+      while shown ~= "" and fBody:getWidth(shown .. "_") > fw - 6 * u do shown = shown:sub(2) end
+      text(fBody, shown .. (active and "_" or ""), fx + 3 * u, y + (fieldH - fh(fBody)) / 2, C.text)
+      hits[#hits + 1] = { x = x0 + p, y = y, w = W - 2 * p, h = fieldH, field = i }
+      y = y + fieldH + 2.5 * u
+    end
+    if form.message then
+      text(fTiny, form.message, x0 + p, y, accent)
+    end
+    y = y + fh(fTiny) + 2 * u
+
+    -- the keyboard, ten keys wide; the action row is wider keys
+    local rows = form:rows()
+    local footH = fh(fTiny) + 3 * u
+    local gap = 1.6 * u
+    local kbH = (y0 + H - p - footH) - y
+    local keyH = math.max(fh(fBody) + 2 * u, (kbH - gap * (#rows - 1)) / #rows)
+    local kbW = W - 2 * p
+    for r, row in ipairs(rows) do
+      local isAction = r == #rows
+      -- the action row: page and space take more room
+      local weights = isAction and { 1, 2, 1, 1.6 } or nil
+      local total = 0
+      for c = 1, #row do total = total + (weights and weights[c] or 1) end
+      local unitW = (kbW - gap * (isAction and (#row - 1) or 9)) / (isAction and total or 10)
+      local kx = x0 + p
+      if not isAction and #row < 10 then kx = kx + (10 - #row) * (unitW + gap) / 2 end
+      for c, key in ipairs(row) do
+        local kw = unitW * (weights and weights[c] or 1)
+        local here = form.row == r and form.col == c
+        rrect("fill", kx, y, kw, keyH, 2 * u, here and accent or C.raised)
+        local label = isAction and (key == "page" and form:pageLabel() or SignIn_LABELS[key]) or key
+        local f = isAction and fSmall or fBody
+        text(f, label, kx + (kw - f:getWidth(label)) / 2, y + (keyH - fh(f)) / 2,
+             here and C.backdrop or C.text)
+        hits[#hits + 1] = { x = kx, y = y, w = kw, h = keyH, row = r, col = c }
+        kx = kx + kw + gap
+      end
+      y = y + keyH + gap
+    end
+
+    local hint = form.keyboard and "Typing on the keyboard  Tab next field  Enter sign in"
+      or "A type  B delete  SELECT next field  START sign in"
+    text(fTiny, Modern.ellipsize(fTiny, hint, W - 2 * p), x0 + p, y0 + H - p - fh(fTiny), C.muted)
+    G.pop()
+    form.hits = hits
+  end
+  return self
+end
+
 -- ------------------ screen
 -- deps: { mod, engine, Browser, Share, game }
 function Modern.newScreen(deps)

@@ -2052,12 +2052,16 @@ test("RetroAchievements sign-in files: the template and emulators' own configs",
   local RA = assert(loadfile(H.PROJECT .. "/recomp_achievements_online/ra.lua"))()
   local function got(text)
     local r, why = RA.signin(text)
-    return r and (r.user .. "/" .. r.token) or why
+    if not r then return why end
+    return r.token and (r.user .. "/" .. r.token) or (r.user .. " pw:" .. r.password)
   end
   local template = assert(io.open(H.PROJECT .. "/recomp_achievements_online/ra_signin.txt")):read("*a")
   eq(got(template), "file: no username", "the blank template")
   local filled = template:gsub("username =\n", "username = Elvie\n"):gsub("token =\n", "token = abcDEF1234567890\n")
-  eq(got(filled), "Elvie/abcDEF1234567890", "the template filled in")
+  eq(got(filled), "Elvie/abcDEF1234567890", "the template filled in with a token")
+  local withPw = template:gsub("username =\n", "username = Elvie\n"):gsub("password =\n", "password = p@ss word!\n")
+  eq(got(withPw), "Elvie pw:p@ss word!", "or with a password")
+  eq(got(withPw:gsub("token =\n", "token = abcDEF1234567890\n")), "Elvie/abcDEF1234567890", "a token wins over a password")
   eq(got("username = Elvie\r\ntoken = abcDEF1234567890\r\n"), "Elvie/abcDEF1234567890", "Windows line ends")
   eq(got("\239\187\191username = Elvie\ntoken = abcDEF1234567890"), "Elvie/abcDEF1234567890", "a BOM, no last newline")
   eq(got('video_driver = "gl"\ncheevos_username = "Elvie"\ncheevos_password = ""\ncheevos_token = "Tok3nTok3nTok3n1"\n'),
@@ -2068,7 +2072,10 @@ test("RetroAchievements sign-in files: the template and emulators' own configs",
   eq(got("[Achievements]\nUsername = Elvie\nApiToken = 1234567890abcdef\n"), "Elvie/1234567890abcdef", "Dolphin")
   eq(got('{"Username":"Elvie","Token":"ZZZZYYYYXXXXWWWW","Hardcore":true}'), "Elvie/ZZZZYYYYXXXXWWWW", "RAIntegration")
   eq(got("username = Elvie\ntoken = short\n"), "file: the token doesn't look right", "too short")
-  eq(got("username = Elvie\npassword = hunter2\n"), "file: no token", "a password isn't read")
+  eq(got('cheevos_username = "Elvie"\ncheevos_password = "hunter2"\n'), "file: no password or token",
+    "an emulator's password is never read")
+  eq(got("[Achievements]\nUsername = Elvie\nPassword = hunter2\n"), "file: no password or token",
+    "nor one inside a section")
   eq(got(""), "file: empty", "empty")
 end)
 
@@ -2128,6 +2135,212 @@ test("SEND TO RA: signs in from the imported file, typed fields win", function()
     local login
     for _, j in ipairs(jobs) do if j.url:find("dorequest", 1, true) then login = j end end
     if login then eq(login.opts.body, "r=login2&u=Typed&t=TYPEDTOKEN01", "typed fields win") end
+  end)
+  package.loaded["src.net.Fetch"] = Fetch
+  if not ok then error(err, 0) end
+end)
+
+test("SEND TO RA: a password is used once, only the token is kept on the device", function()
+  local Fetch = package.loaded["src.net.Fetch"] or require("src.net.Fetch")
+  local jobs, replies = {}, {}
+  local function fake()
+    return setmetatable({
+      available = function() return true end,
+      get = function(url, o) jobs[#jobs + 1] = { url = url, opts = o or {} }; return #jobs end,
+      request = function(url, o) jobs[#jobs + 1] = { url = url, opts = o or {} }; return #jobs end,
+      poll = function(id) return replies[id] or { status = "pending" } end,
+      release = function() end, cancel = function() end,
+    }, { __index = Fetch })
+  end
+  local function logins()
+    local out = {}
+    for _, j in ipairs(jobs) do
+      if j.url:find("dorequest", 1, true) and j.opts.body:find("r=login2", 1, true) then out[#out + 1] = j.opts.body end
+    end
+    return out
+  end
+  local function slurp(path)
+    local f = io.open(path, "rb")
+    if not f then return nil end
+    local b = f:read("*a"); f:close(); return b
+  end
+  local function cardSays(env, text)
+    for _, item in ipairs(env:startMenu()) do
+      if item.label == "TROPHIES" or item.label == "TROPHY" then item.onSelect() end
+    end
+    env:press("select"); env:draw()
+    local seen = H.screenHas(text)
+    env:press("b"); env:press("b")
+    return seen
+  end
+  package.loaded["src.net.Fetch"] = fake()
+  local ok, err = pcall(function()
+    local env = H.boot({ "recomp_achievements", "recomp_achievements_online" })
+    local root = H.roots[#H.roots]
+    local opts = { raSend = true, onlineScores = false, raBadges = false, raUser = "Elvie", raPassword = "p@ss word!" }
+    env.loader.modOptions.recomp_achievements_online = opts
+    env:newGame()
+    env:frame()
+    local l = logins()
+    eq(#l, 1, "one sign-in")
+    eq(l[1], "r=login2&u=Elvie&p=p%40ss%20word%21", "with the typed password, in the POST body")
+    replies[#jobs] = { status = "ok", code = 200, body = '{"Success":true,"User":"Elvie","Token":"KEPTTOKEN0000001"}' }
+    for _ = 1, 3 do env:frame() end
+    local kept = slurp(root .. "/mod_cache/recomp_achievements_online/ra/signin")
+    eq(kept, "Elvie\nKEPTTOKEN0000001\n", "the token is kept in the device cache")
+    for _, path in ipairs({ root .. "/mod_cache/recomp_achievements_online/ra/signin" }) do
+      check(not (slurp(path) or ""):find("p@ss", 1, true), "never the password")
+    end
+    local saveBlob = ""
+    local function walk(t, depth)
+      if depth > 6 then return end
+      for k, v in pairs(t) do
+        saveBlob = saveBlob .. tostring(k) .. "=" .. tostring(v) .. ";"
+        if type(v) == "table" then walk(v, depth + 1) end
+      end
+    end
+    walk(env.game.save.modData, 0)
+    check(not saveBlob:find("p@ss", 1, true) and not saveBlob:find("KEPTTOKEN", 1, true), "neither in the save")
+    check(cardSays(env, "RA: CLEAR PASSWORD"), "the card asks for the password to be cleared")
+    opts.raPassword = ""
+    check(not cardSays(env, "RA: CLEAR PASSWORD"), "and stops once it is")
+  end)
+  package.loaded["src.net.Fetch"] = Fetch
+  if not ok then error(err, 0) end
+
+  -- the next launch: the password is still typed, but only the kept token is sent
+  jobs, replies = {}, {}
+  package.loaded["src.net.Fetch"] = fake()
+  ok, err = pcall(function()
+    local env = H.boot({ "recomp_achievements", "recomp_achievements_online" }, { files = {
+      ["mod_cache/recomp_achievements_online/ra/signin"] = "Elvie\nKEPTTOKEN0000001\n" } })
+    env.loader.modOptions.recomp_achievements_online = { raSend = true, onlineScores = false, raBadges = false,
+      raUser = "Elvie", raPassword = "p@ss word!" }
+    env:newGame()
+    env:frame()
+    eq(logins()[1], "r=login2&u=Elvie&t=KEPTTOKEN0000001", "the kept token, not the password")
+    -- RA has since dropped that token: it's forgotten, and the password tried once more
+    replies[#jobs] = { status = "ok", code = 401, body = '{"Success":false,"Code":"invalid_credentials","Error":"x"}' }
+    env:frame()
+    check(io.open(H.roots[#H.roots] .. "/mod_cache/recomp_achievements_online/ra/signin") == nil, "the dead token is deleted")
+    for _ = 1, 3 do env:frame() end
+    H.advance(60); env:frame()
+    local l = logins()
+    eq(l[#l], "r=login2&u=Elvie&p=p%40ss%20word%21", "then the password, once")
+  end)
+  package.loaded["src.net.Fetch"] = Fetch
+  if not ok then error(err, 0) end
+end)
+
+test("sign-in screen: D-pad, keys and taps; the password only goes to onDone", function()
+  local SignIn = assert(loadfile(H.PROJECT .. "/recomp_achievements/ui/signin.lua"))()
+  local got
+  local f = SignIn.new({ onDone = function(u, p) got = { u, p } end })
+  eq(f.field, 1, "starts on the username")
+  f:button("a") -- the first key is "1"
+  eq(f.user, "1")
+  f:button("b")
+  eq(f.user, "")
+  f:button("right"); f:button("down"); f:button("a") -- second row, second key: "w"
+  eq(f.user, "w")
+  check(not f:key("z", false, true, 0), "a key that's a game button stays a button")
+  check(f:key("l", true, false, 5) and f.user == "wL", "a real keyboard, with shift")
+  check(f:key("z", false, true, 5) and f.user == "wLz", "then every key types")
+  f:button("b")
+  -- button letters typed just before the first other key are caught up
+  local c = SignIn.new({ onDone = function() end })
+  check(not c:key("s", false, true, 10), "S moves the cursor down")
+  c:button("a")
+  check(not c:key("a", false, true, 10.5))
+  check(c:key("m", false, false, 11) and c.user == "sam" and c.row == 1, "then becomes \"sam\", the cursor put back")
+  local late = SignIn.new({ onDone = function() end })
+  late:key("s", false, true, 0)
+  late:key("m", false, false, 9)
+  eq(late.user, "m", "not long after")
+  check(not f:key("up"), "arrows are left to the D-pad")
+  f:key("space")
+  eq(f.user, "wL", "no spaces in a username")
+  check(f.message ~= nil, "and it says why")
+  f:button("select")
+  eq(f.field, 2)
+  f:key("2", true); f:key("space"); f:key("x")
+  eq(f.pass, "@ x", "a password takes anything")
+  -- taps land on the keys the drawing laid out
+  f.hits = { { x = 0, y = 0, w = 10, h = 10, row = 1, col = 3 } }
+  check(f:tap(f.hits, 5, 5) and f.pass == "@ x3", "a tap types its key")
+  f:button("start")
+  eq(got and got[1], "wL"); eq(got and got[2], "@ x3")
+  eq(f.pass, "", "the screen drops the password straight away")
+  check(f.finished)
+  local cancelled = false
+  local g = SignIn.new({ user = "Elvie", onDone = function() end, onCancel = function() cancelled = true end })
+  eq(g.field, 2, "a prefilled username starts on the password")
+  g:button("start")
+  check(not g.finished and g.message, "won't sign in with no password")
+  g:button("b"); g:button("b")
+  for _ = 1, 5 do g:button("b") end
+  check(cancelled and g.finished, "B with nothing left closes")
+end)
+
+test("SEND TO RA: RA SIGN IN on the START menu; only the token is kept", function()
+  local Fetch = package.loaded["src.net.Fetch"] or require("src.net.Fetch")
+  local Runtime = require("src.mods.Runtime")
+  local jobs, replies = {}, {}
+  package.loaded["src.net.Fetch"] = setmetatable({
+    available = function() return true end,
+    get = function(url, o) jobs[#jobs + 1] = { url = url, opts = o or {} }; return #jobs end,
+    request = function(url, o) jobs[#jobs + 1] = { url = url, opts = o or {} }; return #jobs end,
+    poll = function(id) return replies[id] or { status = "pending" } end,
+    release = function() end, cancel = function() end,
+  }, { __index = Fetch })
+  local ok, err = pcall(function()
+    local env = H.boot({ "recomp_achievements", "recomp_achievements_online" })
+    local root = H.roots[#H.roots]
+    env.loader.modOptions.recomp_achievements_online = { raSend = true, onlineScores = false, raBadges = false }
+    env:newGame()
+    env:frame()
+    local item
+    for _, it in ipairs(env:startMenu()) do if it.label == "SIGN IN" or it.label == "RA SIGN IN" then item = it end end
+    check(item, "offered while there's no sign-in")
+    item.onSelect()
+    local top = env.game.stack:top()
+    check(top and top.signIn, "the sign-in screen is up")
+    env:hud({ gameX = 0, gameY = 0, gameWidth = 640, gameHeight = 576, width = 640, height = 576, scale = 4 })
+    check(H.windowText():find("RetroAchievements", 1, true), "and drawn")
+    local function key(k, shift)
+      love.keyboard = love.keyboard or {}
+      love.keyboard.isDown = function() return shift == true end
+      local reached = false
+      Runtime.call("input.key", function() reached = true end, env.game, { phase = "pressed", key = k })
+      return reached
+    end
+    check(not key("e", true), "typed keys stay out of the game")
+    for c in ("lvie"):gmatch(".") do key(c) end
+    check(key("down"), "arrows still reach it")
+    key("tab")
+    for _, k in ipairs({ "s", "e", "c", "r", "e", "t" }) do key(k) end
+    key("1", true)
+    check(not H.windowText():find("secret!", 1, true), "the password isn't drawn")
+    env:hud({ gameX = 0, gameY = 0, gameWidth = 640, gameHeight = 576, width = 640, height = 576, scale = 4 })
+    check(not H.windowText():find("secret", 1, true), "the password shows as dots")
+    key("return")
+    env:press("a")
+    check(not (env.game.stack:top() and env.game.stack:top().signIn), "the screen closes")
+    env:frame()
+    local body
+    for _, j in ipairs(jobs) do if j.opts.body and j.opts.body:find("r=login2", 1, true) then body = j.opts.body end end
+    eq(body, "r=login2&u=Elvie&p=secret%21", "signs in with what was typed")
+    replies[#jobs] = { status = "ok", code = 200, body = '{"Success":true,"User":"Elvie","Token":"KEPTTOKEN0000002"}' }
+    for _ = 1, 3 do env:frame() end
+    local h = io.popen("grep -rl 'secret!' '" .. root .. "' 2>/dev/null")
+    local hits = h:read("*a"); h:close()
+    eq(hits, "", "the password isn't written anywhere")
+    local f = io.open(root .. "/mod_cache/recomp_achievements_online/ra/signin", "rb")
+    eq(f and f:read("*a"), "Elvie\nKEPTTOKEN0000002\n", "the token is")
+    if f then f:close() end
+    local again = false
+    for _, it in ipairs(env:startMenu()) do if it.label == "SIGN IN" or it.label == "RA SIGN IN" then again = true end end
+    check(not again, "and the menu row goes")
   end)
   package.loaded["src.net.Fetch"] = Fetch
   if not ok then error(err, 0) end

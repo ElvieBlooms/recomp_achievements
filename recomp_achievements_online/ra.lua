@@ -273,8 +273,10 @@ end
 --   PCSX2        PCSX2.ini            [Achievements] Username / Token
 --   Dolphin      RetroAchievements.ini [Achievements] Username / ApiToken
 --   RAIntegration RAPrefs_*.cfg (JSON) "Username" / "Token"
--- Returns { user, token }, or nil and why ("file: ..."). A password is
--- never read.
+-- Returns { user, token } or { user, password }, or nil and why
+-- ("file: ..."). A password is read only from our own template (a
+-- password line outside any [section]), never from an emulator's file;
+-- ra_sender.lua swaps it for a token once.
 local USER_KEYS = { username = true, user = true, achievementsusername = true }
 local TOKEN_KEYS = { token = true, apitoken = true, achievementstoken = true }
 
@@ -284,7 +286,7 @@ local function validToken(v) return type(v) == "string" and #v >= 8 and #v <= 64
 function RA.signin(text)
   if type(text) ~= "string" or text == "" then return nil, "file: empty" end
   text = text:gsub("^\239\187\191", "") -- a BOM from some editors
-  local best = { user = { score = 0 }, token = { score = 0 } }
+  local best = { user = { score = 0 }, token = { score = 0 }, password = { score = 0 } }
   local function offer(kind, value, score)
     if score > best[kind].score then best[kind] = { value = value, score = score } end
   end
@@ -315,17 +317,22 @@ function RA.signin(text)
           if key == "cheevos_username" then offer("user", value, 3)
           elseif key == "cheevos_token" then offer("token", value, 3)
           elseif here > 0 and USER_KEYS[key] then offer("user", value, here)
-          elseif here > 0 and TOKEN_KEYS[key] then offer("token", value, here) end
+          elseif here > 0 and TOKEN_KEYS[key] then offer("token", value, here)
+          elseif key == "password" and section == "" then offer("password", value, 1) end
         end
       end
     end
   end
-  local user, token = best.user.value, best.token.value
+  local user, token, password = best.user.value, best.token.value, best.password.value
   if not user or user == "" then return nil, "file: no username" end
-  if not token or token == "" then return nil, "file: no token" end
   if not validUser(user) then return nil, "file: the username doesn't look right" end
-  if not validToken(token) then return nil, "file: the token doesn't look right" end
-  return { user = user, token = token }
+  -- a token wins over a password when both are there
+  if token and token ~= "" then
+    if not validToken(token) then return nil, "file: the token doesn't look right" end
+    return { user = user, token = token }
+  end
+  if password and password ~= "" then return { user = user, password = password } end
+  return nil, "file: no password or token"
 end
 
 -- The agent RA asks for (Name/1.2.3 (OS)). The engine writes the agent, so

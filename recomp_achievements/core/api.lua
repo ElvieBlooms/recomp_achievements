@@ -33,6 +33,8 @@ Api.CAPABILITIES = {
   ra_mode = true,
   -- since 1.7.0: rows carry badge (RA's badge number), and setBadges
   badges = true,
+  -- since 1.7.0: promptSignIn, a username and password screen
+  sign_in = true,
   cart_lists = true,
 }
 
@@ -54,7 +56,7 @@ local function method(owner, fn)
   end
 end
 
-function Api.install(mod, engine, util, Share, Modern)
+function Api.install(mod, engine, util, Share, Modern, SignIn)
   local registry, ledger = engine.registry, engine.ledger
   local exports = mod.exports
   local handles = {}
@@ -301,6 +303,32 @@ function Api.install(mod, engine, util, Share, Modern)
     if fn ~= nil and type(fn) ~= "function" then return fail("invalid_badges", "fn must be a function") end
     if not Modern then return fail("unavailable") end
     Modern.badgeSource = fn
+    return true
+  end)
+
+  -- A username and password screen for add-ons that sign in somewhere
+  -- (since 1.7.0). opts: { title, note, user = prefill, onDone(user,
+  -- password), onCancel() }. The password goes to onDone and nowhere
+  -- else: this mod doesn't keep it, log it or send it. Needs a game
+  -- running; returns true once the screen is up.
+  exports.promptSignIn = method(exports, function(providerId, opts)
+    if type(providerId) == "table" and providerId.id then providerId = providerId.id end
+    if not util.validId(providerId) then
+      return fail("invalid_provider", "provider id must look like a mod id")
+    end
+    if type(opts) ~= "table" or type(opts.onDone) ~= "function" then
+      return fail("invalid_opts", "opts.onDone must be a function")
+    end
+    if not (SignIn and SignIn.available and SignIn.prompt) then return fail("unavailable") end
+    if not mod.game then return fail("no_game", "start a game first") end
+    local ok, err = SignIn.prompt(mod.game, {
+      title = type(opts.title) == "string" and opts.title:sub(1, 40) or nil,
+      note = type(opts.note) == "string" and opts.note:sub(1, 120) or nil,
+      user = type(opts.user) == "string" and opts.user or nil,
+      onDone = opts.onDone,
+      onCancel = type(opts.onCancel) == "function" and opts.onCancel or nil,
+    })
+    if not ok then return fail(err == "busy" and "busy" or "unavailable", err) end
     return true
   end)
 

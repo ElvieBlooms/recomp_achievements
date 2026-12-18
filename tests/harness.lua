@@ -167,6 +167,22 @@ local function makeFs(root)
     if not s then return nil, "not found: " .. path end
     return loadstring(s, "@" .. path)
   end
+  -- writes land in the temp root too, for mod.cache and mod.storage
+  function fs.createDirectory(path)
+    sh("mkdir -p '" .. full(path) .. "'")
+    return true
+  end
+  function fs.write(path, data)
+    local dir = path:match("^(.*)/[^/]+$")
+    if dir then fs.createDirectory(dir) end
+    local f = io.open(full(path), "wb")
+    if not f then return false, "cannot write " .. path end
+    f:write(data); f:close()
+    return true
+  end
+  function fs.remove(path)
+    return os.remove(full(path)) ~= nil
+  end
   return fs
 end
 
