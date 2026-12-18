@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-18T04:09:40Z",
+ "updated": "2026-12-18T19:23:44Z",
  "banned": [],
  "games": {
   "red": {
@@ -611,6 +611,18 @@
      "date": "2026-11-26T16:30:29Z",
      "first": "2026-11-15T00:52:26Z",
      "src": "online:a0026c663dc288a8069113206cdef0ef"
+    },
+    {
+     "name": "Ry",
+     "points": 184,
+     "earned": 45,
+     "saveId": "577VJF",
+     "time": 2282,
+     "owner": "online:bbf0498ab02bda397a86599605cfbf28",
+     "via": "online",
+     "date": "2026-12-18T19:23:44Z",
+     "first": "2026-12-18T19:23:44Z",
+     "src": "online:bbf0498ab02bda397a86599605cfbf28"
     },
     {
      "name": "POOT",
