@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 2.10.0
+
+RetroAchievements, properly: their wording, their badges, and your unlocks
+on your own account.
 
 ### New
 - **RA MODE** in the options. On, achievements count only the way
@@ -24,6 +27,15 @@
   `raGameId`, and unlocked events `raMode` (capability `ra_mode`). Rows
   carry `badge`, and `setBadges` supplies the pictures (capability
   `badges`).
+
+### Upgrading
+- Update both zips together if you use Recomp Achievements Online.
+- SEND TO RA needs Gen1Recomp 0.4.14 or later. Everything else works on the
+  same engines as before.
+- Unlocks earned before 2.10.0 through a rematch aren't marked as such,
+  since there's no way to tell afterwards.
+
+Everything else is unchanged from 2.9.1.
 
 ## 2.9.1
 
