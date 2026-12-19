@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-19T23:19:22Z",
+ "updated": "2026-12-19T23:19:27Z",
  "banned": [],
  "games": {
   "red": {
@@ -2371,6 +2371,39 @@
      "date": "2026-11-25T05:26:45Z",
      "first": "2026-11-25T05:26:45Z",
      "src": "online:e6cc74ac27b79859efdc050c8923c376"
+    },
+    {
+     "name": "ASH",
+     "points": 2,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 1,
+       "total": 10,
+       "points": 2
+      },
+      "facets": {
+       "earned": 0,
+       "total": 9,
+       "points": 0
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      }
+     },
+     "saveId": "FY69JY",
+     "owner": "online:fc1ddca328a5d26229dad6bee5850fdc",
+     "via": "online",
+     "date": "2026-12-19T23:19:27Z",
+     "first": "2026-12-19T23:19:27Z",
+     "src": "online:fc1ddca328a5d26229dad6bee5850fdc"
     }
    ]
   },
