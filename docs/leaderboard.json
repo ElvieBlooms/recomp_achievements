@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-19T15:02:33Z",
+ "updated": "2026-12-19T15:02:39Z",
  "banned": [],
  "games": {
   "red": {
@@ -307,6 +307,18 @@
      "date": "2026-11-20T04:31:36Z",
      "first": "2026-11-20T04:31:36Z",
      "src": "online:4de120fa2f1b15545ecf3e8084a57366"
+    },
+    {
+     "name": "Josh",
+     "points": 1,
+     "earned": 1,
+     "saveId": "E3A4EX",
+     "time": 7,
+     "owner": "online:9c249803c29b5765f12d9fe91127a6d0",
+     "via": "online",
+     "date": "2026-12-19T15:02:39Z",
+     "first": "2026-12-19T15:02:39Z",
+     "src": "online:9c249803c29b5765f12d9fe91127a6d0"
     }
    ],
    "title": "Pokemon Silver",
