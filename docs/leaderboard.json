@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-21T04:15:47Z",
+ "updated": "2026-12-21T04:21:47Z",
  "banned": [],
  "games": {
   "red": {
@@ -549,6 +549,18 @@
      "date": "2026-11-25T05:26:51Z",
      "first": "2026-11-25T05:26:51Z",
      "src": "online:e6cc74ac27b79859efdc050c8923c376"
+    },
+    {
+     "name": "ASH",
+     "points": 1,
+     "earned": 1,
+     "saveId": "A1P973",
+     "time": 9,
+     "owner": "online:720e62e77d052e9833a19040417a795e",
+     "via": "online",
+     "date": "2026-12-21T04:21:47Z",
+     "first": "2026-12-21T04:21:47Z",
+     "src": "online:720e62e77d052e9833a19040417a795e"
     },
     {
      "name": "Chibi",
