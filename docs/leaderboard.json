@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-21T04:21:47Z",
+ "updated": "2026-12-21T04:21:58Z",
  "banned": [],
  "games": {
   "red": {
@@ -2240,6 +2240,34 @@
      "src": "online:e50c2e6c434dc93119483a5647a9a01e"
     },
     {
+     "name": "ASH",
+     "points": 33,
+     "earned": 5,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 5,
+       "total": 10,
+       "points": 33
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      }
+     },
+     "saveId": "A1P973",
+     "owner": "online:720e62e77d052e9833a19040417a795e",
+     "via": "online",
+     "date": "2026-12-21T04:21:58Z",
+     "first": "2026-12-21T04:15:47Z",
+     "src": "online:720e62e77d052e9833a19040417a795e"
+    },
+    {
      "name": "Shon",
      "points": 23,
      "earned": 4,
@@ -2446,34 +2474,6 @@
      "date": "2026-11-25T05:26:45Z",
      "first": "2026-11-25T05:26:45Z",
      "src": "online:e6cc74ac27b79859efdc050c8923c376"
-    },
-    {
-     "name": "ASH",
-     "points": 2,
-     "earned": 1,
-     "sources": {
-      "bonus": {
-       "earned": 0,
-       "total": 1,
-       "points": 0
-      },
-      "emerald_lens": {
-       "earned": 1,
-       "total": 10,
-       "points": 2
-      },
-      "national_dex_gen3": {
-       "earned": 0,
-       "total": 34,
-       "points": 0
-      }
-     },
-     "saveId": "A1P973",
-     "owner": "online:720e62e77d052e9833a19040417a795e",
-     "via": "online",
-     "date": "2026-12-21T04:15:47Z",
-     "first": "2026-12-21T04:15:47Z",
-     "src": "online:720e62e77d052e9833a19040417a795e"
     }
    ]
   },
