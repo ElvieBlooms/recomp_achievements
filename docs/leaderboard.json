@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-21T04:21:58Z",
+ "updated": "2026-12-21T05:12:34Z",
  "banned": [],
  "games": {
   "red": {
@@ -2943,6 +2943,39 @@
      "date": "2026-12-16T03:06:12Z",
      "first": "2026-12-16T03:06:12Z",
      "src": "online:c52a1e16d26603b55b3d205b984063ed"
+    },
+    {
+     "name": "MAY",
+     "points": 7,
+     "earned": 2,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 1,
+       "total": 11,
+       "points": 2
+      },
+      "facets": {
+       "earned": 1,
+       "total": 9,
+       "points": 5
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      }
+     },
+     "saveId": "H2Q4CP",
+     "owner": "online:bf26fdcb6c77b2e12f7d71e6bcff21b3",
+     "via": "online",
+     "date": "2026-12-21T05:12:34Z",
+     "first": "2026-12-21T05:12:34Z",
+     "src": "online:bf26fdcb6c77b2e12f7d71e6bcff21b3"
     },
     {
      "name": "Ry",
