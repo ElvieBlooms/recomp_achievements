@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-22T21:09:43Z",
+ "updated": "2026-12-22T21:21:55Z",
  "banned": [],
  "games": {
   "red": {
@@ -525,6 +525,18 @@
      "date": "2026-11-18T21:33:54Z",
      "first": "2026-11-18T04:50:14Z",
      "src": "online:7541d6b81d5f75af592fd77690f1b7dc"
+    },
+    {
+     "name": "JOtt",
+     "points": 1,
+     "earned": 1,
+     "saveId": "R8ECEC",
+     "time": 2,
+     "owner": "online:27f871968a1cb61a345e464d8ff20b04",
+     "via": "online",
+     "date": "2026-12-22T21:21:55Z",
+     "first": "2026-12-22T21:21:55Z",
+     "src": "online:27f871968a1cb61a345e464d8ff20b04"
     },
     {
      "name": "ASH",
