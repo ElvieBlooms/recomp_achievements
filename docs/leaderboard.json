@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-22T21:00:57Z",
+ "updated": "2026-12-22T21:09:43Z",
  "banned": [],
  "games": {
   "red": {
@@ -2516,6 +2516,29 @@
      "date": "2026-12-21T19:43:01Z",
      "first": "2026-12-21T19:43:01Z",
      "src": "online:c171d3d46421c71b6011814d788e78d9"
+    },
+    {
+     "name": "JOtt",
+     "points": 1,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 1,
+       "total": 1,
+       "points": 1
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      }
+     },
+     "saveId": "PQDGGS",
+     "owner": "online:92f30212adfe8c13b94a58c821f9b28d",
+     "via": "online",
+     "date": "2026-12-22T21:09:43Z",
+     "first": "2026-12-22T21:09:43Z",
+     "src": "online:92f30212adfe8c13b94a58c821f9b28d"
     }
    ]
   },
