@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-22T17:28:46Z",
+ "updated": "2026-12-22T19:20:07Z",
  "banned": [],
  "games": {
   "red": {
@@ -2526,8 +2526,8 @@
    "entries": [
     {
      "name": "Azazle",
-     "points": 348,
-     "earned": 46,
+     "points": 358,
+     "earned": 47,
      "sources": {
       "bonus": {
        "earned": 0,
@@ -2535,9 +2535,9 @@
        "points": 0
       },
       "emerald_lens": {
-       "earned": 7,
+       "earned": 8,
        "total": 11,
-       "points": 48
+       "points": 58
       },
       "facets": {
        "earned": 1,
@@ -2568,7 +2568,7 @@
      "saveId": "8A2HN1",
      "owner": "online:1374ca06bcc054ba1b526db339b9d3c3",
      "via": "online",
-     "date": "2026-12-22T17:28:46Z",
+     "date": "2026-12-22T19:20:07Z",
      "first": "2026-12-13T04:31:10Z",
      "src": "online:1374ca06bcc054ba1b526db339b9d3c3"
     },
