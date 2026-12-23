@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23T04:55:29Z",
+ "updated": "2026-12-23T05:53:49Z",
  "banned": [],
  "games": {
   "red": {
@@ -2482,6 +2482,39 @@
      "date": "2026-12-14T02:45:09Z",
      "first": "2026-12-14T02:35:28Z",
      "src": "online:f80447ee54057e6160a3418729fd77eb"
+    },
+    {
+     "name": "WOOB",
+     "points": 5,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "max_raids": {
+       "earned": 0,
+       "total": 14,
+       "points": 0
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      },
+      "play_nav": {
+       "earned": 1,
+       "total": 63,
+       "points": 5
+      }
+     },
+     "saveId": "DPME0F",
+     "owner": "online:089f797c45c5c1262b8080a195ff46ae",
+     "via": "online",
+     "date": "2026-12-23T05:53:49Z",
+     "first": "2026-12-23T05:53:49Z",
+     "src": "online:089f797c45c5c1262b8080a195ff46ae"
     },
     {
      "name": "RED",
