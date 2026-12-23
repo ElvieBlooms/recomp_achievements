@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23T05:55:42Z",
+ "updated": "2026-12-23T05:57:11Z",
  "banned": [],
  "games": {
   "red": {
@@ -746,13 +746,13 @@
     },
     {
      "name": "Kris",
-     "points": 76,
-     "earned": 19,
+     "points": 77,
+     "earned": 20,
      "saveId": "THZ4MF",
-     "time": 227,
+     "time": 258,
      "owner": "online:e7fdecb5f8f3ccd974b4094281ace529",
      "via": "online",
-     "date": "2026-12-19T09:49:15Z",
+     "date": "2026-12-23T05:57:11Z",
      "first": "2026-12-01T05:54:26Z",
      "src": "online:e7fdecb5f8f3ccd974b4094281ace529"
     },
