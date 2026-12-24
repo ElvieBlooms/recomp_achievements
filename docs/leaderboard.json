@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T04:47:20Z",
+ "updated": "2026-12-24T07:01:17Z",
  "banned": [],
  "games": {
   "red": {
@@ -2347,6 +2347,39 @@
      "src": "online:e50c2e6c434dc93119483a5647a9a01e"
     },
     {
+     "name": "WOOB",
+     "points": 40,
+     "earned": 7,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "max_raids": {
+       "earned": 3,
+       "total": 14,
+       "points": 15
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      },
+      "play_nav": {
+       "earned": 4,
+       "total": 63,
+       "points": 25
+      }
+     },
+     "saveId": "DPME0F",
+     "owner": "online:089f797c45c5c1262b8080a195ff46ae",
+     "via": "online",
+     "date": "2026-12-24T07:01:17Z",
+     "first": "2026-12-23T05:53:49Z",
+     "src": "online:089f797c45c5c1262b8080a195ff46ae"
+    },
+    {
      "name": "Theeohn",
      "points": 37,
      "earned": 5,
@@ -2421,39 +2454,6 @@
      "date": "2026-12-21T04:21:58Z",
      "first": "2026-12-21T04:15:47Z",
      "src": "online:720e62e77d052e9833a19040417a795e"
-    },
-    {
-     "name": "WOOB",
-     "points": 30,
-     "earned": 6,
-     "sources": {
-      "bonus": {
-       "earned": 0,
-       "total": 1,
-       "points": 0
-      },
-      "max_raids": {
-       "earned": 3,
-       "total": 14,
-       "points": 15
-      },
-      "national_dex_gen3": {
-       "earned": 0,
-       "total": 34,
-       "points": 0
-      },
-      "play_nav": {
-       "earned": 3,
-       "total": 63,
-       "points": 15
-      }
-     },
-     "saveId": "DPME0F",
-     "owner": "online:089f797c45c5c1262b8080a195ff46ae",
-     "via": "online",
-     "date": "2026-12-23T06:38:08Z",
-     "first": "2026-12-23T05:53:49Z",
-     "src": "online:089f797c45c5c1262b8080a195ff46ae"
     },
     {
      "name": "Shon",
