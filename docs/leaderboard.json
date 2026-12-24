@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T07:01:17Z",
+ "updated": "2026-12-24T07:31:46Z",
  "banned": [],
  "games": {
   "red": {
@@ -621,6 +621,18 @@
      "date": "2026-12-21T04:21:47Z",
      "first": "2026-12-21T04:21:47Z",
      "src": "online:720e62e77d052e9833a19040417a795e"
+    },
+    {
+     "name": "WOOOOOO",
+     "points": 1,
+     "earned": 1,
+     "saveId": "9QXA05",
+     "time": 17,
+     "owner": "online:07f4c224022cdec2e8e5c365ad4a7186",
+     "via": "online",
+     "date": "2026-12-24T07:31:46Z",
+     "first": "2026-12-24T07:31:46Z",
+     "src": "online:07f4c224022cdec2e8e5c365ad4a7186"
     },
     {
      "name": "Chibi",
