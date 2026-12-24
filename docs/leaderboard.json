@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T02:25:06Z",
+ "updated": "2026-12-24T02:52:32Z",
  "banned": [],
  "games": {
   "red": {
@@ -40,7 +40,7 @@
      "time": 224,
      "owner": "online:18829461d0bbf074f136ccd54346b001",
      "via": "online",
-     "date": "2026-12-24T02:25:03Z",
+     "date": "2026-12-24T02:52:32Z",
      "first": "2026-12-23T21:38:35Z",
      "src": "online:18829461d0bbf074f136ccd54346b001"
     },
