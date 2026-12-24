@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T00:21:20Z",
+ "updated": "2026-12-24T01:14:58Z",
  "banned": [],
  "games": {
   "red": {
@@ -2653,8 +2653,8 @@
    "entries": [
     {
      "name": "Azazle",
-     "points": 626,
-     "earned": 63,
+     "points": 631,
+     "earned": 64,
      "sources": {
       "bonus": {
        "earned": 0,
@@ -2682,9 +2682,9 @@
        "points": 8
       },
       "national_dex_gen3": {
-       "earned": 0,
+       "earned": 1,
        "total": 34,
-       "points": 0
+       "points": 5
       },
       "play_nav": {
        "earned": 39,
@@ -2695,7 +2695,7 @@
      "saveId": "8A2HN1",
      "owner": "online:1374ca06bcc054ba1b526db339b9d3c3",
      "via": "online",
-     "date": "2026-12-23T17:54:37Z",
+     "date": "2026-12-24T01:14:58Z",
      "first": "2026-12-13T04:31:10Z",
      "src": "online:1374ca06bcc054ba1b526db339b9d3c3"
     },
