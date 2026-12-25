@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-25T08:33:56Z",
+ "updated": "2026-12-25T08:33:58Z",
  "banned": [],
  "games": {
   "red": {
@@ -1048,6 +1048,29 @@
      "src": "online:9444ed5a42d2d9834f306cdac0a0b317"
     },
     {
+     "name": "Gareth",
+     "points": 35,
+     "earned": 6,
+     "sources": {
+      "bonus": {
+       "earned": 6,
+       "total": 16,
+       "points": 35
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      }
+     },
+     "saveId": "8H207B",
+     "owner": "online:18829461d0bbf074f136ccd54346b001",
+     "via": "online",
+     "date": "2026-12-25T08:33:58Z",
+     "first": "2026-12-23T21:38:38Z",
+     "src": "online:18829461d0bbf074f136ccd54346b001"
+    },
+    {
      "name": "RED",
      "points": 26,
      "earned": 6,
@@ -1069,29 +1092,6 @@
      "date": "2026-12-01T23:20:51Z",
      "first": "2026-11-12T13:51:41Z",
      "src": "online:192d979615f2b23e6b032c61ca2b435c"
-    },
-    {
-     "name": "Gareth",
-     "points": 25,
-     "earned": 5,
-     "sources": {
-      "bonus": {
-       "earned": 5,
-       "total": 16,
-       "points": 25
-      },
-      "national_dex_gen3": {
-       "earned": 0,
-       "total": 34,
-       "points": 0
-      }
-     },
-     "saveId": "8H207B",
-     "owner": "online:18829461d0bbf074f136ccd54346b001",
-     "via": "online",
-     "date": "2026-12-24T02:52:33Z",
-     "first": "2026-12-23T21:38:38Z",
-     "src": "online:18829461d0bbf074f136ccd54346b001"
     },
     {
      "name": "RED",
