@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-25T10:12:34Z",
+ "updated": "2026-12-25T22:55:48Z",
  "banned": [],
  "games": {
   "red": {
@@ -528,13 +528,13 @@
     },
     {
      "name": "Gareth",
-     "points": 12,
-     "earned": 4,
+     "points": 17,
+     "earned": 5,
      "saveId": "Q0C73R",
-     "time": 110,
+     "time": 113,
      "owner": "online:db7634aadb37ba8f5e502f13acf56546",
      "via": "online",
-     "date": "2026-12-25T10:12:34Z",
+     "date": "2026-12-25T22:55:48Z",
      "first": "2026-12-25T08:50:00Z",
      "src": "online:db7634aadb37ba8f5e502f13acf56546"
     },
