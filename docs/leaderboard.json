@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T18:47:41Z",
+ "updated": "2026-12-27T20:00:27Z",
  "banned": [],
  "games": {
   "red": {
@@ -757,6 +757,18 @@
   "emerald": {
    "entries": [
     {
+     "name": "Azazle",
+     "points": 377,
+     "earned": 72,
+     "saveId": "8A2HN1",
+     "time": 2704,
+     "owner": "online:1374ca06bcc054ba1b526db339b9d3c3",
+     "via": "online",
+     "date": "2026-12-27T20:00:27Z",
+     "first": "2026-12-13T04:45:20Z",
+     "src": "online:1374ca06bcc054ba1b526db339b9d3c3"
+    },
+    {
      "name": "Ryu",
      "points": 359,
      "earned": 69,
@@ -767,18 +779,6 @@
      "date": "2026-11-29T19:57:31Z",
      "first": "2026-11-15T13:02:26Z",
      "src": "online:c16850d1cab56b7a6718b472c11dfb4b"
-    },
-    {
-     "name": "Azazle",
-     "points": 357,
-     "earned": 70,
-     "saveId": "8A2HN1",
-     "time": 2667,
-     "owner": "online:1374ca06bcc054ba1b526db339b9d3c3",
-     "via": "online",
-     "date": "2026-12-27T18:23:57Z",
-     "first": "2026-12-13T04:45:20Z",
-     "src": "online:1374ca06bcc054ba1b526db339b9d3c3"
     },
     {
      "name": "PAU",
