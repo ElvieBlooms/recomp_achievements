@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T04:28:04Z",
+ "updated": "2026-12-27T04:33:20Z",
  "banned": [],
  "games": {
   "red": {
@@ -1806,34 +1806,49 @@
     },
     {
      "name": "Theeohn",
-     "points": 233,
-     "earned": 33,
+     "points": 475,
+     "earned": 59,
      "sources": {
       "bonus": {
-       "earned": 5,
+       "earned": 6,
        "total": 17,
-       "points": 20
+       "points": 22
       },
       "emerald_lens": {
-       "earned": 4,
+       "earned": 6,
        "total": 9,
-       "points": 23
+       "points": 38
       },
       "facets": {
-       "earned": 0,
+       "earned": 1,
        "total": 10,
+       "points": 10
+      },
+      "free-roam": {
+       "earned": 7,
+       "total": 26,
+       "points": 70
+      },
+      "hazy-memory": {
+       "earned": 5,
+       "total": 17,
+       "points": 50
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
        "points": 0
       },
       "play_nav": {
-       "earned": 24,
+       "earned": 34,
        "total": 62,
-       "points": 190
+       "points": 285
       }
      },
      "saveId": "VVTY95",
      "owner": "discord:aaef198558cdb1d70d12ac988593e6fd",
      "via": "online",
-     "date": "2026-11-07T17:21:44Z",
+     "date": "2026-12-27T04:33:20Z",
      "first": "2026-11-07T17:21:44Z",
      "src": "online:fc537e27847b0f952d00d94ae8f4dbab"
     },
