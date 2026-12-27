@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T13:04:25Z",
+ "updated": "2026-12-27T13:22:05Z",
  "banned": [],
  "games": {
   "red": {
@@ -446,6 +446,18 @@
      "date": "2026-12-18T20:32:12Z",
      "first": "2026-12-18T20:32:12Z",
      "src": "online:a111d62d9448c7df06d9d364bb1e74e7"
+    },
+    {
+     "name": "JUANA",
+     "points": 1,
+     "earned": 1,
+     "saveId": "2Y1P8S",
+     "time": 9,
+     "owner": "online:674cccffc94d7fdb961f9c22a87056cd",
+     "via": "online",
+     "date": "2026-12-27T13:22:05Z",
+     "first": "2026-12-27T13:22:05Z",
+     "src": "online:674cccffc94d7fdb961f9c22a87056cd"
     },
     {
      "name": "Crystal",
