@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T05:48:36Z",
+ "updated": "2026-12-27T05:51:59Z",
  "banned": [],
  "games": {
   "red": {
@@ -746,13 +746,13 @@
     },
     {
      "name": "Azazle",
-     "points": 327,
-     "earned": 68,
+     "points": 332,
+     "earned": 69,
      "saveId": "8A2HN1",
-     "time": 2555,
+     "time": 2578,
      "owner": "online:1374ca06bcc054ba1b526db339b9d3c3",
      "via": "online",
-     "date": "2026-12-27T04:28:04Z",
+     "date": "2026-12-27T05:51:59Z",
      "first": "2026-12-13T04:45:20Z",
      "src": "online:1374ca06bcc054ba1b526db339b9d3c3"
     },
