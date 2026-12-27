@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T04:33:20Z",
+ "updated": "2026-12-27T04:33:22Z",
  "banned": [],
  "games": {
   "red": {
@@ -365,13 +365,13 @@
     },
     {
      "name": "Theeohn",
-     "points": 92,
-     "earned": 21,
+     "points": 99,
+     "earned": 23,
      "saveId": "VVTY95",
-     "time": 1063,
+     "time": 1351,
      "owner": "discord:aaef198558cdb1d70d12ac988593e6fd",
      "via": "online",
-     "date": "2026-11-08T06:06:10Z",
+     "date": "2026-12-27T04:33:22Z",
      "first": "2026-11-07T17:21:49Z",
      "src": "online:fc537e27847b0f952d00d94ae8f4dbab"
     },
