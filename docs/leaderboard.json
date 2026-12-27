@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T15:41:17Z",
+ "updated": "2026-12-27T16:03:28Z",
  "banned": [],
  "games": {
   "red": {
@@ -434,6 +434,18 @@
      "date": "2026-12-27T15:16:53Z",
      "first": "2026-12-27T13:22:05Z",
      "src": "online:674cccffc94d7fdb961f9c22a87056cd"
+    },
+    {
+     "name": "JUANA",
+     "points": 1,
+     "earned": 1,
+     "saveId": "E3FMD4",
+     "time": 3,
+     "owner": "online:1236f311e840a5ddcb52b090193bbbff",
+     "via": "online",
+     "date": "2026-12-27T16:03:28Z",
+     "first": "2026-12-27T16:03:28Z",
+     "src": "online:1236f311e840a5ddcb52b090193bbbff"
     },
     {
      "name": "Harled",
