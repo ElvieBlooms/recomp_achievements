@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T05:28:17Z",
+ "updated": "2026-12-27T05:48:36Z",
  "banned": [],
  "games": {
   "red": {
@@ -767,6 +767,18 @@
      "date": "2026-12-07T22:03:26Z",
      "first": "2026-11-25T06:06:55Z",
      "src": "online:5841326ee34e14e4e6974e800da044cf"
+    },
+    {
+     "name": "PAU",
+     "points": 256,
+     "earned": 54,
+     "saveId": "565PQQ",
+     "time": 2880,
+     "owner": "online:72bfc9de66089fc411576bb088d9012b",
+     "via": "online",
+     "date": "2026-12-27T05:48:36Z",
+     "first": "2026-12-27T05:48:36Z",
+     "src": "online:72bfc9de66089fc411576bb088d9012b"
     },
     {
      "name": "ANTHONY",
