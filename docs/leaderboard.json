@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27T16:03:30Z",
+ "updated": "2026-12-27T16:16:43Z",
  "banned": [],
  "games": {
   "red": {
@@ -2268,6 +2268,24 @@
      "src": "online:77b31a70bbe031147d4506761f435177"
     },
     {
+     "name": "JUANA",
+     "points": 4,
+     "earned": 2,
+     "sources": {
+      "bonus": {
+       "earned": 2,
+       "total": 17,
+       "points": 4
+      }
+     },
+     "saveId": "E3FMD4",
+     "owner": "online:1236f311e840a5ddcb52b090193bbbff",
+     "via": "online",
+     "date": "2026-12-27T16:16:43Z",
+     "first": "2026-12-27T16:03:30Z",
+     "src": "online:1236f311e840a5ddcb52b090193bbbff"
+    },
+    {
      "name": "JON",
      "points": 2,
      "earned": 1,
@@ -2317,24 +2335,6 @@
      "date": "2026-11-29T03:59:32Z",
      "first": "2026-11-29T03:59:32Z",
      "src": "online:59bef50742810b62c6f732c6b7fa3c16"
-    },
-    {
-     "name": "JUANA",
-     "points": 2,
-     "earned": 1,
-     "sources": {
-      "bonus": {
-       "earned": 1,
-       "total": 17,
-       "points": 2
-      }
-     },
-     "saveId": "E3FMD4",
-     "owner": "online:1236f311e840a5ddcb52b090193bbbff",
-     "via": "online",
-     "date": "2026-12-27T16:03:30Z",
-     "first": "2026-12-27T16:03:30Z",
-     "src": "online:1236f311e840a5ddcb52b090193bbbff"
     }
    ]
   },
