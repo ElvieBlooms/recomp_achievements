@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-28T02:04:01Z",
+ "updated": "2026-12-28T02:05:48Z",
  "banned": [],
  "games": {
   "red": {
@@ -312,6 +312,18 @@
      "date": "2026-12-17T10:42:17Z",
      "first": "2026-12-14T12:12:51Z",
      "src": "online:8b9223aeae71b8453fa6e2cff85e466e"
+    },
+    {
+     "name": "MOUTEUB",
+     "points": 1,
+     "earned": 1,
+     "saveId": "J790JM",
+     "time": 5,
+     "owner": "online:51bc6803f960f16b74dfe6e3aab25b34",
+     "via": "online",
+     "date": "2026-12-28T02:05:48Z",
+     "first": "2026-12-28T02:05:48Z",
+     "src": "online:51bc6803f960f16b74dfe6e3aab25b34"
     },
     {
      "name": "GOLD",
