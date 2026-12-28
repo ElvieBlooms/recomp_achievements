@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-28T02:05:48Z",
+ "updated": "2026-12-28T02:09:52Z",
  "banned": [],
  "games": {
   "red": {
@@ -239,6 +239,18 @@
      "src": "online:dbecb704fdca30521f115aa0ec87c08d"
     },
     {
+     "name": "Azazle",
+     "points": 2,
+     "earned": 2,
+     "saveId": "NW2C4B",
+     "time": 15,
+     "owner": "online:94c288b6ff3af8238ef9839d20a7bcb2",
+     "via": "online",
+     "date": "2026-12-28T02:09:52Z",
+     "first": "2026-12-28T02:04:01Z",
+     "src": "online:94c288b6ff3af8238ef9839d20a7bcb2"
+    },
+    {
      "name": "FALLON",
      "points": 2,
      "earned": 2,
@@ -260,18 +272,6 @@
      "date": "2026-11-25T17:18:08Z",
      "first": "2026-11-25T17:18:08Z",
      "src": "online:aec86eda91a7becdea09375e4a838e68"
-    },
-    {
-     "name": "Azazle",
-     "points": 1,
-     "earned": 1,
-     "saveId": "NW2C4B",
-     "time": 9,
-     "owner": "online:94c288b6ff3af8238ef9839d20a7bcb2",
-     "via": "online",
-     "date": "2026-12-28T02:04:01Z",
-     "first": "2026-12-28T02:04:01Z",
-     "src": "online:94c288b6ff3af8238ef9839d20a7bcb2"
     },
     {
      "name": "WES",
