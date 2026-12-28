@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-28T02:09:52Z",
+ "updated": "2026-12-28T02:11:47Z",
  "banned": [],
  "games": {
   "red": {
@@ -1797,6 +1797,24 @@
      "src": "online:8b9223aeae71b8453fa6e2cff85e466e"
     },
     {
+     "name": "MOUTEUB",
+     "points": 4,
+     "earned": 2,
+     "sources": {
+      "bonus": {
+       "earned": 2,
+       "total": 17,
+       "points": 4
+      }
+     },
+     "saveId": "J790JM",
+     "owner": "online:51bc6803f960f16b74dfe6e3aab25b34",
+     "via": "online",
+     "date": "2026-12-28T02:11:47Z",
+     "first": "2026-12-28T02:01:15Z",
+     "src": "online:51bc6803f960f16b74dfe6e3aab25b34"
+    },
+    {
      "name": "GOLD",
      "points": 2,
      "earned": 1,
@@ -1813,24 +1831,6 @@
      "date": "2026-11-13T13:20:57Z",
      "first": "2026-11-13T13:20:57Z",
      "src": "online:c78d29f00b202e6be004b2da7f781318"
-    },
-    {
-     "name": "MOUTEUB",
-     "points": 2,
-     "earned": 1,
-     "sources": {
-      "bonus": {
-       "earned": 1,
-       "total": 17,
-       "points": 2
-      }
-     },
-     "saveId": "J790JM",
-     "owner": "online:51bc6803f960f16b74dfe6e3aab25b34",
-     "via": "online",
-     "date": "2026-12-28T02:01:15Z",
-     "first": "2026-12-28T02:01:15Z",
-     "src": "online:51bc6803f960f16b74dfe6e3aab25b34"
     }
    ]
   },
