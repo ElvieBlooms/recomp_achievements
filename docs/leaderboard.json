@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-28T03:19:36Z",
+ "updated": "2026-12-28T05:32:16Z",
  "banned": [],
  "games": {
   "red": {
@@ -1408,6 +1408,24 @@
      "date": "2026-11-19T16:02:11Z",
      "first": "2026-11-19T16:02:11Z",
      "src": "online:ae6f5e59cb7e955586141e00c62e7156"
+    },
+    {
+     "name": "A Z U",
+     "points": 1,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 1,
+       "total": 16,
+       "points": 1
+      }
+     },
+     "saveId": "66VTST",
+     "owner": "online:82d0d8772548ce328924558379c8dddf",
+     "via": "online",
+     "date": "2026-12-28T05:32:16Z",
+     "first": "2026-12-28T05:32:16Z",
+     "src": "online:82d0d8772548ce328924558379c8dddf"
     }
    ]
   },
