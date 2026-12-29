@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T15:38:56Z",
+ "updated": "2026-12-29T15:38:58Z",
  "banned": [],
  "games": {
   "red": {
@@ -1302,6 +1302,24 @@
      "date": "2026-12-27T05:18:43Z",
      "first": "2026-12-27T05:18:43Z",
      "src": "online:0c600a3cecd1689437dbff88503f3aee"
+    },
+    {
+     "name": "ZETH",
+     "points": 7,
+     "earned": 2,
+     "sources": {
+      "bonus": {
+       "earned": 2,
+       "total": 16,
+       "points": 7
+      }
+     },
+     "saveId": "N04GTG",
+     "owner": "online:517e96694a7b7a7888db6eb9664ea976",
+     "via": "online",
+     "date": "2026-12-29T15:38:58Z",
+     "first": "2026-12-29T15:38:58Z",
+     "src": "online:517e96694a7b7a7888db6eb9664ea976"
     },
     {
      "name": "Fero",
