@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T18:32:28Z",
+ "updated": "2026-12-29T18:35:07Z",
  "banned": [],
  "games": {
   "red": {
@@ -22,13 +22,13 @@
     },
     {
      "name": "RED",
-     "points": 48,
-     "earned": 11,
+     "points": 53,
+     "earned": 12,
      "saveId": "W6Y6FC",
-     "time": 559,
+     "time": 581,
      "owner": "discord:58cfd7e6ccce179174e6cdf71a0ad54c",
      "via": "online",
-     "date": "2026-12-29T12:10:53Z",
+     "date": "2026-12-29T18:35:07Z",
      "first": "2026-11-12T13:51:48Z",
      "src": "online:192d979615f2b23e6b032c61ca2b435c"
     },
