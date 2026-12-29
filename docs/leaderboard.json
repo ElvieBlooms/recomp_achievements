@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T14:47:24Z",
+ "updated": "2026-12-29T14:47:27Z",
  "banned": [],
  "games": {
   "red": {
@@ -79,6 +79,18 @@
      "date": "2026-12-28T23:29:17Z",
      "first": "2026-12-28T19:56:19Z",
      "src": "online:8e002eb94a8fbd02d3c716f8da9bb3fb"
+    },
+    {
+     "name": "ZETH",
+     "points": 20,
+     "earned": 4,
+     "saveId": "RVZCH6",
+     "time": 1740,
+     "owner": "online:1e3879b7e59099f1e75308c99f27aed0",
+     "via": "online",
+     "date": "2026-12-29T14:47:27Z",
+     "first": "2026-12-29T14:47:27Z",
+     "src": "online:1e3879b7e59099f1e75308c99f27aed0"
     },
     {
      "name": "RED",
