@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T16:14:41Z",
+ "updated": "2026-12-29T16:20:07Z",
  "banned": [],
  "games": {
   "red": {
@@ -45,6 +45,18 @@
      "src": "online:18829461d0bbf074f136ccd54346b001"
     },
     {
+     "name": "ZETH",
+     "points": 37,
+     "earned": 8,
+     "saveId": "Q6EPNP",
+     "time": 2312,
+     "owner": "online:bec5c418d0f4d9878b28ed073c7792a5",
+     "via": "online",
+     "date": "2026-12-29T16:20:07Z",
+     "first": "2026-12-29T15:45:10Z",
+     "src": "online:bec5c418d0f4d9878b28ed073c7792a5"
+    },
+    {
      "name": "Gareth",
      "points": 36,
      "earned": 8,
@@ -55,18 +67,6 @@
      "date": "2026-12-27T05:18:54Z",
      "first": "2026-12-27T05:18:54Z",
      "src": "online:0c600a3cecd1689437dbff88503f3aee"
-    },
-    {
-     "name": "ZETH",
-     "points": 32,
-     "earned": 7,
-     "saveId": "Q6EPNP",
-     "time": 2196,
-     "owner": "online:bec5c418d0f4d9878b28ed073c7792a5",
-     "via": "online",
-     "date": "2026-12-29T16:14:35Z",
-     "first": "2026-12-29T15:45:10Z",
-     "src": "online:bec5c418d0f4d9878b28ed073c7792a5"
     },
     {
      "name": "AZU",
