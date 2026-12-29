@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T14:41:57Z",
+ "updated": "2026-12-29T14:47:24Z",
  "banned": [],
  "games": {
   "red": {
@@ -1260,6 +1260,24 @@
      "date": "2026-12-27T05:18:43Z",
      "first": "2026-12-27T05:18:43Z",
      "src": "online:0c600a3cecd1689437dbff88503f3aee"
+    },
+    {
+     "name": "ZETH",
+     "points": 7,
+     "earned": 2,
+     "sources": {
+      "bonus": {
+       "earned": 2,
+       "total": 16,
+       "points": 7
+      }
+     },
+     "saveId": "RVZCH6",
+     "owner": "online:1e3879b7e59099f1e75308c99f27aed0",
+     "via": "online",
+     "date": "2026-12-29T14:47:24Z",
+     "first": "2026-12-29T14:47:24Z",
+     "src": "online:1e3879b7e59099f1e75308c99f27aed0"
     },
     {
      "name": "Fero",
