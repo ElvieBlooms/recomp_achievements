@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29T14:47:27Z",
+ "updated": "2026-12-29T14:54:35Z",
  "banned": [],
  "games": {
   "red": {
@@ -1215,6 +1215,24 @@
      "src": "online:8e002eb94a8fbd02d3c716f8da9bb3fb"
     },
     {
+     "name": "ZETH",
+     "points": 12,
+     "earned": 3,
+     "sources": {
+      "bonus": {
+       "earned": 3,
+       "total": 16,
+       "points": 12
+      }
+     },
+     "saveId": "RVZCH6",
+     "owner": "online:1e3879b7e59099f1e75308c99f27aed0",
+     "via": "online",
+     "date": "2026-12-29T14:54:35Z",
+     "first": "2026-12-29T14:47:24Z",
+     "src": "online:1e3879b7e59099f1e75308c99f27aed0"
+    },
+    {
      "name": "RED",
      "points": 10,
      "earned": 3,
@@ -1272,24 +1290,6 @@
      "date": "2026-12-27T05:18:43Z",
      "first": "2026-12-27T05:18:43Z",
      "src": "online:0c600a3cecd1689437dbff88503f3aee"
-    },
-    {
-     "name": "ZETH",
-     "points": 7,
-     "earned": 2,
-     "sources": {
-      "bonus": {
-       "earned": 2,
-       "total": 16,
-       "points": 7
-      }
-     },
-     "saveId": "RVZCH6",
-     "owner": "online:1e3879b7e59099f1e75308c99f27aed0",
-     "via": "online",
-     "date": "2026-12-29T14:47:24Z",
-     "first": "2026-12-29T14:47:24Z",
-     "src": "online:1e3879b7e59099f1e75308c99f27aed0"
     },
     {
      "name": "Fero",
