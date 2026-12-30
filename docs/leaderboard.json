@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T23:35:03Z",
+ "updated": "2026-12-30T23:37:23Z",
  "banned": [],
  "games": {
   "red": {
@@ -1229,8 +1229,8 @@
     },
     {
      "name": "RED",
-     "points": 70,
-     "earned": 9,
+     "points": 75,
+     "earned": 10,
      "sources": {
       "bonus": {
        "earned": 9,
@@ -1238,15 +1238,15 @@
        "points": 70
       },
       "national_dex_gen3": {
-       "earned": 0,
+       "earned": 1,
        "total": 34,
-       "points": 0
+       "points": 5
       }
      },
      "saveId": "70P17R",
      "owner": "online:95033ced6ef0dc26e858651a002b096e",
      "via": "online",
-     "date": "2026-12-30T23:35:03Z",
+     "date": "2026-12-30T23:37:23Z",
      "first": "2026-12-30T20:32:48Z",
      "src": "online:95033ced6ef0dc26e858651a002b096e"
     },
