@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T15:07:39Z",
+ "updated": "2026-12-30T15:17:12Z",
  "banned": [],
  "games": {
   "red": {
@@ -21,6 +21,18 @@
      "src": "online:9444ed5a42d2d9834f306cdac0a0b317"
     },
     {
+     "name": "ZETH",
+     "points": 57,
+     "earned": 12,
+     "saveId": "Q6EPNP",
+     "time": 2922,
+     "owner": "online:bec5c418d0f4d9878b28ed073c7792a5",
+     "via": "online",
+     "date": "2026-12-30T15:17:12Z",
+     "first": "2026-12-29T15:45:10Z",
+     "src": "online:bec5c418d0f4d9878b28ed073c7792a5"
+    },
+    {
      "name": "RED",
      "points": 53,
      "earned": 12,
@@ -31,18 +43,6 @@
      "date": "2026-12-29T18:35:07Z",
      "first": "2026-11-12T13:51:48Z",
      "src": "online:192d979615f2b23e6b032c61ca2b435c"
-    },
-    {
-     "name": "ZETH",
-     "points": 52,
-     "earned": 11,
-     "saveId": "Q6EPNP",
-     "time": 2828,
-     "owner": "online:bec5c418d0f4d9878b28ed073c7792a5",
-     "via": "online",
-     "date": "2026-12-30T15:07:39Z",
-     "first": "2026-12-29T15:45:10Z",
-     "src": "online:bec5c418d0f4d9878b28ed073c7792a5"
     },
     {
      "name": "Gareth",
