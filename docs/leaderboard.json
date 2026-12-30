@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T20:59:10Z",
+ "updated": "2026-12-30T21:06:51Z",
  "banned": [],
  "games": {
   "red": {
@@ -70,13 +70,13 @@
     },
     {
      "name": "RED",
-     "points": 25,
-     "earned": 4,
+     "points": 30,
+     "earned": 5,
      "saveId": "70P17R",
-     "time": 328,
+     "time": 424,
      "owner": "online:95033ced6ef0dc26e858651a002b096e",
      "via": "online",
-     "date": "2026-12-30T20:56:47Z",
+     "date": "2026-12-30T21:06:51Z",
      "first": "2026-12-30T20:17:03Z",
      "src": "online:95033ced6ef0dc26e858651a002b096e"
     },
