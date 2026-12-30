@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T13:30:00Z",
+ "updated": "2026-12-30T13:46:37Z",
  "banned": [],
  "games": {
   "red": {
@@ -2351,13 +2351,13 @@
     },
     {
      "name": "JUANA",
-     "points": 9,
-     "earned": 3,
+     "points": 11,
+     "earned": 4,
      "sources": {
       "bonus": {
-       "earned": 3,
+       "earned": 4,
        "total": 17,
-       "points": 9
+       "points": 11
       },
       "national_dex_gen3": {
        "earned": 0,
@@ -2368,7 +2368,7 @@
      "saveId": "ZX26AD",
      "owner": "online:ae0cff713fa9e08cdf968d6cb7e33444",
      "via": "online",
-     "date": "2026-12-30T13:30:00Z",
+     "date": "2026-12-30T13:46:37Z",
      "first": "2026-12-30T12:46:47Z",
      "src": "online:ae0cff713fa9e08cdf968d6cb7e33444"
     },
