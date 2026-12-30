@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T13:46:37Z",
+ "updated": "2026-12-30T13:54:46Z",
  "banned": [],
  "games": {
   "red": {
@@ -578,6 +578,18 @@
      "date": "2026-11-13T18:49:35Z",
      "first": "2026-11-13T16:52:00Z",
      "src": "online:335655b0c6cb7cf70a83004c6ee49a12"
+    },
+    {
+     "name": "JUANA",
+     "points": 1,
+     "earned": 1,
+     "saveId": "ZX26AD",
+     "time": 125,
+     "owner": "online:ae0cff713fa9e08cdf968d6cb7e33444",
+     "via": "online",
+     "date": "2026-12-30T13:54:46Z",
+     "first": "2026-12-30T13:54:46Z",
+     "src": "online:ae0cff713fa9e08cdf968d6cb7e33444"
     }
    ],
    "title": "Pokemon Crystal",
