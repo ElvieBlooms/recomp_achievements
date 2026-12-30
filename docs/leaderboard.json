@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T20:56:47Z",
+ "updated": "2026-12-30T20:59:10Z",
  "banned": [],
  "games": {
   "red": {
@@ -1341,6 +1341,29 @@
      "src": "online:9ffd7f43fb84a071d76145d6e3a5fb19"
     },
     {
+     "name": "RED",
+     "points": 10,
+     "earned": 3,
+     "sources": {
+      "bonus": {
+       "earned": 3,
+       "total": 16,
+       "points": 10
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      }
+     },
+     "saveId": "70P17R",
+     "owner": "online:95033ced6ef0dc26e858651a002b096e",
+     "via": "online",
+     "date": "2026-12-30T20:59:10Z",
+     "first": "2026-12-30T20:32:48Z",
+     "src": "online:95033ced6ef0dc26e858651a002b096e"
+    },
+    {
      "name": "AZU",
      "points": 8,
      "earned": 3,
@@ -1416,29 +1439,6 @@
      "date": "2026-11-19T09:06:03Z",
      "first": "2026-11-19T08:42:28Z",
      "src": "online:80a03eeb4277ffbf11f134d645209ce0"
-    },
-    {
-     "name": "RED",
-     "points": 5,
-     "earned": 2,
-     "sources": {
-      "bonus": {
-       "earned": 2,
-       "total": 16,
-       "points": 5
-      },
-      "national_dex_gen3": {
-       "earned": 0,
-       "total": 34,
-       "points": 0
-      }
-     },
-     "saveId": "70P17R",
-     "owner": "online:95033ced6ef0dc26e858651a002b096e",
-     "via": "online",
-     "date": "2026-12-30T20:54:32Z",
-     "first": "2026-12-30T20:32:48Z",
-     "src": "online:95033ced6ef0dc26e858651a002b096e"
     },
     {
      "name": "RED",
