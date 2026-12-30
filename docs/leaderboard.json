@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30T15:17:12Z",
+ "updated": "2026-12-30T15:37:44Z",
  "banned": [],
  "games": {
   "red": {
@@ -3267,6 +3267,29 @@
      "date": "2026-11-26T04:35:04Z",
      "first": "2026-11-09T08:06:01Z",
      "src": "online:89452be12559ab80407327dd3f8e8bd9"
+    },
+    {
+     "name": "RUTHIE",
+     "points": 55,
+     "earned": 4,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "national_dex_gen3": {
+       "earned": 4,
+       "total": 34,
+       "points": 55
+      }
+     },
+     "saveId": "A6XYC7",
+     "owner": "online:eb9104bb66a4b298dab7cf3911e43515",
+     "via": "online",
+     "date": "2026-12-30T15:37:44Z",
+     "first": "2026-12-30T15:37:44Z",
+     "src": "online:eb9104bb66a4b298dab7cf3911e43515"
     },
     {
      "name": "MAY",
