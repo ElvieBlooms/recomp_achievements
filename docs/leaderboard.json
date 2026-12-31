@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-31T08:18:10Z",
+ "updated": "2026-12-31T08:19:08Z",
  "banned": [],
  "games": {
   "red": {
@@ -1966,19 +1966,19 @@
     },
     {
      "name": "OxNxExZ",
-     "points": 31,
-     "earned": 6,
+     "points": 41,
+     "earned": 7,
      "sources": {
       "bonus": {
-       "earned": 6,
+       "earned": 7,
        "total": 17,
-       "points": 31
+       "points": 41
       }
      },
      "saveId": "GTYVFF",
      "owner": "online:92d72a040668c64362d1dc16840be036",
      "via": "online",
-     "date": "2026-12-31T08:07:17Z",
+     "date": "2026-12-31T08:19:08Z",
      "first": "2026-12-30T10:19:33Z",
      "src": "online:92d72a040668c64362d1dc16840be036"
     },
