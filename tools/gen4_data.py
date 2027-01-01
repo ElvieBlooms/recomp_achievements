@@ -16,6 +16,8 @@ SoulSilver share every flag, so one file serves both. It lists:
   species     SPECIES_* (no prefix) -> National Dex number
   itemIds     ITEM_* (no prefix) -> number
   moves       MOVE_* (no prefix) -> number
+  maps        map header number -> MAP_* name without the prefix, the names
+              the engine gives mods (src/mods/gen4/MapNames.lua)
 
   johto       National Dex numbers in the Johto Pokédex, in Johto order (only
               with a138.narc from an imported HeartGold or SoulSilver, the list
@@ -113,6 +115,7 @@ def main():
     species, _ = read_defines(os.path.join(inc, "species.h"), "SPECIES_")
     items, _ = read_defines(os.path.join(inc, "items.h"), "ITEM_")
     moves, _ = read_defines(os.path.join(inc, "moves.h"), "MOVE_")
+    maps, _ = read_defines(os.path.join(inc, "maps.h"), "MAP_")
 
     for k in ("FLAG_ACTION_CLEAR", "FLAG_ACTION_SET", "FLAG_ACTION_CHECK", "FLAG_NOTHING"):
         flags.pop(k, None)
@@ -139,6 +142,10 @@ def main():
     emit_map(lines, "species", species, "SPECIES_")
     emit_map(lines, "itemIds", items, "ITEM_")
     emit_map(lines, "moves", moves, "MOVE_")
+    lines.append("  maps = {")
+    for k, v in sorted(maps.items(), key=lambda kv: kv[1]):
+        lines.append('    [%d] = "%s",' % (v, k[4:]))
+    lines.append("  },")
     if len(sys.argv) == 3:
         order = johto_order(sys.argv[2])
         lines.append("  johto = {")

@@ -34,6 +34,89 @@ return function(L)
     add(L.badge4("g4o_kbadge" .. i, both(g[2], g[3]), "Badge: " .. g[1], i + 7))
   end
 
+  -- ------------------ gym challenges
+  -- { leader, HeartGold challenge id, SoulSilver challenge id, level cap,
+  --   gym maps, types SoulSilver bans, SoulSilver only asks for the leader }
+  local LEADERS = {
+    { "TRAINER_LEADER_FALKNER_FALKNER", 119420, 634785, 13, { "VIOLET_GYM" }, { "ROCK" } },
+    { "TRAINER_LEADER_BUGSY_BUGSY", 119438, 636093, 17, { "AZALEA_GYM", "AZALEA_GYM_ENTRANCE" }, { "ROCK", "FLYING", "FIRE" } },
+    { "TRAINER_LEADER_WHITNEY", 120238, 636094, 19, { "GOLDENROD_GYM" }, { "FIGHTING", "ROCK", "GHOST" } },
+    { "TRAINER_LEADER_MORTY_MORTY", 120382, 636095, 25, { "ECRUTEAK_GYM" }, { "GHOST", "PSYCHIC", "NORMAL" } },
+    { "TRAINER_LEADER_CHUCK_CHUCK", 120389, 636096, 31, { "CIANWOOD_GYM" }, { "FLYING", "PSYCHIC" } },
+    { "TRAINER_LEADER_JASMINE_JASMINE", 120391, 636104, 35, { "OLIVINE_GYM" }, { "FIRE", "FIGHTING", "GROUND" }, true },
+    { "TRAINER_LEADER_PRYCE_PRYCE", 121219, 636105, 34, { "MAHOGANY_GYM_ROOM_1", "MAHOGANY_GYM_ROOM_2", "MAHOGANY_GYM_LEADER_ROOM" }, { "FIRE", "FIGHTING", "ROCK" } },
+    { "TRAINER_LEADER_CLAIR_CLAIR", 121657, 636177, 41, { "BLACKTHORN_GYM" }, { "ICE", "ELECTRIC" } },
+    { "TRAINER_LEADER_BROCK_BROCK", 123270, 636178, 54, { "PEWTER_GYM" }, { "WATER", "GRASS" } },
+    { "TRAINER_LEADER_MISTY_MISTY", 123271, 636179, 54, { "CERULEAN_GYM" }, { "GRASS", "ELECTRIC" } },
+    { "TRAINER_LEADER_LT_SURGE_LT__SURGE", 123272, 636180, 53, { "VERMILION_GYM" }, { "ROCK", "GROUND" } },
+    { "TRAINER_LEADER_ERIKA_ERIKA", 123273, 636181, 56, { "CELADON_GYM" }, { "FIRE", "ICE" } },
+    { "TRAINER_LEADER_JANINE_JANINE", 123274, 636182, 50, { "FUCHSIA_GYM" }, { "GROUND", "FIRE", "PSYCHIC" } },
+    { "TRAINER_LEADER_SABRINA_SABRINA", 123275, 636184, 55, { "SAFFRON_GYM" }, { "GHOST", "DARK" } },
+    { "TRAINER_LEADER_BLAINE_BLAINE", 123276, 636185, 59, { "SEAFOAM_ISLANDS_CINNABAR_GYM" }, { "WATER", "ROCK", "GROUND" } },
+    { "TRAINER_LEADER_BLUE_BLUE", 123415, 636208, 60, { "VIRIDIAN_GYM" }, nil },
+  }
+  for i, g in ipairs(LEADERS) do
+    add(L.cleanWin("g4o_clean" .. i, both(g[2]), "Challenge: gym " .. i, g[1], g[4]))
+    add(L.gymRun("g4o_run" .. i, both(nil, g[3]), "Challenge: gym " .. i, g[5], g[4],
+      { noTypes = g[6], only = g[7] and { g[1] } or nil, noItems = g[6] == nil }))
+  end
+  local ELITE1 = { "TRAINER_ELITE_FOUR_WILL_WILL", "TRAINER_ELITE_FOUR_KOGA_KOGA",
+                   "TRAINER_ELITE_FOUR_BRUNO_BRUNO", "TRAINER_ELITE_FOUR_KAREN_KAREN" }
+  local ELITE2 = { "TRAINER_ELITE_FOUR_WILL_WILL_2", "TRAINER_ELITE_FOUR_KOGA_KOGA_2",
+                   "TRAINER_ELITE_FOUR_BRUNO_BRUNO_2", "TRAINER_ELITE_FOUR_KAREN_KAREN_2" }
+  add(L.leagueVisit("g4o_league_run1", both(122018), "Challenge: League", ELITE1, "TRAINER_CHAMPION_LANCE", 45))
+  add(L.leagueVisit("g4o_league_run2", both(123425), "Challenge: League rematch", ELITE2, "TRAINER_CHAMPION_LANCE_2", 70))
+  add(L.leagueVisit("g4o_league_run1_ss", both(nil, 636212), "Challenge: League", ELITE1, "TRAINER_CHAMPION_LANCE", 45,
+    { noItems = true }))
+  add(L.leagueVisit("g4o_league_run2_ss", both(nil, 636213), "Challenge: League rematch", ELITE2,
+    "TRAINER_CHAMPION_LANCE_2", 70, { noItems = true }))
+
+  -- ------------------ Fighting Dojo
+  -- The leaders' rematch teams (TRAINER_LEADER_*_2) in Saffron's dojo.
+  local DOJO = {
+    { "FALKNER_FALKNER", 125187, 634786 }, { "BUGSY_BUGSY", 125188, 636190 }, { "WHITNEY", 125189, 636191 },
+    { "MORTY_MORTY", 125190, 636192 }, { "CHUCK_CHUCK", 125191, 636193 }, { "JASMINE_JASMINE", 125192, 636194 },
+    { "PRYCE_PRYCE", 125193, 636195 }, { "CLAIR_CLAIR", 125194, 636196 }, { "BROCK_BROCK", 125195, 636197 },
+    { "MISTY_MISTY", 125196, 636198 }, { "LT_SURGE_LT__SURGE", 125197, 636199 }, { "ERIKA_ERIKA", 125198, 636200 },
+    { "JANINE_JANINE", 125199, 636201 }, { "SABRINA_SABRINA", 125200, 636202 }, { "BLAINE_BLAINE", 125201, 636203 },
+    { "BLUE_BLUE", 125202, 636204 },
+  }
+  local dojoAll = {}
+  -- SoulSilver: only non-legendary Johto Pokémon, nothing above 60, no bag items
+  local LEGENDS = { ARTICUNO = true, ZAPDOS = true, MOLTRES = true, MEWTWO = true, MEW = true, RAIKOU = true,
+                    ENTEI = true, SUICUNE = true, LUGIA = true, HO_OH = true, CELEBI = true }
+  local function johtoTeam(f)
+    local johto = {}
+    for _, n in ipairs(f.data().johto or {}) do johto[n] = true end
+    for _, m in ipairs(f.party()) do
+      local num = m.raw and tonumber(m.raw.species)
+      if not m.isEgg and (not johto[num] or LEGENDS[m.species] or (m.level or 0) > 60) then return false end
+    end
+    return true
+  end
+  for i, d in ipairs(DOJO) do
+    local who = "TRAINER_LEADER_" .. d[1] .. "_2"
+    dojoAll[#dojoAll + 1] = who
+    add(L.flag("g4o_dojo" .. i, both(d[2]), "Dojo: leader " .. i, who, { category = "BATTLE" }))
+    add(L.beatTrainer("g4o_dojo_ss" .. i, both(nil, d[3]), "Dojo: leader " .. i, who, function(b, f)
+      return johtoTeam(f) and not b.itemsUsed
+    end, { category = "CHALLENGE" }))
+  end
+  add(L.tracker("g4o_dojo_all", both(125203), "Dojo: all sixteen", {
+    ["map.entered"] = function(s, ev)
+      if type(ev) == "table" and ev.mapId ~= "SAFFRON_FIGHTING_DOJO" then s.beaten = {} end
+    end,
+    ["battle.ended"] = function(s, ev, f, ctx)
+      local b = ctx.battle
+      if not (b and ev and ev.result == "win" and ctx.map == "SAFFRON_FIGHTING_DOJO") then return end
+      s.beaten = s.beaten or {}
+      s.beaten[b.trainerId] = true
+      local n = 0
+      for _, t in ipairs(dojoAll) do if s.beaten[t] then n = n + 1 end end
+      return n >= #dojoAll or nil
+    end,
+  }, function(s) s.beaten = {} end, { category = "BATTLE", note = "All sixteen without leaving the dojo." }))
+
   -- ------------------ league
   add(L.flag("g4o_league1", both(125178, 640485), "Hall of Fame", "FLAG_GAME_CLEAR",
     { category = "LEAGUE" }))
@@ -141,6 +224,153 @@ return function(L)
     tradeFlags[#tradeFlags + 1] = t[4]
   end
   add(L.allFlags("g4o_trades", both(125794), "All ten trades", tradeFlags, { category = "TRADES", unit = "TRADES" }))
+
+  -- ------------------ Battle Frontier
+  -- VAR_*_PRINT_PROGRESS is 2 once the Silver Print is handed over, 4 for
+  -- the Gold (pret scr_seq_0069, scr_seq_0003).
+  local PRINTS = {
+    { "Tower", "VAR_BATTLE_TOWER_PRINT_PROGRESS", 125692, 125693, 636912, 636913 },
+    { "Factory", "VAR_BATTLE_FACTORY_PRINT_PROGRESS", 125694, 125695, 636914, 636915 },
+    { "Hall", "VAR_BATTLE_HALL_PRINT_PROGRESS", 125696, 125697, 636916, 636917 },
+    { "Castle", "VAR_BATTLE_CASTLE_PRINT_PROGRESS", 125698, 125699, 636918, 636919 },
+    { "Arcade", "VAR_BATTLE_ARCADE_PRINT_PROGRESS", 125700, 125701, 636920, 636921 },
+  }
+  for _, pr in ipairs(PRINTS) do
+    local stem = "g4o_" .. pr[1]:lower()
+    add(L.var(stem .. "_silver", both(pr[3], pr[5]), "Battle " .. pr[1] .. ": Silver Print", pr[2], 2,
+      { category = "FRONTIER" }))
+    add(L.var(stem .. "_gold", both(pr[4], pr[6]), "Battle " .. pr[1] .. ": Gold Print", pr[2], 4,
+      { category = "FRONTIER" }))
+  end
+
+  -- ------------------ Ruins of Alph
+  add(L.var("g4o_unown_report", both(125790, 647466), "Unown Report", "VAR_UNOWN_REPORT_LEVEL", 8,
+    { category = "PUZZLES" }))
+  add(L.allFlags("g4o_alph", both(124350, 647321), "Ruins of Alph puzzles", {
+    "FLAG_SYS_ALPH_PUZZLE_KABUTO", "FLAG_SYS_ALPH_PUZZLE_AERODACTYL", "FLAG_SYS_ALPH_PUZZLE_OMANYTE",
+    "FLAG_SYS_ALPH_PUZZLE_HO_OH", "FLAG_OPENED_ALPH_ESCAPE_ROPE_SECRET_ROOM", "FLAG_OPENED_ALPH_FLASH_SECRET_ROOM",
+    "FLAG_OPENED_ALPH_WATER_STONE_SECRET_ROOM", "FLAG_OPENED_ALPH_HO_OH_SECRET_ROOM",
+  }, { category = "PUZZLES", unit = "PUZZLES", fidelity = "interpretation",
+       note = "Counts the four sliding puzzles and the four walls that open." }))
+
+  -- ------------------ people
+  add(L.allFlags("g4o_siblings", both(125791, 637006), "The Week Siblings", {
+    "FLAG_GOT_SHARP_BEAK_FROM_MONICA", "FLAG_GOT_TWISTEDSPOON_FROM_TUSCANY", "FLAG_GOT_BLACK_BELT_FROM_WESLEY",
+    "FLAG_GOT_HARD_STONE_FROM_ARTHUR", "FLAG_GOT_POISON_BARB_FROM_FRIEDA", "FLAG_GOT_SOFT_SAND_FROM_SANTOS",
+    "FLAG_GOT_MAGNET_FROM_SUNNY",
+  }, { category = "SIDE", unit = "GIFTS" }))
+  add(L.var("g4o_magikarp", both(124351, 637864), "A big Magikarp", "VAR_MAGIKARP_SIZE_RECORD", 1,
+    { category = "SIDE", fidelity = "interpretation", note = "Counts once the Fishing Guru keeps a record." }))
+  add(L.var("g4o_buena", both(nil, 648183), "Buena's number", "VAR_BLUE_CARD_POINTS", 30,
+    { category = "SIDE", fidelity = "interpretation", note = "Counts 30 points on the Blue Card." }))
+  add(L.flag("g4o_snorlax", both(nil, 648042), "Snorlax wakes up", "FLAG_HIDE_ROUTE_11_SNORLAX",
+    { category = "SIDE", fidelity = "interpretation", note = "Counts once the Route 11 Snorlax has gone." }))
+
+  -- ------------------ where you catch them
+  local function caughtIn(id, ra, title, species, mapPrefix)
+    return L.onEvent(id, ra, title, "pokemon.caught", function(ev, f, ctx)
+      return type(ev) == "table" and tostring(ev.species or ""):upper() == species
+        and tostring(ctx.map or ""):sub(1, #mapPrefix) == mapPrefix
+    end, { category = "POKEMON" })
+  end
+  add(caughtIn("g4o_safari_riolu", both(nil, 651807), "Safari Zone: Riolu", "RIOLU", "SAFARI_ZONE_"))
+  add(caughtIn("g4o_safari_gible", both(nil, 651806), "Safari Zone: Gible", "GIBLE", "SAFARI_ZONE_"))
+  add(caughtIn("g4o_safari_bagon", both(nil, 651805), "Safari Zone: Bagon", "BAGON", "SAFARI_ZONE_"))
+  add(L.onEvent("g4o_lapras", both(nil, 648041), "Lapras in Union Cave", "battle.started", function(ev, f, ctx)
+    return type(ev) == "table" and tostring(ev.species or ""):upper() == "LAPRAS"
+      and tostring(ctx.map or ""):sub(1, 10) == "UNION_CAVE"
+  end, { category = "POKEMON" }))
+
+  -- ------------------ areas
+  -- The maps come from pret's names; "VIOLET" also takes every map named
+  -- VIOLET_*. These are this mod's reading of each area.
+  local ITEMS = { items = true, hidden = true }
+  local AREA_ITEMS = {
+    { 633585, { "NEW_BARK", "ROUTE_29", "CHERRYGROVE", "ROUTE_30" } },
+    { 633586, { "ROUTE_31", "VIOLET", "SPROUT_TOWER" } },
+    { 633587, { "ROUTE_32", "RUINS_OF_ALPH", "UNION_CAVE" } },
+    { 633588, { "AZALEA", "SLOWPOKE_WELL", "ILEX_FOREST", "ROUTE_34" } },
+    { 633589, { "GOLDENROD" } },
+    { 633590, { "ROUTE_35", "ROUTE_36", "POKEATHLON_DOME", "NATIONAL_PARK" } },
+    { 633591, { "ECRUTEAK", "BURNED_TOWER", "ROUTE_38", "ROUTE_39" } },
+    { 633592, { "BELLCHIME_TOWER", "BELL_TOWER" } },
+    { 633593, { "OLIVINE", "ROUTE_40", "BATTLE_FRONTIER_FRONTIER_ACCESS", "FRONTIER_ACCESS" } },
+    { 633594, { "CIANWOOD", "CLIFF_EDGE_GATE", "CLIFF_CAVE", "ROUTE_47", "ROUTE_48", "SAFARI_ZONE" } },
+    { 633595, { "MOUNT_MORTAR" } },
+    { 633596, { "ROUTE_42", "ROUTE_43", "LAKE_OF_RAGE", "MAHOGANY" } },
+    { 633597, { "TEAM_ROCKET_HEADQUARTERS" } },
+    { 633598, { "ROUTE_44", "ICE_PATH" } },
+    { 633599, { "DRAGONS_DEN", "ROUTE_45" } },
+    { 633600, { "DARK_CAVE", "ROUTE_46" } },
+    { 633601, { "ROUTE_27", "TOHJO_FALLS", "ROUTE_26" } },
+    { 633602, { "VICTORY_ROAD", "INDIGO_PLATEAU" } },
+    { 633603, { "ROUTE_41", "WHIRL_ISLANDS" } },
+    { 633604, { "VERMILION", "ROUTE_11", "ROUTE_6" } },
+    { 633605, { "ROUTE_5", "ROUTE_7", "ROUTE_8" } },
+    { 633606, { "ROCK_TUNNEL", "ROUTE_9", "ROUTE_10" } },
+    { 633607, { "CERULEAN", "ROUTE_24", "ROUTE_25" } },
+    { 633608, { "CELADON", "ROUTE_17", "FUCHSIA" } },
+    { 633609, { "DIGLETT_CAVE", "ROUTE_12", "ROUTE_13", "ROUTE_14", "ROUTE_15" } },
+    { 633610, { "PEWTER", "ROUTE_3", "ROUTE_4", "MOUNT_MOON" } },
+    { 633611, { "VIRIDIAN", "ROUTE_2" } },
+    { 633612, { "CINNABAR_ISLAND", "ROUTE_19", "ROUTE_20", "ROUTE_21" } },
+    { 633613, { "SEAFOAM_ISLANDS" } },
+    { 633614, { "MOUNT_SILVER", "ROUTE_28" } },
+    { 633615, { "CERULEAN_CAVE" } },
+  }
+  for i, a in ipairs(AREA_ITEMS) do
+    add(L.area4("g4o_items" .. i, both(nil, a[1]), "Items: " .. a[2][1]:lower():gsub("_", " "), a[2], ITEMS))
+  end
+  local TRAINERS = { trainers = true }
+  local AREA_TRAINERS = {
+    { 633568, { "ROUTE_30", "ROUTE_31", "SPROUT_TOWER" } },
+    { 633569, { "ROUTE_32", "ROUTE_33", "RUINS_OF_ALPH", "UNION_CAVE" } },
+    { 633570, { "ROUTE_34", "ROUTE_35", "GOLDENROD_TUNNEL" } },
+    { 633571, { "NATIONAL_PARK", "ROUTE_36", "ROUTE_37", "BURNED_TOWER" } },
+    { 633572, { "ROUTE_38", "ROUTE_39", "OLIVINE", "OLIVINE_LIGHTHOUSE" } },
+    { 633573, { "ROUTE_40", "ROUTE_41", "ROUTE_47" } },
+    { 633574, { "ROUTE_42", "ROUTE_43", "MOUNT_MORTAR", "LAKE_OF_RAGE" } },
+    { 633575, { "DRAGONS_DEN", "ROUTE_44", "ROUTE_45", "ROUTE_46" } },
+    { 633576, { "ROUTE_27", "ROUTE_26" } },
+    { 633577, { "SS_AQUA" } },
+    { 633578, { "ROUTE_6", "ROUTE_11", "ROUTE_12" } },
+    { 633579, { "ROUTE_8", "ROUTE_9", "ROUTE_10" } },
+    { 633580, { "ROUTE_24", "ROUTE_25", "ROUTE_3", "ROUTE_4" } },
+    { 633581, { "ROUTE_17", "ROUTE_18" } },
+    { 633582, { "ROUTE_13", "ROUTE_14", "ROUTE_15" } },
+    { 633583, { "ROUTE_1", "ROUTE_2", "VIRIDIAN_FOREST" } },
+    { 633584, { "ROUTE_19", "ROUTE_20", "ROUTE_21", "SEAFOAM_ISLANDS" } },
+  }
+  for i, a in ipairs(AREA_TRAINERS) do
+    add(L.area4("g4o_trainers" .. i, both(nil, a[1]), "Trainers: " .. a[2][1]:lower():gsub("_", " "), a[2], TRAINERS))
+  end
+  -- HeartGold's region-wide sweeps. Routes 26 to 28, Tohjo Falls, Victory
+  -- Road, Indigo Plateau and Mt. Silver count as Kanto here.
+  local KANTO_MAPS = {
+    "PALLET", "VIRIDIAN", "PEWTER", "CERULEAN", "LAVENDER", "VERMILION", "CELADON", "FUCHSIA",
+    "CINNABAR_ISLAND", "INDIGO_PLATEAU", "SAFFRON", "DIGLETT_CAVE", "MOUNT_MOON", "ROCK_TUNNEL",
+    "CERULEAN_CAVE", "SEAFOAM_ISLANDS", "VIRIDIAN_FOREST", "VICTORY_ROAD", "TOHJO_FALLS", "MOUNT_SILVER",
+    "ROUTE_1", "ROUTE_2", "ROUTE_3", "ROUTE_4", "ROUTE_5", "ROUTE_6", "ROUTE_7", "ROUTE_8", "ROUTE_9",
+    "ROUTE_10", "ROUTE_11", "ROUTE_12", "ROUTE_13", "ROUTE_14", "ROUTE_15", "ROUTE_16", "ROUTE_17",
+    "ROUTE_18", "ROUTE_19", "ROUTE_20", "ROUTE_21", "ROUTE_22", "ROUTE_24", "ROUTE_25", "ROUTE_26",
+    "ROUTE_27", "ROUTE_28", "SS_AQUA_VERMILION",
+  }
+  local JOHTO_MAPS = {
+    "NEW_BARK", "CHERRYGROVE", "VIOLET", "AZALEA", "GOLDENROD", "ECRUTEAK", "OLIVINE", "CIANWOOD",
+    "MAHOGANY", "BLACKTHORN", "LAKE_OF_RAGE", "NATIONAL_PARK", "SPROUT_TOWER", "BELL_TOWER",
+    "BELLCHIME_TOWER", "BURNED_TOWER", "RUINS_OF_ALPH", "UNION_CAVE", "SLOWPOKE_WELL", "ILEX_FOREST",
+    "MOUNT_MORTAR", "ICE_PATH", "WHIRL_ISLANDS", "DARK_CAVE", "DRAGONS_DEN", "CLIFF_CAVE",
+    "CLIFF_EDGE_GATE", "TEAM_ROCKET_HEADQUARTERS", "SS_AQUA_1F", "SS_AQUA_B1F", "SS_AQUA_CAPTAIN_ROOM",
+    "SS_AQUA_OLIVINE", "ROUTE_29", "ROUTE_30", "ROUTE_31", "ROUTE_32", "ROUTE_33", "ROUTE_34",
+    "ROUTE_35", "ROUTE_36", "ROUTE_37", "ROUTE_38", "ROUTE_39", "ROUTE_40", "ROUTE_41", "ROUTE_42",
+    "ROUTE_43", "ROUTE_44", "ROUTE_45", "ROUTE_46", "ROUTE_47", "ROUTE_48",
+  }
+  add(L.area4("g4o_johto_hidden", both(122604), "Hidden items: Johto", JOHTO_MAPS, { hidden = true }))
+  add(L.area4("g4o_kanto_hidden", both(122619), "Hidden items: Kanto", KANTO_MAPS, { hidden = true }))
+  add(L.area4("g4o_johto_items", both(122634), "Items: Johto", JOHTO_MAPS, { items = true }))
+  add(L.area4("g4o_kanto_items", both(122635), "Items: Kanto", KANTO_MAPS, { items = true }))
+  add(L.area4("g4o_johto_trainers", both(123232), "Trainers: Johto", JOHTO_MAPS, TRAINERS))
+  add(L.area4("g4o_kanto_trainers", both(123235), "Trainers: Kanto", KANTO_MAPS, TRAINERS))
 
   return out
 end

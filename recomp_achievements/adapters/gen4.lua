@@ -12,6 +12,9 @@
 --   player.inventory["n"]   item number -> count; the PC is player.pc
 --   player.records["n"]     game stats (pret GAME_STAT_*)
 --   player.hallOfFame       { total, teams }
+--   player.trainers["n"]    trainers beaten, by trainer number (the engine keeps
+--                           these here, not in the trainer flags)
+--   player.taken["m:o"]     item balls picked up, by map and object number
 -- Flags are written straight into player.flags, so there is no cache to follow.
 -- Names come from data/gen4_hgss.lua, generated from pret by tools/gen4_data.py.
 -- ------------------
@@ -92,13 +95,66 @@ function Gen4:speciesId(x)
   return self:data().species[tostring(x):upper()]
 end
 
--- A flag by number or pret name. TRAINER_* names give that trainer's flag.
+-- A flag by number or pret name. TRAINER_* names (and their flag numbers)
+-- read player.trainers, where the engine marks a trainer beaten.
 function Gen4:flag(id)
   if type(id) == "string" then id = self:data().flags[id] end
   if type(id) ~= "number" then return nil end
   local p = self:save()
+  local base = self:data().trainerFlagBase or 1360
+  if id > base and id <= base + 1023 and self:data().trainerIds[id - base] then
+    if at(p and p.trainers, id - base) then return true end
+  end
   local v = at(p and p.flags, id)
   return v == true or v == 1
+end
+
+-- ------------------ area sweeps
+-- The people and items on a map, read once from the engine's own map data
+-- (the same lists mod.world:mapOverview reads, src/world/game4/WorldAPI.lua),
+-- then checked against the adventure. Maps are read a few at a time, so a
+-- sweep shows nothing until its maps are all in.
+Gen4.MAPS_PER_PASS = 8
+
+function Gen4:mapNumber(name)
+  local d = self:data()
+  if not d.mapNumbers then
+    d.mapNumbers = {}
+    for n, nm in pairs(d.maps or {}) do d.mapNumbers[nm] = n end
+  end
+  return d.mapNumbers[name]
+end
+
+function Gen4:mapContents(name)
+  self.index = self.index or {}
+  local got = self.index[name]
+  if got ~= nil then return got or nil end
+  if (self.readThisPass or 0) >= Gen4.MAPS_PER_PASS then return nil end
+  self.readThisPass = (self.readThisPass or 0) + 1
+  local game, map = self.mod.game, self:mapNumber(name)
+  local world = type(game) == "table" and rawget(game, "world") or nil
+  local events = type(game) == "table" and rawget(game, "events") or nil
+  if not (map and world and world.allObjects) then return nil end
+  local ok, out = pcall(function()
+    -- People and item balls that are hidden right now (a trainer who only
+    -- turns up later, a ball behind an event) count once they're beaten or
+    -- taken, like mapOverview shows them.
+    local c = { trainers = {}, items = {}, hidden = {}, shown = {} }
+    for _, o in ipairs(world.objects and world:objects(map) or {}) do c.shown[o] = true end
+    for _, o in ipairs(world:allObjects(map) or {}) do
+      local shown = c.shown[o] == true or not world.objects
+      if o.trainer and o.trainer ~= 0 then c.trainers[#c.trainers + 1] = { o.trainer, shown } end
+      if o.item and o.item ~= 0 then c.items[#c.items + 1] = { map .. ":" .. tostring(o.id), o.flag or 0, shown } end
+    end
+    c.shown = nil
+    local data = events and events.mapData and events:mapData(map)
+    for _, spot in ipairs(data and data.background or {}) do
+      if spot.kind == 2 then c.hidden[#c.hidden + 1] = spot.id - 7200 end
+    end
+    return c
+  end)
+  self.index[name] = ok and out or false
+  return ok and out or nil
 end
 
 function Gen4:var(id)
@@ -217,6 +273,90 @@ function Gen4:facts()
     return tonumber(h.total) or 0, type(h.teams) == "table" and h.teams or {}
   end
   f.trainerBeaten = function(name) return f.flag(name) end
+  -- Done and total for the maps' trainers and items, or nil while maps are
+  -- still being read. opts.kinds picks "trainers", "items", "hidden";
+  -- opts.skipTrainer(name) leaves a trainer out.
+  self.readThisPass = 0
+  f.area = function(maps, opts)
+    opts = opts or {}
+    local kinds = opts.kinds or { trainers = true, items = true, hidden = true }
+    local names = self_:data().trainerIds
+    local done, total, ready = 0, 0, true
+    local counted = {}
+    for _, name in ipairs(maps) do
+      local c = self_:mapContents(name)
+      if not c then ready = false
+      else
+        if kinds.trainers and not name:match("_GYM") then
+          for _, row in ipairs(c.trainers) do
+            local t, beaten = row[1], at(p.trainers, row[1]) and true or false
+            local tn = names[t]
+            if not counted[t] and (row[2] or beaten) and not (opts.skipTrainer and opts.skipTrainer(tn or "")) then
+              counted[t] = true
+              total = total + 1
+              if beaten then done = done + 1 end
+            end
+          end
+        end
+        if kinds.items then
+          for _, it in ipairs(c.items) do
+            local taken = (type(p.taken) == "table" and p.taken[it[1]]) or (it[2] ~= 0 and at(p.flags, it[2]))
+            if it[3] or taken then
+              total = total + 1
+              if taken then done = done + 1 end
+            end
+          end
+        end
+        if kinds.hidden then
+          for _, fl in ipairs(c.hidden) do
+            total = total + 1
+            if at(p.flags, fl) then done = done + 1 end
+          end
+        end
+      end
+    end
+    if not ready then return nil end
+    return done, total
+  end
+  -- Whether a Pokémon in battle is the player's: the battle's position for it
+  -- is side 1 (src/mods/gen4/Records.lua place).
+  f.playerSide = function(mon, battle)
+    local game = self_.mod.game
+    local b = battle or (type(game) == "table" and rawget(game, "battle")) or nil
+    if type(b) ~= "table" or type(b.position) ~= "function" or type(mon) ~= "table" then return nil end
+    local ok, side = pcall(b.position, b, mon)
+    if not ok or side == nil then return nil end
+    return side == 1
+  end
+  -- A species' types ("ROCK", "FLYING"), from the cartridge through mod.content.
+  f.types = function(species)
+    local name = type(species) == "number" and self_:speciesName(species) or species
+    local reg = self_.mod.content and self_.mod.content.pokemon
+    if type(name) ~= "string" or not reg or not reg.get then return {} end
+    local ok, rec = pcall(reg.get, reg, name)
+    return ok and type(rec) == "table" and type(rec.types) == "table" and rec.types or {}
+  end
+  -- The trainers on a set of maps, or nil while maps are still being read.
+  f.trainersOn = function(maps)
+    local out = {}
+    for _, name in ipairs(maps) do
+      local c = self_:mapContents(name)
+      if not c then return nil end
+      for _, row in ipairs(c.trainers) do out[#out + 1] = self_:data().trainerIds[row[1]] or row[1] end
+    end
+    return out
+  end
+  -- Every map whose name is one of `prefixes` or starts with it and "_".
+  f.mapsLike = function(prefixes)
+    local out = {}
+    for _, nm in pairs(self_:data().maps or {}) do
+      for _, pre in ipairs(prefixes) do
+        if nm == pre or nm:sub(1, #pre + 1) == pre .. "_" then out[#out + 1] = nm break end
+      end
+    end
+    table.sort(out)
+    return out
+  end
   f.player = function() return p end
   f.data = function() return self_:data() end
   return f

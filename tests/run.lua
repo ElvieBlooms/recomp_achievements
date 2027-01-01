@@ -1199,6 +1199,86 @@ test("HeartGold and SoulSilver rules: links, badges, the League, catches", funct
   eq(state("g4o_trades"), 0)
 end)
 
+test("HeartGold and SoulSilver: area sweeps, trainers, gym challenges", function()
+  local d = dofile(H.PROJECT .. "/recomp_achievements/data/gen4_hgss.lua")
+  local rules = gen4Rules()
+  -- a world with two maps' people and items
+  local violet, route31 = 0, 0
+  for n, name in pairs(d.maps) do
+    if name == "VIOLET" then violet = n elseif name == "ROUTE_31" then route31 = n end
+  end
+  local objects = {
+    [violet] = { { id = 1, item = 17, flag = 900 }, { id = 2, trainer = 5 } },
+    [route31] = { { id = 3, trainer = 6 }, { id = 4, trainer = 1 } }, -- trainer 1 is the rival
+  }
+  local world = { allObjects = function(_, map) return objects[map] or {} end }
+  local events = { mapData = function(_, map)
+    return { background = map == route31 and { { kind = 2, id = 7200 + 801 } } or {} } end }
+  local p = { version = "soulsilver", flags = {}, trainers = {}, taken = {}, badgeSet = {}, caught = {},
+              party = { { species = 152, level = 10 } }, box = {}, inventory = {}, settings = { 1, 0, 1 } }
+  local P = H.PROJECT .. "/recomp_achievements/"
+  local Gen4 = assert(loadfile(P .. "adapters/gen4.lua"))()
+  local a = Gen4.new({ game = { player = p, world = world, events = events } }, {}, function() return d end)
+  local f = a:facts()
+  local maps = f.mapsLike({ "VIOLET", "ROUTE_31" })
+  check(#maps > 2, "VIOLET takes VIOLET_* too")
+  local done, total
+  for _ = 1, 20 do
+    f = a:facts()
+    done, total = f.area(maps, { skipTrainer = function(n) return n:match("^TRAINER_RIVAL_") ~= nil end })
+    if done then break end
+  end
+  eq(total, 4, "an item, two trainers and a hidden item; the rival and the gym left out")
+  eq(done, 0)
+  p.trainers["5"] = true; p.flags["900"] = true; p.flags["801"] = true
+  done, total = a:facts().area(maps, {})
+  eq(done, 3, "beaten, picked up and found")
+  -- the rule on top: Route 31, Violet City and Sprout Tower's items
+  local r = ruleById(rules, "g4o_items2")
+  eq(r.check(a:facts()), true, "every item on those maps")
+  -- trainer flags read the engine's own list of beaten trainers
+  eq(a:facts().flag("TRAINER_PKMN_TRAINER_RED_RED"), false)
+  p.trainers["260"] = true
+  eq(a:facts().flag("TRAINER_PKMN_TRAINER_RED_RED"), true, "Red beaten")
+  -- HeartGold's clean win: no super effective hits
+  local clean = ruleById(rules, "g4o_clean1")
+  local s, ctx = {}, { battle = { trainerId = "TRAINER_LEADER_FALKNER_FALKNER" } }
+  clean.init(s)
+  local mine = {}
+  f = a:facts()
+  f.playerSide = function(mon) return mon == mine end
+  clean.on["battle.started"](s, {}, f, ctx)
+  clean.on["battle.damage_dealt"](s, { user = {}, typeMult = 20 }, f, ctx)
+  eq(clean.on["battle.ended"](s, { result = "win" }, f, ctx), true, "the foe's super effective hits don't count")
+  clean.on["battle.started"](s, {}, f, ctx)
+  clean.on["battle.damage_dealt"](s, { user = mine, typeMult = 20 }, f, ctx)
+  eq(clean.on["battle.ended"](s, { result = "win" }, f, ctx), nil, "one of ours breaks it")
+  p.settings[3] = 0
+  f = a:facts(); f.playerSide = function() return false end
+  clean.on["battle.started"](s, {}, f, ctx)
+  eq(clean.on["battle.ended"](s, { result = "win" }, f, ctx), nil, "SHIFT style breaks it")
+  -- SoulSilver's gym run: walk in under the cap, beat everyone, don't leave
+  p.settings[3] = 1
+  local run = ruleById(rules, "g4o_run6") -- Jasmine: only the leader
+  f = a:facts(); f.types = function() return { "GRASS" } end
+  run.init(s)
+  run.on["map.entered"](s, { mapId = "OLIVINE_GYM", fromMapId = "OLIVINE" }, f)
+  run.on["battle.started"](s, {}, f)
+  eq(run.on["battle.ended"](s, { result = "win" }, f, { battle = { trainerId = "TRAINER_LEADER_JASMINE_JASMINE" } }),
+    true, "Jasmine alone")
+  f.types = function() return { "FIRE" } end
+  run.on["map.entered"](s, { mapId = "OLIVINE_GYM", fromMapId = "OLIVINE" }, f)
+  run.on["battle.started"](s, {}, f)
+  eq(run.on["battle.ended"](s, { result = "win" }, f, { battle = { trainerId = "TRAINER_LEADER_JASMINE_JASMINE" } }),
+    nil, "a Fire type breaks it")
+  f.types = function() return {} end
+  run.on["map.entered"](s, { mapId = "OLIVINE_GYM", fromMapId = "OLIVINE" }, f)
+  run.on["map.entered"](s, { mapId = "OLIVINE", fromMapId = "OLIVINE_GYM" }, f)
+  run.on["battle.started"](s, {}, f)
+  eq(run.on["battle.ended"](s, { result = "win" }, f, { battle = { trainerId = "TRAINER_LEADER_JASMINE_JASMINE" } }),
+    nil, "leaving ends the run")
+end)
+
 test("Gen 4 and 5 adapters on real saves, when GAMEDATA has them", function()
   local base = (os.getenv("GAMEDATA") or "") .. "/saves/"
   local hg = io.open(base .. "heartgold/slot1.lua")
