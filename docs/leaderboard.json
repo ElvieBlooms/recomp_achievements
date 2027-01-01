@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-01T07:51:04Z",
+ "updated": "2027-01-01T07:51:06Z",
  "banned": [],
  "games": {
   "red": {
@@ -2043,6 +2043,39 @@
   },
   "gold": {
    "entries": [
+    {
+     "name": "ASH",
+     "points": 114,
+     "earned": 11,
+     "sources": {
+      "bonus": {
+       "earned": 11,
+       "total": 17,
+       "points": 114
+      },
+      "emerald_lens": {
+       "earned": 0,
+       "total": 9,
+       "points": 0
+      },
+      "facets": {
+       "earned": 0,
+       "total": 10,
+       "points": 0
+      },
+      "name_tags": {
+       "earned": 0,
+       "total": 17,
+       "points": 0
+      }
+     },
+     "saveId": "GE3G6Y",
+     "owner": "online:4c15c23a6088a2f78473441b8210cb29",
+     "via": "online",
+     "date": "2027-01-01T07:51:06Z",
+     "first": "2027-01-01T07:51:06Z",
+     "src": "online:4c15c23a6088a2f78473441b8210cb29"
+    },
     {
      "name": "MOUTEUB",
      "points": 78,
