@@ -31,10 +31,10 @@ logic is this mod's own.
 | Pokémon Emerald Version | 197 | 197 | 115 | 82 |
 | Pokémon FireRed Version | 61 | 61 | 60 | 1 |
 | Pokémon LeafGreen Version | 128 | 128 | 97 | 31 |
-| Pokémon HeartGold Version | 125 | 93 | 80 | 13 |
-| Pokémon SoulSilver Version | 236 | 178 | 119 | 59 |
-| Pokémon Black Version | 118 | 81 | 40 | 41 |
-| Pokémon White Version | 72 | 35 | 27 | 8 |
+| Pokémon HeartGold Version | 125 | 99 | 84 | 15 |
+| Pokémon SoulSilver Version | 236 | 201 | 140 | 61 |
+| Pokémon Black Version | 118 | 87 | 46 | 41 |
+| Pokémon White Version | 72 | 39 | 31 | 8 |
 
 ## Pokémon Red Version (RA game 724)
 
@@ -1188,12 +1188,12 @@ logic is this mod's own.
 | 123666 | **Resistance Is Futile** - Defeat each rematchable trainer's final team. | 25 | not tracked | - | - | |
 | 121880 | **Tough Words** - Learn all trendy phrases. | 5 | not tracked | - | - | |
 | 124581 | **Fashion Guru** - Get at least one of every obtainable accessory and backdrop. | 25 | not tracked | - | - | |
-| 125708 | **How to Design a Poké Ball** - Attach eight Seals to a single Ball Capsule. | 1 | not tracked | - | - | |
-| 125709 | **Twinkle, Twinkle, Little Ball** - Have all 77 obtainable Seals in the Seal Case at once. | 25 | not tracked | - | - | |
-| 125706 | **My Own Pocket Garden** - Have all 43 regular available Berries in the Berry Pocket at once. | 25 | not tracked | - | - | |
+| 125708 | **How to Design a Poké Ball** - Attach eight Seals to a single Ball Capsule. | 1 | save state | yes | Exact |  |
+| 125709 | **Twinkle, Twinkle, Little Ball** - Have all 77 obtainable Seals in the Seal Case at once. | 25 | save state | yes | Local reading | Counts 77 kinds of Seal in the Seal Case. |
+| 125706 | **My Own Pocket Garden** - Have all 43 regular available Berries in the Berry Pocket at once. | 25 | save state | yes | Local reading | Counts 43 kinds of Berry in the Bag at once. |
 | 124162 | **Apricorn Farmer** - Harvest all Apricorn Trees on one day. | 5 | not tracked | - | - | |
-| 119492 | **Cameron's Personal Model** - Fill the Photo Album on the PC with 36 Pictures of different Locations. | 10 | not tracked | - | - | |
-| 124160 | **Mommy's Favorite** - Obtain a Package from your Mother. | 1 | not tracked | - | - | |
+| 119492 | **Cameron's Personal Model** - Fill the Photo Album on the PC with 36 Pictures of different Locations. | 10 | save state | yes | Exact | Counts photos of 36 different places. |
+| 124160 | **Mommy's Favorite** - Obtain a Package from your Mother. | 1 | save state | yes | Exact |  |
 | 124353 | **Is There a Reason They Are Sold in the Underground?** - Buy some Medicine from the Herb Shop in the Goldenrod Tunnel. | 1 | not tracked | - | - | |
 | 124352 | **Buy Cheap, Sell Expensive** - Buy all Items from the Man in the Bargain Shop on Monday Morning. | 2 | not tracked | - | - | |
 | 125277 | **I Don't See a Difference** - Let one of the Haircut Brothers give your Pokemon a new Haircut. | 1 | save state | yes | Exact |  |
@@ -1212,7 +1212,7 @@ logic is this mod's own.
 | 125006 | **It Is Called Retro** - Obtain the GB Sounds from Game Freak's Sound Designer. | 2 | save state | yes | Exact |  |
 | 125282 | **How Could Something Like That Punch?** - Show the Lady on Route 14 a Chansey and obtain a 'Lucky Punch'. | 2 | save state | yes | Exact |  |
 | 125281 | **Seems like a Lucky Day** - Obtain the Item 'Lucky Egg' from a wild Chansey. | 5 | not tracked | - | - | |
-| 125691 | **Primo's Folder** - Unlock all wallpapers for the Pokemon Storage System. [See comments] | 3 | not tracked | - | - | |
+| 125691 | **Primo's Folder** - Unlock all wallpapers for the Pokemon Storage System. [See comments] | 3 | save state | yes | Exact | Counts the eight wallpapers the passwords unlock. |
 | 125707 | **I Reached the Top Just to See This!** - Witness the Diamond Dust on Mt. Silver. | 5 | not tracked | - | - | |
 | 125789 | **Call the Unown** - Use your Radio to communicate with the Unown in the Alph Ruins to increase your odds to find new forms. | 1 | not tracked | - | - | |
 | 124350 | **A Lost Civilization** - Solve all eight Puzzles of the Ruins of Alph. | 3 | save state | yes | Local reading | Counts the four sliding puzzles and the four walls that open. |
@@ -1277,8 +1277,8 @@ logic is this mod's own.
 | 636920 | **Arcade Star Dahlia Met and Defeated** - Obtain the Silver Print in the Battle Arcade | 25 | save state | yes | Exact |  |
 | 636921 | **Dahlia's Ultimate Team** - Obtain the Gold Print in the Battle Arcade | 50 | save state | yes | Exact |  |
 | 648045 | **Frontier Legend** - Reach a streak of 100 wins in the Battle Tower and obtain a Trainer Card star | 50 | not tracked | - | - | |
-| 636214 | **Friends with Johto's Upper Crust** - Obtain every Johto Gym Leader's Pokegear number | 5 | not tracked | - | - | |
-| 636235 | **Friends with Kanto's Upper Crust** - Obtain every Kanto Gym Leader's Pokegear number | 5 | not tracked | - | - | |
+| 636214 | **Friends with Johto's Upper Crust** - Obtain every Johto Gym Leader's Pokegear number | 5 | save state | yes | Exact |  |
+| 636235 | **Friends with Kanto's Upper Crust** - Obtain every Kanto Gym Leader's Pokegear number | 5 | save state | yes | Exact |  |
 | 634786 | **Feather Dance** - Defeat Falkner in the Fighting Dojo using only non-legendary Johto Pokemon at level 60 or less and without using bag items | 5 | event | no | Exact |  |
 | 636190 | **Bug Buzz** - Defeat Bugsy in the Fighting Dojo using only non-legendary Johto Pokemon at level 60 or less and without using bag items | 5 | event | no | Exact |  |
 | 636191 | **Body Slam** - Defeat Whitney in the Fighting Dojo using only non-legendary Johto Pokemon at level 60 or less and without using bag items | 5 | event | no | Exact |  |
@@ -1377,27 +1377,27 @@ logic is this mod's own.
 | 637003 | **Gotta Get Down on Friday** - Defeat every rematchable trainer's final team who are present on Friday | 5 | not tracked | - | - | |
 | 637004 | **Saturday Night Live** - Defeat every rematchable trainer's final team who are present on Saturday | 5 | not tracked | - | - | |
 | 648478 | **Ready for All Occasions** - Obtain at least one of every accessory and backdrop for the Fashion Case | 25 | not tracked | - | - | |
-| 637186 | **Endless Customization** - Collect all 77 obtainable Seals in the Seal Case at once | 25 | not tracked | - | - | |
-| 648477 | **Each and Every Flavour At Your Fingertips** - Collect all 43 available regular Berries in the Berry Pocket at once | 25 | not tracked | - | - | |
-| 637007 | **Meet the Leaders: the Great Outdoors** - Take a photo with Bugsy at the National Park on Friday | 3 | not tracked | - | - | |
-| 637008 | **Day Off** - Take a photo with the Day-Care Man on Route 34 on Wednesday or Thursday | 3 | not tracked | - | - | |
-| 637009 | **Meeting the Elder in his Favored Terrain** - Take a photo with the Dragon Master in the Dragon's Den Shrine on Monday or Thursday | 3 | not tracked | - | - | |
-| 637010 | **Meet the Leaders: Grocery Edition** - Take a photo with Falkner in the Celadon Department Store on Wednesday | 3 | not tracked | - | - | |
-| 637011 | **Meet the Leaders: Just Shopping** - Take a photo with Whitney in the Goldenrod Department Store | 3 | not tracked | - | - | |
-| 637012 | **Meet the Leaders: the Tower Trail** - Take a photo with Morty on Bellchime Trail on Friday | 3 | not tracked | - | - | |
-| 637013 | **Meet the Leaders: Home** - Take a photo with Pryce at Mahogany Gym | 3 | not tracked | - | - | |
-| 637014 | **Meet the Leaders: Visiting Her Dad** - Take a photo with Janine at the Pokémon League Reception Gate | 3 | not tracked | - | - | |
-| 637015 | **Meet the Leaders: A Long Way from Home** - Take a photo with Lt. Surge on Route 39 on Friday or Saturday | 3 | not tracked | - | - | |
-| 637016 | **Meet the Leaders: Pit Stop at the Local Shopping Center** - Take a photo with Erika in Celadon City on Monday | 3 | not tracked | - | - | |
-| 637017 | **Meet the Leaders: Clair's Regular Trip** - Take a photo with Clair in the Dragon's Den | 3 | not tracked | - | - | |
-| 637018 | **Meet the Leaders: On the Way to the Cottage** - Take a photo with Misty on Route 25 | 3 | not tracked | - | - | |
-| 637019 | **Meet the Leaders: Island Chilling** - Take a photo with Blaine on Cinnabar Island on Thursday | 3 | not tracked | - | - | |
-| 637020 | **Meet the Leaders: Underground Fun** - Take a photo with Brock in Diglett's Cave | 3 | not tracked | - | - | |
-| 637021 | **Meet the Leaders: On a Trip** - Take a photo with Sabrina at Olivine Harbor on Monday | 3 | not tracked | - | - | |
-| 637022 | **Meet the Leaders: Around a Cup** - Take a photo with Jasmine at Olivine Cafe | 3 | not tracked | - | - | |
-| 637023 | **Meet the Leaders: Waterfall Training** - Take a photo with Chuck on Route 47 on Sunday | 3 | not tracked | - | - | |
-| 637024 | **Meet the Leaders: Probably Looking for MissingNo** - Take a photo with Blue on Cinnabar Island on Friday | 3 | not tracked | - | - | |
-| 637026 | **Undercover** - Take a photo in Goldenrod Tunnel while dressed in a Team Rocket uniform | 3 | not tracked | - | - | |
+| 637186 | **Endless Customization** - Collect all 77 obtainable Seals in the Seal Case at once | 25 | save state | yes | Local reading | Counts 77 kinds of Seal in the Seal Case. |
+| 648477 | **Each and Every Flavour At Your Fingertips** - Collect all 43 available regular Berries in the Berry Pocket at once | 25 | save state | yes | Local reading | Counts 43 kinds of Berry in the Bag at once. |
+| 637007 | **Meet the Leaders: the Great Outdoors** - Take a photo with Bugsy at the National Park on Friday | 3 | save state | yes | Exact |  |
+| 637008 | **Day Off** - Take a photo with the Day-Care Man on Route 34 on Wednesday or Thursday | 3 | save state | yes | Exact |  |
+| 637009 | **Meeting the Elder in his Favored Terrain** - Take a photo with the Dragon Master in the Dragon's Den Shrine on Monday or Thursday | 3 | save state | yes | Exact |  |
+| 637010 | **Meet the Leaders: Grocery Edition** - Take a photo with Falkner in the Celadon Department Store on Wednesday | 3 | save state | yes | Exact |  |
+| 637011 | **Meet the Leaders: Just Shopping** - Take a photo with Whitney in the Goldenrod Department Store | 3 | save state | yes | Exact |  |
+| 637012 | **Meet the Leaders: the Tower Trail** - Take a photo with Morty on Bellchime Trail on Friday | 3 | save state | yes | Exact |  |
+| 637013 | **Meet the Leaders: Home** - Take a photo with Pryce at Mahogany Gym | 3 | save state | yes | Exact |  |
+| 637014 | **Meet the Leaders: Visiting Her Dad** - Take a photo with Janine at the Pokémon League Reception Gate | 3 | save state | yes | Exact |  |
+| 637015 | **Meet the Leaders: A Long Way from Home** - Take a photo with Lt. Surge on Route 39 on Friday or Saturday | 3 | save state | yes | Exact |  |
+| 637016 | **Meet the Leaders: Pit Stop at the Local Shopping Center** - Take a photo with Erika in Celadon City on Monday | 3 | save state | yes | Exact |  |
+| 637017 | **Meet the Leaders: Clair's Regular Trip** - Take a photo with Clair in the Dragon's Den | 3 | save state | yes | Exact |  |
+| 637018 | **Meet the Leaders: On the Way to the Cottage** - Take a photo with Misty on Route 25 | 3 | save state | yes | Exact |  |
+| 637019 | **Meet the Leaders: Island Chilling** - Take a photo with Blaine on Cinnabar Island on Thursday | 3 | save state | yes | Exact |  |
+| 637020 | **Meet the Leaders: Underground Fun** - Take a photo with Brock in Diglett's Cave | 3 | save state | yes | Exact |  |
+| 637021 | **Meet the Leaders: On a Trip** - Take a photo with Sabrina at Olivine Harbor on Monday | 3 | save state | yes | Exact |  |
+| 637022 | **Meet the Leaders: Around a Cup** - Take a photo with Jasmine at Olivine Cafe | 3 | save state | yes | Exact |  |
+| 637023 | **Meet the Leaders: Waterfall Training** - Take a photo with Chuck on Route 47 on Sunday | 3 | save state | yes | Exact |  |
+| 637024 | **Meet the Leaders: Probably Looking for MissingNo** - Take a photo with Blue on Cinnabar Island on Friday | 3 | save state | yes | Exact |  |
+| 637026 | **Undercover** - Take a photo in Goldenrod Tunnel while dressed in a Team Rocket uniform | 3 | save state | yes | Exact |  |
 | 648880 | **Mom Knows Best** - Obtain a Focus Sash as a gift from your Mother | 5 | not tracked | - | - | |
 | 638389 | **And That's Number One!** - Win the Bug Catching Contest at the National Park | 3 | not tracked | - | - | |
 | 638390 | **Only the Best** - Catch a Pokémon in the Bug Catching Contest worth at least 350 points | 5 | not tracked | - | - | |
@@ -1536,12 +1536,12 @@ logic is this mod's own.
 | 511949 | **Single Battle Institute: Hyper Rank** - Obtain Hyper Rank or higher in Single Battle Institute | 5 | not tracked | - | - | |
 | 511950 | **Single Battle Institute: Elite Rank** - Obtain Elite Rank or higher in Single Battle Institute | 10 | not tracked | - | - | |
 | 511951 | **Single Battle Institute: Master Rank** - Obtain Master Rank in Single Battle Institute | 25 | not tracked | - | - | |
-| 511952 | **Battle Subway: Single Subway** - Defeat Master Ingo in a Single Subway | 10 | not tracked | - | - | |
-| 511953 | **Battle Subway: Super Single Subway** - Defeat Master Ingo in a Super Single Subway | 25 | not tracked | - | - | |
-| 511954 | **Battle Subway: Double** - Defeat Master Emmet in a Double Subway | 10 | not tracked | - | - | |
-| 511955 | **Battle Subway: Super Double Subway** - Defeat Master Emmet in a Super Double Subway | 25 | not tracked | - | - | |
-| 511956 | **Battle Subway: Multi Train** - Defeat Master Ingo and Master Emmet in a Multi Train | 10 | not tracked | - | - | |
-| 511957 | **Battle Subway: Super Multi Train** - Defeat Master Ingo and Master Emmet in a Super Multi Train | 50 | not tracked | - | - | |
+| 511952 | **Battle Subway: Single Subway** - Defeat Master Ingo in a Single Subway | 10 | save state | yes | Exact | Counts a best streak of 21 on that line, the boss's train. |
+| 511953 | **Battle Subway: Super Single Subway** - Defeat Master Ingo in a Super Single Subway | 25 | save state | yes | Exact | Counts a best streak of 49 on that line, the boss's train. |
+| 511954 | **Battle Subway: Double** - Defeat Master Emmet in a Double Subway | 10 | save state | yes | Exact | Counts a best streak of 21 on that line, the boss's train. |
+| 511955 | **Battle Subway: Super Double Subway** - Defeat Master Emmet in a Super Double Subway | 25 | save state | yes | Exact | Counts a best streak of 49 on that line, the boss's train. |
+| 511956 | **Battle Subway: Multi Train** - Defeat Master Ingo and Master Emmet in a Multi Train | 10 | save state | yes | Exact | Counts a best streak of 21 on that line, the boss's train. |
+| 511957 | **Battle Subway: Super Multi Train** - Defeat Master Ingo and Master Emmet in a Super Multi Train | 50 | save state | yes | Exact | Counts a best streak of 49 on that line, the boss's train. |
 | 511958 | **Spiritual Encounter** - Encounter a ghost on Marvelous Bridge | 2 | not tracked | - | - | |
 | 511959 | **Seven Scrimmages On the Seas** - Defeat all 7 trainers aboard the Royal Unova on a Sunday | 10 | not tracked | - | - | |
 | 511960 | **Here's Looking At You, Kid** - Assist Looker in locating the Team Plasma Sages | 10 | not tracked | - | - | |
@@ -1612,10 +1612,10 @@ logic is this mod's own.
 | 109003 | **Certified Trainer** - Score enough to get Master Rank in the Battle Institute (Single). | 25 | not tracked | - | - | |
 | 109004 | **Certified Double Trainer** - Score enough to get Master Rank in the Battle Institute (Double). | 25 | not tracked | - | - | |
 | 109005 | **You Are a Super Player** - Earn the right to challenge the Super Single, Super Double and Super Multi Trains. | 10 | not tracked | - | - | |
-| 109006 | **Prepare for Trouble!** - Defeat Subway Boss Ingo in a Super Single Train battle. | 25 | not tracked | - | - | |
-| 109007 | **Make It Double!** - Defeat Subway Boss Emmet in a Super Double Train battle. | 25 | not tracked | - | - | |
+| 109006 | **Prepare for Trouble!** - Defeat Subway Boss Ingo in a Super Single Train battle. | 25 | save state | yes | Exact | Counts a best streak of 49 on that line, the boss's train. |
+| 109007 | **Make It Double!** - Defeat Subway Boss Emmet in a Super Double Train battle. | 25 | save state | yes | Exact | Counts a best streak of 49 on that line, the boss's train. |
 | 109008 | **Art of Fighting** - Defeat the trainers in the Battle House in one session without leaving the area having only White Forest pokemon. (Lv39 max) | 5 | not tracked | - | - | |
-| 109009 | **Worthy of the Champion Title** - In a single session, rematch the Pokémon League in Set Mode with Pokémon at level 75 or below after the first Elite 4 member battle, without using items during battle, and without using Legendaries restricted by the Battle Subway ruleset | 25 | not tracked | - | - | |
+| 109009 | **Worthy of the Champion Title** - In a single session, rematch the Pokémon League in Set Mode with Pokémon at level 75 or below after the first Elite 4 member battle, without using items during battle, and without using Legendaries restricted by the Battle Subway ruleset | 25 | session | no | Exact | After the story, in one visit: SET battle style, nothing above level 75, no bag items, no Pokémon the Battle Subway turns away. |
 | 109010 | **Foreign Challenger** - Enter in the Hall of Fame with a party of pokemon not originally native to Unova. | 10 | save state | yes | Exact | Counts a Hall of Fame team with no Pokémon from Unova. |
 | 109011 | **Well Worth the Wait** - Purchase a delicious Casteliacone. | 4 | not tracked | - | - | |
 | 109012 | **Collectathon** - Obtain all the type boosting items scattered across Unova (plates and incenses don't count). | 5 | not tracked | - | - | |
@@ -1624,7 +1624,7 @@ logic is this mod's own.
 | 109015 | **The Biggest Pokefan** - Obtain all the rewards from the chairman of the Fan Club in Icirrus City. | 10 | not tracked | - | - | |
 | 109016 | **Impressive Movepool** - Obtain all the TMs and HMs. | 25 | save state | yes | Exact |  |
 | 109017 | **Show Me Your Moves** - Teach a move to one of your pokemon via a Move Tutor. | 5 | not tracked | - | - | |
-| 109018 | **Fashionista** - Win a musical for the first time. | 5 | not tracked | - | - | |
+| 109018 | **Fashionista** - Win a musical for the first time. | 5 | save state | yes | Exact |  |
 | 109019 | **Fashion Enthusiast** - Obtain all the obtainable Props for the musical. | 10 | not tracked | - | - | |
 | 109020 | **Master of the Elements** - Obtain one of the three elemental monkeys as a gift. | 5 | save state | yes | Local reading | Counts Pansage, Pansear or Panpour in your Pokédex. |
 | 109021 | **Deal!** - Buy an extremely rare Pokemon. | 4 | not tracked | - | - | |

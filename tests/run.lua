@@ -1325,6 +1325,48 @@ test("Black and White rules: links, badges, story fights, areas", function()
   eq(state("g5o_dex_unova"), true, "130 Unova Pokémon")
 end)
 
+test("3.1: SoulSilver photos, the Subway, White's League rematch", function()
+  local P = H.PROJECT .. "/recomp_achievements/"
+  local d = dofile(P .. "data/gen4_hgss.lua")
+  local rules4 = gen4Rules()
+  local park
+  for n, nm in pairs(d.maps) do if nm == "NATIONAL_PARK" then park = n end end
+  local p = { version = "soulsilver", flags = {}, badgeSet = {}, caught = {}, party = {}, box = {}, inventory = {},
+              photos = { { map = park, subject = 1 } }, seals = { owned = {}, capsules = {} } }
+  local a = gen4Adapter(p)
+  eq(ruleById(rules4, "g4o_photo1").check(a:facts()), false, "someone else in the picture")
+  p.photos[2] = { map = park, subject = 353 }
+  eq(ruleById(rules4, "g4o_photo1").check(a:facts()), true, "Bugsy at the National Park")
+  p.seals.capsules[1] = { {}, {}, {}, {}, {}, {}, {}, {} }
+  eq(ruleById(rules4, "g4o_capsule").check(a:facts()), true, "eight Seals on a capsule")
+
+  local rules5 = assert(loadfile(P .. "rules/gen5_official.lua"))()(assert(loadfile(P .. "rules/gen3_lib.lua"))())
+  local Gen5 = assert(loadfile(P .. "adapters/gen5.lua"))()
+  local q = { version = "white", flags = { [0x960] = true }, badges = {}, caught = {}, boxes = {}, inventory = {},
+              defeatedTrainers = {}, setStyle = true, party = { { id = 571, level = 70 } },
+              services = { activities = { best = { [67] = 20 } } } }
+  local b = Gen5.new({ game = { player = q } }, {}, function() return { places = {} } end)
+  eq(ruleById(rules5, "g5o_subway1").check(b:facts()), 20)
+  q.services.activities.best[67] = 21
+  eq(ruleById(rules5, "g5o_subway1").check(b:facts()), true, "Ingo at the 21st")
+  local r = ruleById(rules5, "g5o_league_rematch")
+  local s = {}
+  r.init(s)
+  local f = b:facts(); f.placeOf = function() return "Pokémon League" end
+  local function fight(name, items)
+    local ctx = { battle = { trainerName = name, itemsUsed = items }, map = "ZONE_1" }
+    r.on["battle.started"](s, {}, f, ctx)
+    return r.on["battle.ended"](s, { result = "win" }, f, ctx)
+  end
+  for _, e in ipairs({ "Shauntal", "Grimsley", "Caitlin", "Marshal" }) do eq(fight(e), nil, e) end
+  eq(fight("Alder"), true, "all four and Alder")
+  for _, e in ipairs({ "Shauntal", "Grimsley" }) do fight(e) end
+  eq(fight("Caitlin", true), nil, "a bag item ends it")
+  q.party[1].level = 76
+  for _, e in ipairs({ "Shauntal", "Grimsley", "Caitlin", "Marshal" }) do fight(e) end
+  eq(fight("Alder"), nil, "over 75")
+end)
+
 test("Gen 4 and 5 adapters on real saves, when GAMEDATA has them", function()
   local base = (os.getenv("GAMEDATA") or "") .. "/saves/"
   local hg = io.open(base .. "heartgold/slot1.lua")

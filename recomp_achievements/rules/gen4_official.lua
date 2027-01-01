@@ -371,6 +371,48 @@ return function(L)
     for _, got in pairs(tbl(mom.given)) do if got then return true end end
     return false
   end, { category = "SIDE" }))
+  -- SoulSilver's photos with the Leaders. The photo spots (a/2/5/4) each put
+  -- one person in the picture by their sprite, and a Leader is only there on
+  -- their days, so the map and the sprite are enough.
+  local function photoWith(f, mapName, sprite, state)
+    local want
+    for n, nm in pairs(f.data().maps or {}) do if nm == mapName then want = n end end
+    for _, ph in ipairs(tbl((f.player() or {}).photos)) do
+      if type(ph) == "table" and ph.map == want and (sprite == nil or ph.subject == sprite)
+        and (state == nil or ph.state == state) then return true end
+    end
+    return false
+  end
+  local PHOTOS = {
+    { 637007, "Photo: Bugsy", "NATIONAL_PARK", 353 },
+    { 637008, "Photo: the Day-Care Man", "ROUTE_34", 330 },
+    { 637009, "Photo: the Dragon Master", "DRAGONS_DEN_SHRINE", 387 },
+    { 637010, "Photo: Falkner", "CELADON_DEPARTMENT_STORE_4F", 352 },
+    { 637011, "Photo: Whitney", "GOLDENROD_DEPARTMENT_STORE_6F", 354 },
+    { 637012, "Photo: Morty", "BELLCHIME_TOWER", 355 },
+    { 637013, "Photo: Pryce", "MAHOGANY_GYM_LEADER_ROOM", 358 },
+    { 637014, "Photo: Janine", "ROUTE_22_POKEMON_LEAGUE_RECEPTION_GATE", 372 },
+    { 637015, "Photo: Lt. Surge", "ROUTE_39", 368 },
+    { 637016, "Photo: Erika", "CELADON", 371 },
+    { 637017, "Photo: Clair", "DRAGONS_DEN", 359 },
+    { 637018, "Photo: Misty", "ROUTE_25", 370 },
+    { 637019, "Photo: Blaine", "CINNABAR_ISLAND", 374 },
+    { 637020, "Photo: Brock", "DIGLETT_CAVE", 373 },
+    { 637021, "Photo: Sabrina", "SS_AQUA_OLIVINE_PORT_EXTERIOR", 369 },
+    { 637022, "Photo: Jasmine", "OLIVINE_CAFE", 357 },
+    { 637023, "Photo: Chuck", "ROUTE_47", 356 },
+    { 637024, "Photo: Blue", "CINNABAR_ISLAND", 375 },
+  }
+  for i, ph in ipairs(PHOTOS) do
+    add(L.state("g4o_photo" .. i, both(nil, ph[1]), ph[2], function(f)
+      return photoWith(f, ph[3], ph[4])
+    end, { category = "PHOTOS" }))
+  end
+  -- state 3 is the Team Rocket uniform (src/core/game4/PhotoAlbum.lua)
+  add(L.state("g4o_photo_rocket", both(nil, 637026), "Photo: undercover", function(f)
+    return photoWith(f, "GOLDENROD_TUNNEL_B1F", nil, 3)
+  end, { category = "PHOTOS" }))
+
   local function contacts(list)
     return function(p)
       local n = 0

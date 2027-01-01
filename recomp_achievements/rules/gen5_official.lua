@@ -268,6 +268,52 @@ return function(L)
     return (tonumber(activities(f).wins) or 0) >= 1
   end, { category = "SIDE" }))
 
+  -- ------------------ White's League rematch challenge
+  -- After the story, the Elite Four and Alder in one visit: SET style,
+  -- nothing above 75, no bag items in the fights, none of the Pokémon the
+  -- Battle Subway turns away. The run starts at the first Elite Four fight
+  -- and ends on leaving the League.
+  local BANNED = { 150, 151, 249, 250, 251, 382, 383, 384, 385, 386, 483, 484, 487, 489, 490, 491, 492, 493,
+                   494, 643, 644, 646, 647, 648, 649 }
+  local banned = {}
+  for _, n in ipairs(BANNED) do banned[n] = true end
+  local ELITE = { Shauntal = true, Grimsley = true, Caitlin = true, Marshal = true }
+  local function teamOk(f)
+    if f.battleStyle() ~= "set" then return false end
+    for _, m in ipairs(f.party()) do
+      if not m.isEgg and ((m.level or 0) > 75 or banned[m.species]) then return false end
+    end
+    return true
+  end
+  add(L.tracker("g5o_league_rematch", both(nil, 109009), "Challenge: League rematch", {
+    ["map.entered"] = function(s, ev, f, ctx)
+      if s.beaten and f.placeOf(ctx.map) ~= "Pokémon League" then s.beaten = nil end
+    end,
+    ["battle.started"] = function(s, ev, f, ctx)
+      local b = ctx.battle
+      local name = b and b.trainerName
+      if not (f.flag(0x960) and (ELITE[name] or name == "Alder")) then return end
+      if not s.beaten then
+        if not ELITE[name] then return end
+        s.beaten, s.broken = {}, false
+      end
+      if not teamOk(f) then s.broken = true end
+    end,
+    ["battle.ended"] = function(s, ev, f, ctx)
+      local b = ctx.battle
+      local name = b and b.trainerName
+      if not (s.beaten and (ELITE[name] or name == "Alder")) then return end
+      if s.broken or not (ev and ev.result == "win") or b.itemsUsed or not teamOk(f) then
+        s.beaten = nil
+        return
+      end
+      s.beaten[name] = true
+      for e in pairs(ELITE) do if not s.beaten[e] then return end end
+      return s.beaten.Alder == true or nil
+    end,
+  }, function(s) s.beaten = nil end, { category = "LEAGUE",
+    note = "After the story, in one visit: SET battle style, nothing above level 75, no bag items, no Pokémon the Battle Subway turns away." }))
+
   -- ------------------ areas (Black)
   local T, I = { trainers = true }, { items = true, hidden = true }
   local BASEMENT = { 417, 418, 419, 420, 422, 423, 424 } -- the Dreamyard's basement, after the story
