@@ -1157,6 +1157,7 @@ test("HeartGold and SoulSilver rules: links, badges, the League, catches", funct
   for g, c in pairs(cats) do for _, e in ipairs(c.entries) do ids[g][e.id] = true end end
   for _, r in ipairs(rules) do
     check(not seen[r.id], "one rule per id: " .. r.id); seen[r.id] = true
+    check(#r.title <= 32, r.id .. "'s title fits")
     for g, id in pairs(r.ra or {}) do check(ids[g][id], r.id .. " links a real " .. g .. " entry") end
   end
   local d = dofile(H.PROJECT .. "/recomp_achievements/data/gen4_hgss.lua")
@@ -1277,6 +1278,51 @@ test("HeartGold and SoulSilver: area sweeps, trainers, gym challenges", function
   run.on["battle.started"](s, {}, f)
   eq(run.on["battle.ended"](s, { result = "win" }, f, { battle = { trainerId = "TRAINER_LEADER_JASMINE_JASMINE" } }),
     nil, "leaving ends the run")
+end)
+
+test("Black and White rules: links, badges, story fights, areas", function()
+  local P = H.PROJECT .. "/recomp_achievements/"
+  local rules = assert(loadfile(P .. "rules/gen5_official.lua"))()(assert(loadfile(P .. "rules/gen3_lib.lua"))())
+  local ids, seen = { black = {}, white = {} }, {}
+  for _, g in ipairs({ "black", "white" }) do
+    for _, e in ipairs(dofile(P .. "catalog/" .. g .. ".lua").entries) do ids[g][e.id] = true end
+  end
+  for _, r in ipairs(rules) do
+    check(not seen[r.id], "one rule per id: " .. r.id); seen[r.id] = true
+    check(#r.title <= 32, r.id .. "'s title fits")
+    for g, id in pairs(r.ra or {}) do check(ids[g][id], r.id .. " links a real " .. g .. " entry") end
+  end
+  local d = dofile(P .. "data/gen5_bw.lua")
+  check(d.places["Route 4"] and #d.places["Route 4"].trainers > 0, "Route 4's trainers")
+  local Gen5 = assert(loadfile(P .. "adapters/gen5.lua"))()
+  local p = { version = "white", flags = {}, badges = {}, caught = {}, seen = {}, party = { { id = 495, level = 5 } },
+              boxes = {}, inventory = {}, defeatedTrainers = {}, trainerId = 100, services = { postgame = {} } }
+  local a = Gen5.new({ game = { player = p } }, {}, function() return d end)
+  local function state(id) return ruleById(rules, id).check(a:facts()) end
+  eq(state("g5o_badge1"), false); p.badges[1] = true; eq(state("g5o_badge1"), true, "Trio Badge")
+  eq(state("g5o_started"), true, "a Pokémon in the party")
+  eq(state("g5o_cheren_r3"), false); p.badges[2] = true
+  eq(state("g5o_cheren_r3"), true, "the Route 3 fight is behind you once the Basic Badge is in")
+  eq(state("g5o_ghetsis"), false); p.flags[0x960] = true; eq(state("g5o_ghetsis"), true, "the story's end")
+  -- a story fight as it happens: the trainer's name and the place
+  local r = ruleById(rules, "g5o_cynthia")
+  local f = a:facts(); f.placeOf = function() return "Undella Town" end
+  eq(r.test({ result = "win" }, f, { battle = { trainerName = "Cynthia" }, map = "ZONE_1" }), true)
+  f.placeOf = function() return "Route 14" end
+  eq(r.test({ result = "win" }, f, { battle = { trainerName = "Cynthia" }, map = "ZONE_2" }), false, "somewhere else")
+  -- trades count another Trainer's Pokémon
+  eq(state("g5o_trade_emolga"), false)
+  p.boxes[1] = { { id = 587, level = 20, otId = 5 } }
+  eq(state("g5o_trade_emolga"), true, "an Emolga from someone else")
+  -- areas count map trainers and item flags
+  local pl = d.places["Route 15"]
+  eq(state("g5o_items10"), 0)
+  for _, fl in ipairs(pl.items) do p.flags[fl] = true end
+  for _, fl in ipairs(pl.hidden) do p.flags[fl] = true end
+  check(state("g5o_items10") > 0, "Route 15's items")
+  eq(state("g5o_dex_unova"), 0)
+  for n = 494, 623 do p.caught[tostring(n)] = true end
+  eq(state("g5o_dex_unova"), true, "130 Unova Pokémon")
 end)
 
 test("Gen 4 and 5 adapters on real saves, when GAMEDATA has them", function()

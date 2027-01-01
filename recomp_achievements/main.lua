@@ -178,9 +178,9 @@ return function(mod)
     loadCatalogs({ "heartgold", "soulsilver" })
   elseif mod.generation == 5 then
     -- Black and White.
-    engine:setAdapter(import("adapters/gen5.lua").new(mod, util))
+    engine:setAdapter(import("adapters/gen5.lua").new(mod, util, function() return import("data/gen5_bw.lua") end))
     if mod:info("rules/gen5_official.lua") then
-      addRules(import("rules/gen5_official.lua")(import("rules/gen5_lib.lua")))
+      addRules(import("rules/gen5_official.lua")(import("rules/gen3_lib.lua")))
     end
     loadCatalogs({ "black", "white" })
   else

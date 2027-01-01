@@ -22,8 +22,8 @@ Gen5.__index = Gen5
 Gen5.VERSIONS = { black = true, white = true }
 Gen5.UNOVA = { "TRIO", "BASIC", "INSECT", "BOLT", "QUAKE", "JET", "FREEZE", "LEGEND" }
 
-function Gen5.new(mod, util)
-  return setmetatable({ mod = mod, util = util }, Gen5)
+function Gen5.new(mod, util, loadData)
+  return setmetatable({ mod = mod, util = util, loadData = loadData }, Gen5)
 end
 
 function Gen5:game() return self.mod.game end
@@ -42,7 +42,38 @@ function Gen5:version()
   return type(p) == "table" and Gen5.VERSIONS[p.version] and p.version or nil
 end
 
-function Gen5:data() return {} end
+-- data/gen5_bw.lua: map trainers and item flags by place name
+function Gen5:data()
+  if self.cached == nil then
+    local ok, d = pcall(self.loadData or function() return nil end)
+    self.cached = ok and type(d) == "table" and d or false
+  end
+  return self.cached or { places = {} }
+end
+
+-- Text the cartridge keeps: bank 190 is trainer names, 89 place names
+-- (src/world/game5/WorldAPI.lua placeName).
+function Gen5:text(bank, n)
+  local game = self.mod.game
+  local text = type(game) == "table" and rawget(game, "text") or nil
+  if not (text and text.get and n) then return nil end
+  local ok, s = pcall(text.get, text, bank, n)
+  return ok and type(s) == "string" and s or nil
+end
+
+-- The place name of a map ("ZONE_391" or the engine's own map key).
+function Gen5:placeOf(map)
+  local game = self.mod.game
+  local field = type(game) == "table" and rawget(game, "field") or nil
+  if not (field and field.zone) then return nil end
+  local ok, zone = pcall(function()
+    local key = map
+    local n = type(map) == "string" and tonumber(map:match("^ZONE_(%d+)$"))
+    if n and field.mapName then key = field:mapName(n) end
+    return field:zone(key or game.player.map)
+  end)
+  return ok and type(zone) == "table" and self:text(89, zone.place) or nil
+end
 
 function Gen5:playTime()
   local p = self:save()
@@ -111,9 +142,10 @@ function Gen5:bagSnapshot()
   return out
 end
 
+-- Black and White trainers go by number, with the cartridge's name beside it.
 function Gen5:battleInfo(ev)
   local id = type(ev) == "table" and tonumber(ev.trainerId) or nil
-  return { trainerId = id }
+  return { trainerId = id, extra = id and { trainerName = self:text(190, id) } or nil }
 end
 
 function Gen5:battleStyle()
@@ -168,6 +200,40 @@ function Gen5:facts()
   f.battleStyle = function() return self_:battleStyle() end
   f.trainerBeaten = function(id) return at(p.defeatedTrainers, tonumber(id)) == true end
   f.gameCleared = function() return p.postgame == true end
+  f.placeOf = function(map) return self_:placeOf(map) end
+  -- Done and total over places' trainers and items (data/gen5_bw.lua).
+  -- kinds picks trainers, items, hidden; skip lists trainer numbers left out.
+  f.places = function(names, kinds, skip)
+    kinds = kinds or { trainers = true, items = true, hidden = true }
+    local no = {}
+    for _, n in ipairs(skip or {}) do no[n] = true end
+    local places = self_:data().places or {}
+    local done, total, seen = 0, 0, {}
+    for _, name in ipairs(names) do
+      local pl = places[name] or {}
+      if kinds.trainers then
+        for _, t in ipairs(pl.trainers or {}) do
+          if not no[t] and not seen["t" .. t] then
+            seen["t" .. t] = true
+            total = total + 1
+            if at(p.defeatedTrainers, t) then done = done + 1 end
+          end
+        end
+      end
+      for _, kind in ipairs({ "items", "hidden" }) do
+        if kinds[kind] then
+          for _, fl in ipairs(pl[kind] or {}) do
+            if not seen["f" .. fl] then
+              seen["f" .. fl] = true
+              total = total + 1
+              if at(p.flags, fl) then done = done + 1 end
+            end
+          end
+        end
+      end
+    end
+    return done, total
+  end
   f.player = function() return p end
   f.data = function() return {} end
   return f
