@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-01T13:09:47Z",
+ "updated": "2027-01-01T14:59:07Z",
  "banned": [],
  "games": {
   "red": {
@@ -3225,6 +3225,54 @@
      "date": "2026-11-25T05:26:45Z",
      "first": "2026-11-25T05:26:45Z",
      "src": "online:e6cc74ac27b79859efdc050c8923c376"
+    },
+    {
+     "name": "Azazle",
+     "points": 2,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "emerald_lens": {
+       "earned": 1,
+       "total": 10,
+       "points": 2
+      },
+      "facets": {
+       "earned": 0,
+       "total": 9,
+       "points": 0
+      },
+      "max_raids": {
+       "earned": 0,
+       "total": 14,
+       "points": 0
+      },
+      "name_tags": {
+       "earned": 0,
+       "total": 13,
+       "points": 0
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      },
+      "play_nav": {
+       "earned": 0,
+       "total": 63,
+       "points": 0
+      }
+     },
+     "saveId": "PB6RJB",
+     "owner": "online:d71a1d79be9dcde7fc370d92d6c03e63",
+     "via": "online",
+     "date": "2027-01-01T14:59:07Z",
+     "first": "2027-01-01T14:59:07Z",
+     "src": "online:d71a1d79be9dcde7fc370d92d6c03e63"
     },
     {
      "name": "MARINE",
