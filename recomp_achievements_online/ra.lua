@@ -258,10 +258,15 @@ end
 -- A row from recomp_achievements' list() that may go to RA: on the RA
 -- list, with RA's ids, earned, and not through a rematch allowance (RA
 -- MODE). Custom carts and Extra Credit have no RA set, so never.
+-- HeartGold, SoulSilver, Black and White are still a work in progress, so
+-- nothing from them is sent yet (RA game ids).
+RA.HELD_BACK = { [7212] = true, [39076] = true, [3887] = true, [16211] = true }
+
 function RA.eligible(row)
   return type(row) == "table" and row.unlocked == true and row.official == true
     and row.source == "core" and not row.extra and not row.loose and not row.archived
     and tonumber(row.raId) ~= nil and tonumber(row.raGameId) ~= nil
+    and not RA.HELD_BACK[tonumber(row.raGameId)]
 end
 
 -- ------------------ sign-in from a file

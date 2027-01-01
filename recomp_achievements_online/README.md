@@ -56,7 +56,9 @@ badge dimmed. The classic Game Boy menus keep their own look.
 
 ## RetroAchievements (casual)
 
-RetroAchievements lets recomps send casual-mode unlocks. **SEND TO RA**
+RetroAchievements lets recomps send casual-mode unlocks. (HeartGold,
+SoulSilver, Black and White are still a work in progress, so nothing from
+them is sent yet.) **SEND TO RA**
 does that with your own RetroAchievements account, using the engine's
 POST and User-Agent
 ([gen1recomp#3188](https://github.com/bryanthaboi/gen1recomp/issues/3188)).

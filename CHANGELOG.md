@@ -12,7 +12,8 @@ on your own account.
   every trainer and item in an area, HeartGold's and SoulSilver's gym
   challenges, the Fighting Dojo and the Frontier prints, and Black's and
   White's story fights. What isn't checked yet is listed in docs/COVERAGE.md.
-  The leaderboard and the Discord bot have the four games too.
+  The leaderboard and the Discord bot have the four games too. They're a
+  work in progress: SEND TO RA doesn't send their unlocks yet.
 - **RA MODE** in the options. On, achievements count only the way
   RetroAchievements' wording allows: no rematches from other mods for the
   Gen 1 leader challenges and Blue's one-visit gym sweeps, or for the Gen 3

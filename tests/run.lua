@@ -2291,7 +2291,8 @@ test("RetroAchievements: requests and replies as rcheevos builds them", function
   local row = { unlocked = true, official = true, source = "core", raId = 1234, raGameId = 576 }
   check(RA.eligible(row), "an RA-list unlock")
   for _, bad in ipairs({ { loose = true }, { unlocked = false }, { official = false }, { source = "mod:x" },
-                         { extra = true }, { archived = true }, { raId = false } }) do
+                         { extra = true }, { archived = true }, { raId = false },
+                         { raGameId = 7212 }, { raGameId = 39076 }, { raGameId = 3887 }, { raGameId = 16211 } }) do
     local copy = {}
     for k, v in pairs(row) do copy[k] = v end
     for k, v in pairs(bad) do copy[k] = v ~= false and v or nil end
