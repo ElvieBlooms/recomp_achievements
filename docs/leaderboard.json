@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-01T07:51:06Z",
+ "updated": "2027-01-01T09:29:50Z",
  "banned": [],
  "games": {
   "red": {
@@ -34,13 +34,13 @@
     },
     {
      "name": "ZETH",
-     "points": 97,
-     "earned": 18,
+     "points": 102,
+     "earned": 19,
      "saveId": "Q6EPNP",
-     "time": 3350,
+     "time": 3385,
      "owner": "online:bec5c418d0f4d9878b28ed073c7792a5",
      "via": "online",
-     "date": "2026-12-31T08:29:47Z",
+     "date": "2027-01-01T09:29:50Z",
      "first": "2026-12-29T15:45:10Z",
      "src": "online:bec5c418d0f4d9878b28ed073c7792a5"
     },
@@ -1225,6 +1225,30 @@
    "maxPoints": 567,
    "total": 77,
    "cart": true
+  },
+  "heartgold": {
+   "entries": [],
+   "title": "Pokemon HeartGold",
+   "maxPoints": 1347,
+   "total": 125
+  },
+  "soulsilver": {
+   "entries": [],
+   "title": "Pokemon SoulSilver",
+   "maxPoints": 1576,
+   "total": 236
+  },
+  "black": {
+   "entries": [],
+   "title": "Pokemon Black",
+   "maxPoints": 867,
+   "total": 118
+  },
+  "white": {
+   "entries": [],
+   "title": "Pokemon White",
+   "maxPoints": 696,
+   "total": 72
   }
  },
  "extra": {
@@ -4090,6 +4114,18 @@
      "src": "online:61f445adb773256c5da957508a31b905"
     }
    ]
+  },
+  "heartgold": {
+   "entries": []
+  },
+  "soulsilver": {
+   "entries": []
+  },
+  "black": {
+   "entries": []
+  },
+  "white": {
+   "entries": []
   }
  }
 }
