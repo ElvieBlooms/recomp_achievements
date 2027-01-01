@@ -242,6 +242,32 @@ return function(L)
     return c
   end, { category = "ITEMS", goal = #PLATES, unit = "ITEMS" }))
 
+  -- ------------------ Battle Subway and Musicals (the adventure's own
+  -- records, src/core/game5/activities/Subway.lua and Musical.lua)
+  local function activities(f)
+    local sv = type(f.player().services) == "table" and f.player().services or {}
+    return type(sv.activities) == "table" and sv.activities or {}
+  end
+  -- best streak by line: 67 Single, 68 Super Single, 69 Double, 70 Super
+  -- Double, 71 Multi, 72 Super Multi. The bosses wait at the 21st and 49th.
+  local SUBWAY = {
+    { 511952, nil, "Subway: Single", 67, 21 }, { 511953, 109006, "Subway: Super Single", 68, 49 },
+    { 511954, nil, "Subway: Double", 69, 21 }, { 511955, 109007, "Subway: Super Double", 70, 49 },
+    { 511956, nil, "Subway: Multi", 71, 21 }, { 511957, nil, "Subway: Super Multi", 72, 49 },
+  }
+  for i, sw in ipairs(SUBWAY) do
+    add(L.state("g5o_subway" .. i, both(sw[1], sw[2]), sw[3], function(f)
+      local best = type(activities(f).best) == "table" and activities(f).best or {}
+      local n = tonumber(best[sw[4]] or best[tostring(sw[4])]) or 0
+      if n >= sw[5] then return true end
+      return n
+    end, { category = "SUBWAY", goal = sw[5], unit = "WINS",
+           note = ("Counts a best streak of %d on that line, the boss's train."):format(sw[5]) }))
+  end
+  add(L.state("g5o_musical", both(nil, 109018), "A Musical win", function(f)
+    return (tonumber(activities(f).wins) or 0) >= 1
+  end, { category = "SIDE" }))
+
   -- ------------------ areas (Black)
   local T, I = { trainers = true }, { items = true, hidden = true }
   local BASEMENT = { 417, 418, 419, 420, 422, 423, 424 } -- the Dreamyard's basement, after the story
