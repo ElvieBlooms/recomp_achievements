@@ -131,7 +131,31 @@ return function(L)
     pg = type(pg) == "table" and pg.postgame or nil
     return type(pg) == "table" and type(pg.hallOfFame) == "table" and next(pg.hallOfFame) ~= nil
   end, { category = "LEAGUE" }))
-  add(story("g5o_bianca_nuvema", both(511913), "Bianca in Nuvema Town", "Bianca", "Nuvema Town", nil))
+  -- After the story, Bianca and Cheren bring their strongest teams.
+  local function after(name, place)
+    return function(ev, f, ctx)
+      local b = ctx.battle
+      return b ~= nil and ev and ev.result == "win" and b.trainerName == name and f.flag(0x960)
+        and (place == nil or f.placeOf(ctx.map) == place)
+    end
+  end
+  add(L.onEvent("g5o_bianca_nuvema", both(511913, 108999), "Bianca's strongest team", "battle.ended",
+    after("Bianca", "Nuvema Town"), { category = "BATTLE" }))
+  add(L.onEvent("g5o_cheren_strongest", both(nil, 108998), "Cheren's strongest team", "battle.ended",
+    after("Cheren", "Nuvema Town"), { category = "BATTLE" }))
+  add(L.state("g5o_foreign", both(nil, 109010), "A Hall of Fame team from abroad", function(f)
+    local pg = f.player().services
+    pg = type(pg) == "table" and pg.postgame or nil
+    for _, entry in pairs(type(pg) == "table" and type(pg.hallOfFame) == "table" and pg.hallOfFame or {}) do
+      local ok, n = true, 0
+      for _, m in pairs(type(entry) == "table" and type(entry.party) == "table" and entry.party or {}) do
+        n = n + 1
+        if (tonumber(m.id) or 0) >= 494 then ok = false end
+      end
+      if ok and n > 0 then return true end
+    end
+    return false
+  end, { category = "LEAGUE", note = "Counts a Hall of Fame team with no Pokémon from Unova." }))
   add(story("g5o_cynthia", both(511914, 109000), "Cynthia", "Cynthia", "Undella Town", nil))
   add(story("g5o_morimoto", both(511915, 109002), "GAME FREAK's Morimoto", "Morimoto", nil, nil))
 

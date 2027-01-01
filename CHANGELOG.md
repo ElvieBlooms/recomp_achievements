@@ -6,6 +6,13 @@ RetroAchievements, properly: their wording, their badges, and your unlocks
 on your own account.
 
 ### New
+- **HeartGold, SoulSilver, Black and White** (Gen1Recomp 0.4.35 or later),
+  with RetroAchievements' lists for all four: 551 entries, 387 of them with
+  a check. Badges, the League, legendaries, the Pokédex, gifts, trades, TMs,
+  every trainer and item in an area, HeartGold's and SoulSilver's gym
+  challenges, the Fighting Dojo and the Frontier prints, and Black's and
+  White's story fights. What isn't checked yet is listed in docs/COVERAGE.md.
+  The leaderboard and the Discord bot have the four games too.
 - **RA MODE** in the options. On, achievements count only the way
   RetroAchievements' wording allows: no rematches from other mods for the
   Gen 1 leader challenges and Blue's one-visit gym sweeps, or for the Gen 3

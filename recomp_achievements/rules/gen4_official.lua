@@ -281,6 +281,51 @@ return function(L)
       and tostring(ctx.map or ""):sub(1, 10) == "UNION_CAVE"
   end, { category = "POKEMON" }))
 
+  -- ------------------ more people
+  -- The rival's battles, by map: the first in Cherrygrove City (also behind
+  -- you once the Zephyr Badge is in), the one at Indigo Plateau later on.
+  local function rivalAt(prefix, when)
+    return function(ev, f, ctx)
+      local b = ctx.battle
+      return b ~= nil and ev and ev.result == "win" and tostring(b.trainerId or ""):match("^TRAINER_RIVAL_") ~= nil
+        and tostring(ctx.map or ""):sub(1, #prefix) == prefix and (when == nil or when())
+    end
+  end
+  local function weekday(...)
+    local days = {}
+    for _, d in ipairs({ ... }) do days[d] = true end
+    return function() return days[os.date("*t").wday] == true end -- 1 is Sunday
+  end
+  local cherrygrove = L.onEvent("g4o_rival1", both(nil, 626572), "The red-haired boy", "battle.ended",
+    rivalAt("CHERRYGROVE"), { category = "STORY" })
+  cherrygrove.check = function(f) return f.badge(0) end
+  add(cherrygrove)
+  add(L.onEvent("g4o_rival_indigo", both(125797), "The rival at Indigo Plateau", "battle.ended",
+    rivalAt("INDIGO_PLATEAU"), { category = "BATTLE" }))
+  add(L.onEvent("g4o_rival_indigo_ss", both(nil, 648187), "The rival at Indigo Plateau", "battle.ended",
+    rivalAt("INDIGO_PLATEAU", weekday(2, 4)), { category = "BATTLE", note = "On a Monday or Wednesday." }))
+  add(L.anyFlag("g4o_kanto_starter", both(nil, 648044), "A Kanto starter from Oak", {
+    "FLAG_HIDE_OAKS_LAB_BULBASAUR_BALL", "FLAG_HIDE_OAKS_LAB_SQUIRTLE_BALL", "FLAG_HIDE_OAKS_LAB_CHARMANDER_BALL",
+  }, { category = "GIFTS", fidelity = "interpretation", note = "Counts once a Poké Ball in Oak's lab is gone." }))
+  local HMS = { "CUT", "FLY", "SURF", "STRENGTH", "WHIRLPOOL", "ROCK_SMASH", "WATERFALL", "ROCK_CLIMB" }
+  add(L.state("g4o_smeargle", both(122572), "Smeargle with four HM moves", function(f)
+    local hm = {}
+    for _, name in ipairs(HMS) do if f.data().moves[name] then hm[f.data().moves[name]] = true end end
+    return f.anyMon(function(species, m)
+      if species ~= "SMEARGLE" or type(m.moves) ~= "table" then return false end
+      local seen, n = {}, 0
+      for _, mv in pairs(m.moves) do
+        mv = tonumber(type(mv) == "table" and (mv.id or mv.move) or mv)
+        if mv and hm[mv] and not seen[mv] then seen[mv] = true; n = n + 1 end
+      end
+      return n >= 4
+    end)
+  end, { category = "POKEMON" }))
+  add(L.flag("g4o_haircut", both(125277, 637028), "A new haircut", "FLAG_DAILY_GOT_HAIRCUT", { category = "SIDE" }))
+  add(L.hasItem("g4o_hm06", both(nil, 651803), "HM06 Rock Smash", "HM06", { category = "ITEMS" }))
+  add(L.hasItem("g4o_tm27", both(nil, 636812), "TM27 Return", "TM27", { category = "ITEMS" }))
+  add(L.hasItem("g4o_tm64", both(nil, 636815), "TM64 Explosion", "TM64", { category = "ITEMS" }))
+
   -- ------------------ areas
   -- The maps come from pret's names; "VIOLET" also takes every map named
   -- VIOLET_*. These are this mod's reading of each area.

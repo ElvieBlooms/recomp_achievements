@@ -3,7 +3,8 @@
 An achievements mod for **Gen1Recomp**, inspired by
 [RetroAchievements](https://retroachievements.org). It uses the achievement
 lists RetroAchievements publishes for **Pokémon Red, Blue, Yellow, Gold,
-Silver, Crystal, Ruby, Sapphire, Emerald, FireRed and LeafGreen** (all 1003 entries: titles,
+Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, HeartGold,
+SoulSilver, Black and White** (all 1554 entries: titles,
 descriptions and point values) and checks them with
 its own unlock logic, written from scratch for Gen1Recomp. Everything
 unlocks and is saved locally, in your game.
@@ -44,7 +45,8 @@ and each achievement's author, and are credited in the game. See
    window works too). Unzipping by hand also works: put the files in
    `mods/recomp_achievements/`.
 2. Start Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald,
-   FireRed or LeafGreen (Gen1Recomp 0.3.97 or newer).
+   FireRed or LeafGreen (Gen1Recomp 0.3.97 or newer), or HeartGold,
+   SoulSilver, Black or White (Gen1Recomp 0.4.35 or newer).
 3. Open the START menu and choose **TROPHIES** (**TROPHY** in Gen 1 and
    Gen 2, so their START menus keep their original width).
 
@@ -257,10 +259,13 @@ recomp_achievements/   the mod (this folder is what ships)
   adapters/gen1.lua      Red/Blue/Yellow save + game data -> "facts"
   adapters/gen2.lua      Gold/Silver/Crystal save + game data -> "facts"
   adapters/gen3.lua      Ruby/Sapphire/Emerald/FireRed/LeafGreen save -> "facts"
+  adapters/gen4.lua      HeartGold/SoulSilver adventure -> "facts"
+  adapters/gen5.lua      Black/White adventure -> "facts"
   rules/gen1_official.lua, rules/gen2_official.lua, rules/gen3_official.lua,
-  rules/gen3_emerald.lua, rules/gen3_rs.lua
+  rules/gen3_emerald.lua, rules/gen3_rs.lua, rules/gen4_official.lua,
+  rules/gen5_official.lua
                          one detector per RetroAchievements-list entry
-  rules/gen1_lib.lua, rules/gen2_lib.lua, rules/gen3_lib.lua
+  rules/gen1_lib.lua, rules/gen2_lib.lua, rules/gen3_lib.lua, rules/gen4_lib.lua
                          the building blocks those detectors use
   rules/gen1.lua, rules/gen2.lua, rules/common.lua
                          bonus achievements
@@ -268,6 +273,8 @@ recomp_achievements/   the mod (this folder is what ships)
   data/gen3_frlg.lua     FireRed/LeafGreen flags, trainers and items (generated)
   data/gen3_emerald.lua  Emerald flags, trainers, items, moves, decorations (generated)
   data/gen3_rs.lua       Ruby/Sapphire flags, trainers, items, moves, decorations (generated)
+  data/gen4_hgss.lua     HeartGold/SoulSilver flags, trainers, items, maps, Johto Pokédex (generated)
+  data/gen5_bw.lua       Black/White map trainers and item flags by place (generated)
   catalog/               RA metadata (generated)
   ui/                    menu (modern + classic), popups, unlock sound, text helpers
 recomp_achievements_online/
@@ -343,6 +350,21 @@ and trainers are checked against the engine's own Emerald tables.
 `data/gen3_rs.lua` comes from [pret/pokeruby](https://github.com/pret/pokeruby)
 (one file covers both versions) and is checked against the engine's Ruby
 tables.
+
+### Gen 4 and 5 data
+
+`data/gen4_hgss.lua` comes from
+[pret/pokeheartgold](https://github.com/pret/pokeheartgold) by
+`tools/gen4_data.py`: flag, var, species, item, move, trainer and map
+numbers, which Gen1Recomp's HeartGold and SoulSilver share with pret. The
+Johto Pokédex order is read from an imported game's own Pokédex data. Area
+sweeps read each map's people and items from the engine while you play.
+
+Black and White have no decompilation, so `data/gen5_bw.lua` is dumped from
+the engine's own field data for an imported Black
+(`tools/gen5_zones_plan.lua`, then `tools/gen5_data.py`): the map trainers
+and item flags of every place. Rules name species by National Dex number and
+story fights by the trainer's name and the place.
 
 ```
 git clone https://github.com/pret/pokefirered && git clone https://github.com/pret/pokeemerald

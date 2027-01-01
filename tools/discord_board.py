@@ -54,6 +54,8 @@ GENERATIONS = [
     ("Generation II", ["gold", "silver", "crystal"], 0xA8801A),
     ("Generation III: Hoenn", ["ruby", "sapphire", "emerald"], 0x1F8F6A),
     ("Generation III: Kanto", ["firered", "leafgreen"], 0xD9622B),
+    ("Generation IV", ["heartgold", "soulsilver"], 0xB8860B),
+    ("Generation V", ["black", "white"], 0x3A3A3A),
     ("Custom carts", ["pokepink"], 0xC2457A),
 ]
 

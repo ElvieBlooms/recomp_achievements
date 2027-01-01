@@ -59,13 +59,16 @@ const GAMES = { red: "Pokemon Red", blue: "Pokemon Blue", yellow: "Pokemon Yello
                 gold: "Pokemon Gold", silver: "Pokemon Silver", crystal: "Pokemon Crystal",
                 firered: "Pokemon FireRed", leafgreen: "Pokemon LeafGreen", emerald: "Pokemon Emerald",
                 ruby: "Pokemon Ruby", sapphire: "Pokemon Sapphire",
+                heartgold: "Pokemon HeartGold", soulsilver: "Pokemon SoulSilver",
+                black: "Pokemon Black", white: "Pokemon White",
                 // custom carts with their own list (docs/PROVIDER_API.md, cart lists)
                 pokepink: "Pokemon Pink" };
 const EPHEMERAL = 64;
 // Embed colours, taken from the light theme in docs/index.html.
 const COLORS = { red: 0xc0392b, blue: 0x2c5aa0, yellow: 0xc79a00, gold: 0xa8801a, silver: 0x6f7a86,
                  crystal: 0x2b8fa8, firered: 0xd9622b, leafgreen: 0x4f9a3a, emerald: 0x1f8f6a,
-                 ruby: 0xb0233a, sapphire: 0x2a4fb0, pokepink: 0xc2457a };
+                 ruby: 0xb0233a, sapphire: 0x2a4fb0, heartgold: 0xb8860b, soulsilver: 0x8a94a6,
+                 black: 0x3a3a3a, white: 0x8f9aa3, pokepink: 0xc2457a };
 
 // ---------------------------------------------------------- check code
 // These must match recomp_achievements/ui/share.lua and tools/leaderboard_ingest.py exactly.
@@ -218,7 +221,7 @@ function options(interaction) {
 // The Action checks everything again (limits, name filter, ownership) before saving.
 export function precheck(o) {
   const game = String(o.game || "").toLowerCase();
-  if (!GAMES[game]) return "Pick the game from the list (red, blue, yellow, gold, silver, crystal, ruby, sapphire, firered, leafgreen, emerald or pokepink).";
+  if (!GAMES[game]) return "Pick the game from the list (red, blue, yellow, gold, silver, crystal, ruby, sapphire, firered, leafgreen, emerald, heartgold, soulsilver, black, white or pokepink).";
   const name = String(o.name || "").trim();
   if (!name || [...name].length > 12) return "The trainer name must be 1 to 12 characters.";
   const points = Number(o.points), earned = Number(o.earned);
@@ -506,6 +509,8 @@ const GENERATIONS = [
   ["Generation II", ["gold", "silver", "crystal"], 0xa8801a],
   ["Generation III: Hoenn", ["ruby", "sapphire", "emerald"], 0x1f8f6a],
   ["Generation III: Kanto", ["firered", "leafgreen"], 0xd9622b],
+  ["Generation IV", ["heartgold", "soulsilver"], 0xb8860b],
+  ["Generation V", ["black", "white"], 0x3a3a3a],
   ["Custom carts", ["pokepink"], 0xc2457a],
 ];
 const MEDALS = ["\u{1F947}", "\u{1F948}", "\u{1F949}"];
