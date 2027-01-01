@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-01T14:59:07Z",
+ "updated": "2027-01-01T15:23:03Z",
  "banned": [],
  "games": {
   "red": {
@@ -1887,6 +1887,34 @@
      "src": "online:dbecb704fdca30521f115aa0ec87c08d"
     },
     {
+     "name": "ASH",
+     "points": 5,
+     "earned": 2,
+     "sources": {
+      "bonus": {
+       "earned": 2,
+       "total": 16,
+       "points": 5
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      },
+      "play_nav": {
+       "earned": 0,
+       "total": 62,
+       "points": 0
+      }
+     },
+     "saveId": "AY4DXK",
+     "owner": "online:db2f874b1dfa8a1fe483cac21f951b5a",
+     "via": "online",
+     "date": "2027-01-01T15:23:03Z",
+     "first": "2026-12-31T20:01:45Z",
+     "src": "online:db2f874b1dfa8a1fe483cac21f951b5a"
+    },
+    {
      "name": "Ryu",
      "points": 4,
      "earned": 2,
@@ -2058,34 +2086,6 @@
      "date": "2026-12-14T00:10:49Z",
      "first": "2026-12-14T00:10:49Z",
      "src": "online:6d31ed480e563508bfef8a3363b543cc"
-    },
-    {
-     "name": "ASH",
-     "points": 2,
-     "earned": 1,
-     "sources": {
-      "bonus": {
-       "earned": 1,
-       "total": 16,
-       "points": 2
-      },
-      "national_dex_gen3": {
-       "earned": 0,
-       "total": 34,
-       "points": 0
-      },
-      "play_nav": {
-       "earned": 0,
-       "total": 62,
-       "points": 0
-      }
-     },
-     "saveId": "AY4DXK",
-     "owner": "online:db2f874b1dfa8a1fe483cac21f951b5a",
-     "via": "online",
-     "date": "2026-12-31T20:01:45Z",
-     "first": "2026-12-31T20:01:45Z",
-     "src": "online:db2f874b1dfa8a1fe483cac21f951b5a"
     }
    ]
   },
