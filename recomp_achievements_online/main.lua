@@ -241,7 +241,7 @@ return function(mod)
       if prefill == "" and k then prefill = k.user end
       mod.ui.insertBefore(items, "OPTION", {
         -- Gen 1/2 START boxes widen past 7 letters
-        label = mod.generation == 3 and "RA SIGN IN" or "SIGN IN",
+        label = (mod.generation or 1) >= 3 and "RA SIGN IN" or "SIGN IN",
         desc = { "Sign in", "to RA" },
         onSelect = function()
           ach.promptSignIn(mod, {
