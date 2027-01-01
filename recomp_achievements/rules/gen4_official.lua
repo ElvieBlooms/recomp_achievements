@@ -8,6 +8,7 @@
 
 return function(L)
   local out = {}
+  local with = L.with
   local function add(r) out[#out + 1] = r end
   local function both(hg, ss)
     local t = {}
@@ -325,6 +326,63 @@ return function(L)
   add(L.hasItem("g4o_hm06", both(nil, 651803), "HM06 Rock Smash", "HM06", { category = "ITEMS" }))
   add(L.hasItem("g4o_tm27", both(nil, 636812), "TM27 Return", "TM27", { category = "ITEMS" }))
   add(L.hasItem("g4o_tm64", both(nil, 636815), "TM64 Explosion", "TM64", { category = "ITEMS" }))
+
+  -- ------------------ collections (the adventure's own records,
+  -- src/core/game4/Profile.lua)
+  local function tbl(v) return type(v) == "table" and v or {} end
+  local function counted(id, ra, title, goal, unit, count, extra)
+    return L.state(id, ra, title, function(f)
+      local n = count(f.player() or {}, f)
+      if n >= goal then return true end
+      return n
+    end, with({ category = "SIDE", goal = goal, unit = unit }, extra))
+  end
+  add(counted("g4o_seals", both(125709, 637186), "Every Seal", 77, "SEALS", function(p)
+    local n = 0
+    for _, c in pairs(tbl(tbl(p.seals).owned)) do if (tonumber(c) or 0) > 0 then n = n + 1 end end
+    return n
+  end, { fidelity = "interpretation", note = "Counts 77 kinds of Seal in the Seal Case." }))
+  add(L.state("g4o_capsule", both(125708), "Eight Seals on a Ball Capsule", function(f)
+    for _, cap in pairs(tbl(tbl((f.player() or {}).seals).capsules)) do
+      if type(cap) == "table" and #cap >= 8 then return true end
+    end
+    return false
+  end, { category = "SIDE" }))
+  add(counted("g4o_berries", both(125706, 648477), "Every Berry", 43, "ITEMS", function(p, f)
+    local n = 0
+    for id = 149, 212 do if f.hasItem(id) then n = n + 1 end end
+    return n
+  end, { category = "ITEMS", fidelity = "interpretation", note = "Counts 43 kinds of Berry in the Bag at once." }))
+  add(counted("g4o_wallpapers", both(125691), "Primo's wallpapers", 8, "ITEMS", function(p)
+    local n = 0
+    for _, on in pairs(tbl(p.wallpapers)) do if on then n = n + 1 end end
+    return n
+  end, { note = "Counts the eight wallpapers the passwords unlock." }))
+  add(counted("g4o_photos", both(119492), "A full Photo Album", 36, "PHOTOS", function(p)
+    local maps, n = {}, 0
+    for _, ph in ipairs(tbl(p.photos)) do
+      local m = type(ph) == "table" and ph.map
+      if m and not maps[m] then maps[m] = true; n = n + 1 end
+    end
+    return n
+  end, { note = "Counts photos of 36 different places." }))
+  add(L.state("g4o_mom_package", both(124160), "A package from Mom", function(f)
+    local mom = tbl(tbl((f.player() or {}).phone).mom)
+    for _, got in pairs(tbl(mom.given)) do if got then return true end end
+    return false
+  end, { category = "SIDE" }))
+  local function contacts(list)
+    return function(p)
+      local n = 0
+      for _, id in ipairs(list) do if tbl(p.contacts)[tostring(id)] then n = n + 1 end end
+      return n
+    end
+  end
+  -- pret's PHONE_CONTACT_* numbers
+  add(counted("g4o_numbers_johto", both(nil, 636214), "Every Johto Leader's number", 8, "CONTACTS",
+    contacts({ 18, 34, 17, 37, 32, 38, 39, 27 })))
+  add(counted("g4o_numbers_kanto", both(nil, 636235), "Every Kanto Leader's number", 8, "CONTACTS",
+    contacts({ 33, 29, 36, 28, 26, 35, 30, 31 })))
 
   -- ------------------ areas
   -- The maps come from pret's names; "VIOLET" also takes every map named
