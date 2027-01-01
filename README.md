@@ -18,8 +18,8 @@ unlocks and is saved locally, in your game.
 > RetroAchievements.
 >
 > RetroAchievements allows casual-mode unlocks from recomps. Recomp
-> Achievements Online can send yours with your own account (SEND TO RA,
-> Gen1Recomp 0.4.14 or later), and RA MODE in the options counts only what
+> Achievements Online can send yours with your own account (SEND TO RA),
+> and RA MODE in the options counts only what
 > RetroAchievements' wording allows.
 
 - **Local only.** No account, no sign-in, and nothing is ever sent to
@@ -45,8 +45,8 @@ and each achievement's author, and are credited in the game. See
    window works too). Unzipping by hand also works: put the files in
    `mods/recomp_achievements/`.
 2. Start Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald,
-   FireRed or LeafGreen (Gen1Recomp 0.3.97 or newer), or HeartGold,
-   SoulSilver, Black or White (Gen1Recomp 0.4.35 or newer).
+   FireRed, LeafGreen, HeartGold, SoulSilver, Black or White (Gen1Recomp
+   0.4.35 or newer; 2.9.1 still runs on 0.3.97 and later).
 3. Open the START menu and choose **TROPHIES** (**TROPHY** in Gen 1 and
    Gen 2, so their START menus keep their original width).
 

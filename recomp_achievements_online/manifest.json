@@ -6,7 +6,7 @@
   "api": 3,
   "entry": "main.lua",
   "profile": "content",
-  "game_version": ">=0.3.97",
+  "game_version": ">=0.4.35",
   "category": "OTHER",
   "priority": 60,
   "dependencies": [

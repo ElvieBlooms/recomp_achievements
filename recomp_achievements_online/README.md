@@ -57,10 +57,9 @@ badge dimmed. The classic Game Boy menus keep their own look.
 ## RetroAchievements (casual)
 
 RetroAchievements lets recomps send casual-mode unlocks. **SEND TO RA**
-does that with your own RetroAchievements account. It needs Gen1Recomp
-0.4.14 or later (which added what it needs,
-[gen1recomp#3188](https://github.com/bryanthaboi/gen1recomp/issues/3188));
-on an older one the card says RA: NEEDS 0.4.14 and nothing is sent.
+does that with your own RetroAchievements account, using the engine's
+POST and User-Agent
+([gen1recomp#3188](https://github.com/bryanthaboi/gen1recomp/issues/3188)).
 
 Your password is only ever used once, to get a sign-in token from
 RetroAchievements. The add-on keeps that token and drops the password. Set

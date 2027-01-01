@@ -25,7 +25,7 @@ on your own account.
   (RetroArch, DuckStation, PCSX2, Dolphin, RAIntegration) in the launcher,
   or with RA USERNAME and RA PASSWORD or RA TOKEN in its mod settings. The
   password is used once for a token, and only the token is kept, on that
-  device. Needs Gen1Recomp 0.4.14 or later, for its POST and User-Agent
+  device. It uses the engine's POST and User-Agent
   (gen1recomp#3188). Earlier official unlocks in a save go once, then new
   ones earned with RA MODE on. Never hardcore, never rematch unlocks, never
   bonus or custom cart ones.
@@ -42,8 +42,9 @@ on your own account.
 
 ### Upgrading
 - Update both zips together if you use Recomp Achievements Online.
-- SEND TO RA needs Gen1Recomp 0.4.14 or later. Everything else works on the
-  same engines as before.
+- 3.0.0 needs Gen1Recomp 0.4.35 or later, for the DS games (older engines
+  won't load a mod that names them). On an older engine, keep 2.9.1 until
+  you update.
 - Unlocks earned before 3.0.0 through a rematch aren't marked as such,
   since there's no way to tell afterwards.
 
