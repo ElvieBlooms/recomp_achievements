@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-01T13:09:45Z",
+ "updated": "2027-01-01T13:09:47Z",
  "banned": [],
  "games": {
   "red": {
@@ -3819,6 +3819,34 @@
      "date": "2026-12-18T19:23:46Z",
      "first": "2026-12-18T19:23:46Z",
      "src": "online:bbf0498ab02bda397a86599605cfbf28"
+    },
+    {
+     "name": "Brent",
+     "points": 5,
+     "earned": 1,
+     "sources": {
+      "bonus": {
+       "earned": 0,
+       "total": 1,
+       "points": 0
+      },
+      "facets": {
+       "earned": 1,
+       "total": 9,
+       "points": 5
+      },
+      "national_dex_gen3": {
+       "earned": 0,
+       "total": 34,
+       "points": 0
+      }
+     },
+     "saveId": "VY8SKG",
+     "owner": "online:aa3737daf1e5c811bc8cab103bafb7e8",
+     "via": "online",
+     "date": "2027-01-01T13:09:47Z",
+     "first": "2027-01-01T13:09:47Z",
+     "src": "online:aa3737daf1e5c811bc8cab103bafb7e8"
     },
     {
      "name": "JOtts",
