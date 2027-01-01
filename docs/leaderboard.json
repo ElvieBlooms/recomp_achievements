@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-31T20:01:45Z",
+ "updated": "2027-01-01T01:04:21Z",
  "banned": [],
  "games": {
   "red": {
@@ -520,6 +520,18 @@
      "src": "online:4a6e5b5dee31e1cd10bedb0c1169afb4"
     },
     {
+     "name": "Azazle",
+     "points": 6,
+     "earned": 2,
+     "saveId": "V06Y63",
+     "time": 35,
+     "owner": "online:685379dd67c73584630288d92c240949",
+     "via": "online",
+     "date": "2027-01-01T01:04:21Z",
+     "first": "2026-12-31T19:50:55Z",
+     "src": "online:685379dd67c73584630288d92c240949"
+    },
+    {
      "name": "JUANA",
      "points": 6,
      "earned": 2,
@@ -578,18 +590,6 @@
      "date": "2026-12-05T08:35:35Z",
      "first": "2026-12-05T08:35:35Z",
      "src": "online:77b31a70bbe031147d4506761f435177"
-    },
-    {
-     "name": "Azazle",
-     "points": 1,
-     "earned": 1,
-     "saveId": "V06Y63",
-     "time": 12,
-     "owner": "online:685379dd67c73584630288d92c240949",
-     "via": "online",
-     "date": "2026-12-31T19:50:55Z",
-     "first": "2026-12-31T19:50:55Z",
-     "src": "online:685379dd67c73584630288d92c240949"
     },
     {
      "name": "Chibi",
