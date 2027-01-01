@@ -614,7 +614,7 @@ function Browser.install(mod, engine, util, Text, Share, Modern, Native3)
       -- Gen 1/2 START boxes are 10 tiles and grow to the widest label + 3,
       -- so anything over 7 letters widens them and shifts other mods' menus:
       -- TROPHY there, TROPHIES on Gen 3.
-      label = mod.generation == 3 and Browser.MENU_LABEL or Browser.SHORT_LABEL,
+      label = (mod.generation or 1) >= 3 and Browser.MENU_LABEL or Browser.SHORT_LABEL,
       -- Gen 2's help box under MENU ACCOUNT: two lines of 9 characters at
       -- most, like its own "Your own" / "status"
       desc = { "Your", "trophies" },

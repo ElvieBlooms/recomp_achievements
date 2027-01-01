@@ -89,6 +89,7 @@ Modern.GAME_HUE = {
   gold = "yellow", silver = "gray", crystal = "aqua",
   ruby = "red", sapphire = "blue", emerald = "green",
   firered = "orange", leafgreen = "green",
+  heartgold = "yellow", soulsilver = "gray", black = "gray", white = "aqua",
 }
 
 -- The colours in use, filled from the chosen palette by Modern.apply.
@@ -123,6 +124,7 @@ Modern.SHORT_NAMES = {
   red = "Red", blue = "Blue", yellow = "Yellow", green = "Green", gold = "Gold", silver = "Silver",
   crystal = "Crystal", ruby = "Ruby", sapphire = "Sapphire", emerald = "Emerald",
   firered = "FireRed", leafgreen = "LeafGreen",
+  heartgold = "HeartGold", soulsilver = "SoulSilver", black = "Black", white = "White",
 }
 
 Modern.GAME_NAMES = {
@@ -130,6 +132,8 @@ Modern.GAME_NAMES = {
   gold = "Pokémon Gold", silver = "Pokémon Silver", crystal = "Pokémon Crystal",
   ruby = "Pokémon Ruby", sapphire = "Pokémon Sapphire", emerald = "Pokémon Emerald",
   firered = "Pokémon FireRed", leafgreen = "Pokémon LeafGreen",
+  heartgold = "Pokémon HeartGold", soulsilver = "Pokémon SoulSilver",
+  black = "Pokémon Black", white = "Pokémon White",
 }
 
 -- The backdrop as 0xRRGGBB, for the second screen's bars.

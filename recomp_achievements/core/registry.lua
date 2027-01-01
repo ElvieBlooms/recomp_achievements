@@ -36,6 +36,8 @@ Registry.GAMES = {
   red = 1, blue = 1, yellow = 1,
   gold = 2, silver = 2, crystal = 2,
   ruby = 3, sapphire = 3, emerald = 3, firered = 3, leafgreen = 3,
+  heartgold = 4, soulsilver = 4,
+  black = 5, white = 5,
 }
 
 function Registry.new(util)

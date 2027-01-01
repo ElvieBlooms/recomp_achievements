@@ -24,7 +24,9 @@
     "leafgreen",
     "emerald",
     "ruby",
-    "sapphire"
+    "sapphire",
+    "gen4",
+    "gen5"
   ],
   "description": "An unofficial achievements mod inspired by RetroAchievements: their lists for Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed and LeafGreen (1003 achievements), checked by this mod as you play and saved in your game, so they follow Save Sync. Browse them from the START menu. Works offline, no account, nothing is sent to RetroAchievements. Achievement text by RetroAchievements and its authors; not affiliated with RetroAchievements. Other mods can add their own achievements through its API."
 }

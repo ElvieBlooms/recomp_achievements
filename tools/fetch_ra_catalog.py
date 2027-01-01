@@ -49,6 +49,8 @@ GAMES = {
     "gold": 576, "silver": 722, "crystal": 810,
     "ruby": 790, "sapphire": 791, "emerald": 668,
     "firered": 515, "leafgreen": 788,
+    "heartgold": 7212, "soulsilver": 39076,
+    "black": 3887, "white": 16211,
 }
 
 HERE = os.path.dirname(os.path.abspath(__file__))

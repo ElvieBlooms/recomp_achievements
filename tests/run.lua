@@ -1099,6 +1099,133 @@ test("Gen 2 data: flag numbers match the engine's Gold table and New-Game flags 
 end)
 
 
+-- ------------------ Gen 4 and 5
+local function gen4Adapter(player)
+  local P = H.PROJECT .. "/recomp_achievements/"
+  local Gen4 = assert(loadfile(P .. "adapters/gen4.lua"))()
+  return Gen4.new({ game = { player = player } }, {}, function() return dofile(P .. "data/gen4_hgss.lua") end)
+end
+
+local function gen4Rules()
+  local P = H.PROJECT .. "/recomp_achievements/"
+  local L = assert(loadfile(P .. "rules/gen4_lib.lua"))()(assert(loadfile(P .. "rules/gen3_lib.lua"))())
+  return assert(loadfile(P .. "rules/gen4_official.lua"))()(L)
+end
+
+local function ruleById(rules, id)
+  for _, r in ipairs(rules) do if r.id == id then return r end end
+end
+
+test("Gen 4 adapter reads HeartGold and SoulSilver", function()
+  local d = dofile(H.PROJECT .. "/recomp_achievements/data/gen4_hgss.lua")
+  eq(d.flags.FLAG_GAME_CLEAR, 0x964, "pret's FLAG_GAME_CLEAR, as the engine tests it")
+  eq(d.flags.TRAINER_PKMN_TRAINER_RED_RED, d.trainerFlagBase + 260, "trainer flags")
+  eq(#d.johto, 256, "the Johto Pokédex"); eq(d.johto[1], 152, "Chikorita first")
+  local p = {
+    version = "soulsilver", playtime = 301.9, money = 3000,
+    flags = { ["2404"] = true, [tostring(d.flags.TRAINER_LEADER_FALKNER_FALKNER)] = true },
+    vars = { ["16435"] = 29 }, badgeSet = { ["0"] = true, ["9"] = true },
+    caught = { ["152"] = true, ["249"] = true }, seen = { ["152"] = true, ["19"] = true, ["249"] = true },
+    party = { { species = 152, level = 5 } }, box = { { species = 249, level = 45 } },
+    inventory = { ["17"] = 5, [tostring(d.itemIds.RED_FLUTE)] = 1 },
+    settings = { 1, 0, 1 }, records = { ["0"] = 150 },
+  }
+  local a = gen4Adapter(p)
+  eq(a:version(), "soulsilver", "version"); eq(a:playTime(), 301, "play time")
+  local f = a:facts()
+  eq(f.generation, 4)
+  eq(f.flag("FLAG_GAME_CLEAR"), true, "flag by name"); eq(f.flag(2404), true, "flag by number")
+  eq(f.flag("TRAINER_LEADER_FALKNER_FALKNER"), true, "trainer flag")
+  eq(f.hasBadge("ZEPHYR"), true); eq(f.hasBadge("CASCADE"), true, "Kanto badge 9"); eq(f.hasBadge("HIVE"), false)
+  eq(f.badgeCount(), 2)
+  eq(f.owns("LUGIA"), true); eq(f.owns("HO_OH"), false); eq(f.dexOwned(), 2); eq(f.dexSeen(), 3)
+  eq(f.party()[1].species, "CHIKORITA"); eq(f.has("LUGIA"), true, "boxed")
+  eq(f.itemCount("POTION"), 5); eq(f.hasItem("RED_FLUTE"), true); eq(f.hasItem("BLUE_FLUTE"), false)
+  eq(f.var("VAR_TEMP_x4000"), 0); eq(f.var(16435), 29)
+  eq(f.battleStyle(), "set", "settings[3] is 1 for SET")
+  eq(f.record(0), 150)
+  eq(gen4Adapter({ version = "emerald" }):version(), nil, "not a DS save")
+end)
+
+test("HeartGold and SoulSilver rules: links, badges, the League, catches", function()
+  local rules = gen4Rules()
+  local cats = {
+    heartgold = dofile(H.PROJECT .. "/recomp_achievements/catalog/heartgold.lua"),
+    soulsilver = dofile(H.PROJECT .. "/recomp_achievements/catalog/soulsilver.lua"),
+  }
+  local ids, seen = { heartgold = {}, soulsilver = {} }, {}
+  for g, c in pairs(cats) do for _, e in ipairs(c.entries) do ids[g][e.id] = true end end
+  for _, r in ipairs(rules) do
+    check(not seen[r.id], "one rule per id: " .. r.id); seen[r.id] = true
+    for g, id in pairs(r.ra or {}) do check(ids[g][id], r.id .. " links a real " .. g .. " entry") end
+  end
+  local d = dofile(H.PROJECT .. "/recomp_achievements/data/gen4_hgss.lua")
+  local p = { version = "heartgold", flags = {}, badgeSet = {}, caught = {}, seen = {}, party = {}, box = {},
+              inventory = {}, settings = {} }
+  local a = gen4Adapter(p)
+  local function state(id) return ruleById(rules, id).check(a:facts()) end
+  eq(state("g4o_badge1"), false)
+  p.badgeSet["0"] = true
+  eq(state("g4o_badge1"), true, "Zephyr Badge")
+  eq(state("g4o_kbadge8"), false)
+  p.badgeSet["15"] = true
+  eq(state("g4o_kbadge8"), true, "Earth Badge is 15")
+  p.flags[tostring(d.flags.FLAG_GAME_CLEAR)] = true
+  eq(state("g4o_league1"), true, "Hall of Fame")
+  eq(state("g4o_red"), false)
+  p.flags[tostring(d.flags.TRAINER_PKMN_TRAINER_RED_RED)] = true
+  eq(state("g4o_red"), true, "Red")
+  eq(state("g4o_beasts"), 0)
+  p.caught["243"], p.caught["244"] = true, true
+  eq(state("g4o_beasts"), 2, "two of three beasts")
+  -- Ho-Oh without a Master Ball: an event, not the Pokédex
+  local hooh = ruleById(rules, "g4o_hooh")
+  eq(hooh.kind, "event"); eq(hooh.check, nil, "the Pokédex can't tell the ball")
+  eq(hooh.test({ species = "HO_OH", ball = "ULTRA_BALL" }), true)
+  eq(hooh.test({ species = "HO_OH", ball = "MASTER_BALL" }), false, "Master Ball refused")
+  eq(hooh.test({ species = "LUGIA", ball = "ULTRA_BALL" }), false)
+  -- Johto Pokédex counts only Johto species
+  p.caught = {}
+  for i = 1, 221 do p.caught[tostring(d.johto[i])] = true end
+  p.caught["387"] = true -- Turtwig isn't in the Johto Pokédex
+  eq(state("g4o_dex_johto"), true, "221 Johto species")
+  p.caught[tostring(d.johto[1])] = nil
+  eq(state("g4o_dex_johto"), 220)
+  eq(state("g4o_flutes"), 0)
+  for _, it in ipairs({ "BLUE_FLUTE", "YELLOW_FLUTE", "RED_FLUTE", "BLACK_FLUTE", "WHITE_FLUTE" }) do
+    p.inventory[tostring(d.itemIds[it])] = 1
+  end
+  eq(state("g4o_flutes"), true, "five Flutes")
+  eq(state("g4o_trades"), 0)
+end)
+
+test("Gen 4 and 5 adapters on real saves, when GAMEDATA has them", function()
+  local base = (os.getenv("GAMEDATA") or "") .. "/saves/"
+  local hg = io.open(base .. "heartgold/slot1.lua")
+  if hg then
+    hg:close()
+    local p = dofile(base .. "heartgold/slot1.lua")
+    local f = gen4Adapter(p):facts()
+    eq(f.version, "heartgold")
+    check(f.owns(p.starter), "the starter is caught")
+    check(f.dexOwned() >= 1)
+  end
+  local bw = io.open(base .. "black/slot1.lua")
+  if bw then
+    bw:close()
+    local p = dofile(base .. "black/slot1.lua")
+    local Gen5 = assert(loadfile(H.PROJECT .. "/recomp_achievements/adapters/gen5.lua"))()
+    local f = Gen5.new({ game = { player = p } }, {}):facts()
+    eq(f.version, "black"); eq(f.generation, 5)
+    eq(f.badgeCount(), 8, "eight badges"); eq(f.hasBadge("LEGEND"), true)
+    check(f.dexOwned() > 100, "a full Pokédex")
+    check(f.owns(p.starter), "the starter")
+    check(f.party()[1].species ~= nil, "party species by number")
+    check(f.trainerBeaten(1), "trainer 1 beaten")
+    eq(f.gameCleared(), true, "postgame")
+  end
+end)
+
 -- ------------------ Gen 3
 local function gen3Save(over)
   local save = {

@@ -168,6 +168,21 @@ return function(mod)
     end
     if mod:info("rules/gen3.lua") then addRules(import("rules/gen3.lua"), true) end
     loadCatalogs({ "firered", "leafgreen", "emerald", "ruby", "sapphire" })
+  elseif mod.generation == 4 then
+    -- HeartGold and SoulSilver.
+    engine:setAdapter(import("adapters/gen4.lua").new(mod, util, function() return import("data/gen4_hgss.lua") end))
+    if mod:info("rules/gen4_official.lua") then
+      local L = import("rules/gen4_lib.lua")(import("rules/gen3_lib.lua"))
+      addRules(import("rules/gen4_official.lua")(L))
+    end
+    loadCatalogs({ "heartgold", "soulsilver" })
+  elseif mod.generation == 5 then
+    -- Black and White.
+    engine:setAdapter(import("adapters/gen5.lua").new(mod, util))
+    if mod:info("rules/gen5_official.lua") then
+      addRules(import("rules/gen5_official.lua")(import("rules/gen5_lib.lua")))
+    end
+    loadCatalogs({ "black", "white" })
   else
     supported = false
     mod.log:info("this generation isn't supported yet; achievements stay off")
