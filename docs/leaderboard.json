@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-02T03:55:25Z",
+ "updated": "2027-01-02T14:23:03Z",
  "banned": [],
  "games": {
   "red": {
@@ -1046,13 +1046,13 @@
     },
     {
      "name": "Brent",
-     "points": 33,
-     "earned": 6,
+     "points": 45,
+     "earned": 8,
      "saveId": "VY8SKG",
-     "time": 175,
+     "time": 183,
      "owner": "online:aa3737daf1e5c811bc8cab103bafb7e8",
      "via": "online",
-     "date": "2027-01-01T13:09:45Z",
+     "date": "2027-01-02T14:23:03Z",
      "first": "2027-01-01T13:09:45Z",
      "src": "online:aa3737daf1e5c811bc8cab103bafb7e8"
     },
